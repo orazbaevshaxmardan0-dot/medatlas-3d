@@ -1,0 +1,2274 @@
+openapi: 3.1.0
+info:
+  title: MedAtlas 3D API
+  version: 0.1.0-draft
+  summary: MVP REST API (design contract, not yet implemented)
+  description: |
+    Design-first contract for the MedAtlas 3D MVP.
+    - Base path: `/api/v1`
+    - Auth: `Authorization: Bearer <access_token>`; refresh token in an httpOnly cookie.
+    - Errors: RFC 9457 `application/problem+json`.
+    - Localised fields follow `?locale=` → `Accept-Language` → user setting → `uz`.
+    Educational use only: the API never provides diagnosis or treatment advice.
+  license:
+    name: Proprietary
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+tags:
+  - name: system
+  - name: auth
+  - name: me
+  - name: anatomy
+  - name: models
+  - name: progress
+  - name: quiz
+  - name: ai
+  - name: feedback
+  - name: admin
+
+security:
+  - bearerAuth: []
+
+paths:
+  # ───────────────────────────── system
+  /health:
+    get:
+      tags: [system]
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+  /ready:
+    get:
+      tags: [system]
+      summary: Readiness probe (DB, Redis)
+      security: []
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+        "503": { $ref: "#/components/responses/Problem" }
+
+  # ───────────────────────────── auth
+  /auth/register:
+    post:
+      tags: [auth]
+      summary: Create an account
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RegisterRequest" }
+      responses:
+        "201":
+          description: Account created; refresh cookie set
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/RefreshCookie" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "409":
+          description: Email already registered (code EMAIL_TAKEN). Enumeration risk is limited by strict rate limiting on this endpoint.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Log in with email and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+      responses:
+        "200":
+          description: Logged in
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/RefreshCookie" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: Rotate refresh token and issue a new access token
+      description: >-
+        Requires the refresh cookie and a matching `Origin` header. Reuse of a rotated token revokes
+        the whole token family (AUTH_TOKEN_REUSED). Exception (ADR-041): a token rotated less than
+        REFRESH_REUSE_GRACE_SECONDS ago whose successor is still unused is a lost response (page
+        reload mid-refresh) and gets a new token. Rate limited in its own per-IP bucket
+        (REFRESH_RATE_LIMIT_PER_MINUTE), separate from login (ADR-040).
+      security:
+        - refreshCookie: []
+      responses:
+        "200":
+          description: New tokens
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/RefreshCookie" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AuthResponse" }
+        "401": { $ref: "#/components/responses/Problem" }
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Revoke the current refresh token
+      security:
+        - refreshCookie: []
+      responses:
+        "204": { description: Logged out; cookie cleared }
+  /auth/verify-email:
+    post:
+      tags: [auth]
+      summary: Confirm email with a one-time token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TokenRequest" }
+      responses:
+        "204": { description: Email verified }
+        "400": { $ref: "#/components/responses/Problem" }
+  /auth/resend-verification:
+    post:
+      tags: [auth]
+      summary: Resend the verification email
+      responses:
+        "202":
+          description: Sent if applicable
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Message" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/forgot-password:
+    post:
+      tags: [auth]
+      summary: Request a password reset link
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties:
+                email: { type: string, format: email, maxLength: 254 }
+      responses:
+        "202":
+          description: Generic acknowledgement (anti-enumeration)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Message" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+  /auth/reset-password:
+    post:
+      tags: [auth]
+      summary: Set a new password with a reset token (revokes all sessions)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ResetPasswordRequest" }
+      responses:
+        "204": { description: Password changed }
+        "400": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+
+  # ───────────────────────────── me
+  /me:
+    get:
+      tags: [me]
+      summary: Current user profile
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Problem" }
+    patch:
+      tags: [me]
+      summary: Update own profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UserUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+    delete:
+      tags: [me]
+      summary: Delete own account (anonymised now, purged within 30 days)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [password]
+              properties:
+                password: { type: string, format: password }
+      responses:
+        "204": { description: Account scheduled for deletion }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403":
+          description: INVALID_PASSWORD — the re-entered password is wrong (not 401, so clients do not refresh and retry)
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /me/export:
+    get:
+      tags: [me]
+      summary: Export own data as JSON
+      responses:
+        "200":
+          description: Data export
+          content:
+            application/json:
+              schema: { type: object }
+
+  # ───────────────────────────── anatomy
+  /systems:
+    get:
+      tags: [anatomy]
+      summary: List published anatomical systems
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Systems
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AnatomySystem" }
+  /structures:
+    get:
+      tags: [anatomy]
+      summary: List structures as a flat list (client builds the tree via parent_id)
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+        - name: system
+          in: query
+          schema: { type: string, example: skeletal }
+        - name: region
+          in: query
+          schema: { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax] }
+        - name: model
+          in: query
+          description: Only structures mapped in this model
+          schema: { type: string, example: upper_limb }
+      responses:
+        "200":
+          description: Structures
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/StructureSummary" }
+  /structures/{structureId}:
+    get:
+      tags: [anatomy]
+      summary: Full structure details for the info panel
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Structure
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StructureDetail" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /search:
+    get:
+      tags: [anatomy]
+      summary: Fuzzy multilingual search (uz, la, en)
+      security: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 2, maxLength: 100 }
+        - $ref: "#/components/parameters/Locale"
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        "200":
+          description: Results
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SearchResult" }
+
+  # ───────────────────────────── models
+  /models:
+    get:
+      tags: [models]
+      summary: List available 3D models
+      security: []
+      responses:
+        "200":
+          description: Models
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Model3DSummary" }
+  /models/{modelCode}:
+    get:
+      tags: [models]
+      summary: Model metadata, LOD files and mesh mapping
+      description: Guests may only load the demo model; others require a token.
+      security:
+        - {}
+        - bearerAuth: []
+      parameters:
+        - name: modelCode
+          in: path
+          required: true
+          schema: { type: string, example: upper_limb }
+      responses:
+        "200":
+          description: Model
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Model3DDetail" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  # ───────────────────────────── progress
+  /progress/views:
+    post:
+      tags: [progress]
+      summary: Record that structures were viewed (batched)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [structure_id, seconds]
+                    properties:
+                      structure_id: { type: string, format: uuid }
+                      seconds: { type: integer, minimum: 0, maximum: 3600 }
+      responses:
+        "204": { description: Recorded }
+  /progress/summary:
+    get:
+      tags: [progress]
+      summary: Student dashboard data
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProgressSummary" }
+  /bookmarks:
+    get:
+      tags: [progress]
+      summary: List bookmarked structures
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Bookmarks
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/StructureSummary" }
+  /bookmarks/{structureId}:
+    put:
+      tags: [progress]
+      summary: Bookmark a structure (idempotent)
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+      responses:
+        "204": { description: Bookmarked }
+    delete:
+      tags: [progress]
+      summary: Remove a bookmark
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+      responses:
+        "204": { description: Removed }
+
+  # ───────────────────────────── quiz
+  /quizzes:
+    get:
+      tags: [quiz]
+      summary: List available quizzes
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Quizzes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Quiz" }
+  /quiz/attempts:
+    get:
+      tags: [quiz]
+      summary: Own attempts, newest first
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Attempts
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttemptPage" }
+    post:
+      tags: [quiz]
+      summary: Start an attempt (server picks and stores randomised questions)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [quiz_id]
+              properties:
+                quiz_id: { type: string, format: uuid }
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "201":
+          description: Attempt started
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttemptInProgress" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /quiz/attempts/{attemptId}:
+    get:
+      tags: [quiz]
+      summary: Resume an attempt (no correct answers exposed until submitted)
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Attempt
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttemptInProgress" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /quiz/attempts/{attemptId}/answers/{questionId}:
+    put:
+      tags: [quiz]
+      summary: Save or replace the answer to one question (idempotent)
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+        - name: questionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GivenAnswer" }
+      responses:
+        "204": { description: Saved }
+        "409":
+          description: Attempt already submitted or deadline passed
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+  /quiz/attempts/{attemptId}/submit:
+    post:
+      tags: [quiz]
+      summary: Submit and score the attempt on the server
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttemptResult" }
+        "409":
+          description: Already submitted
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /quiz/attempts/{attemptId}/result:
+    get:
+      tags: [quiz]
+      summary: Result of a submitted attempt
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AttemptResult" }
+        "409":
+          description: Not yet submitted
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+
+  # ───────────────────────────── ai
+  /ai/quota:
+    get:
+      tags: [ai]
+      summary: Remaining AI messages for today
+      responses:
+        "200":
+          description: Quota
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AIQuota" }
+  /ai/conversations:
+    get:
+      tags: [ai]
+      summary: Own conversations
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Conversations
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AIConversation" }
+                  total: { type: integer }
+    post:
+      tags: [ai]
+      summary: Start a conversation (optionally about a structure)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                structure_id: { type: [string, "null"], format: uuid }
+                level: { $ref: "#/components/schemas/AILevel" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AIConversation" }
+  /ai/conversations/{conversationId}:
+    get:
+      tags: [ai]
+      summary: Conversation with messages
+      parameters:
+        - $ref: "#/components/parameters/ConversationId"
+      responses:
+        "200":
+          description: Conversation
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/AIConversation"
+                  - type: object
+                    required: [messages]
+                    properties:
+                      messages:
+                        type: array
+                        items: { $ref: "#/components/schemas/AIMessage" }
+        "404": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [ai]
+      summary: Delete a conversation
+      parameters:
+        - $ref: "#/components/parameters/ConversationId"
+      responses:
+        "204": { description: Deleted }
+  /ai/conversations/{conversationId}/messages:
+    post:
+      tags: [ai]
+      summary: Ask a question; response is a Server-Sent Events stream
+      description: |
+        SSE events (each `data:` is JSON):
+        - `meta`      → `{ "message_id": uuid }`
+        - `delta`     → `{ "text": string }`
+        - `citations` → `{ "items": Citation[] }`
+        - `done`      → `{ "grounded": bool | null, "refusal": null | "no_context" | "clinical" | "off_topic" }`
+          (`grounded` is null for template answers: refusals carry no citations)
+        - `error`     → Problem; codes `AI_UNAVAILABLE` (provider failed or timed out, quota not
+          charged) and `AI_DECLINED` (the model chain refused; partial text must be discarded)
+
+        Quota: one unit per answered message; template refusals and errors are not charged.
+      parameters:
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [content]
+              properties:
+                content: { type: string, minLength: 1, maxLength: 2000 }
+                structure_id: { type: [string, "null"], format: uuid }
+                locale: { $ref: "#/components/schemas/Locale" }
+      responses:
+        "200":
+          description: Event stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "403":
+          description: Email not verified (code `EMAIL_NOT_VERIFIED`)
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429":
+          description: Daily AI limit reached (code `AI_QUOTA_EXCEEDED`, `Retry-After` = seconds to UTC midnight)
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /ai/messages/{messageId}/feedback:
+    post:
+      tags: [ai]
+      summary: Rate an assistant message
+      parameters:
+        - name: messageId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [rating]
+              properties:
+                rating: { type: string, enum: [up, down, error] }
+                comment: { type: string, maxLength: 1000 }
+      responses:
+        "204": { description: Saved (a second rating replaces the first) }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  # ───────────────────────────── feedback
+  /feedback:
+    post:
+      tags: [feedback]
+      summary: Report a content error
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [entity_type, entity_id, comment]
+              properties:
+                entity_type:
+                  {
+                    type: string,
+                    enum: [structure, translation, question, ai_message],
+                  }
+                entity_id: { type: string, format: uuid }
+                comment: { type: string, minLength: 5, maxLength: 2000 }
+      responses:
+        "201": { description: Created }
+
+  /feedback/product:
+    post:
+      tags: [feedback]
+      summary: Pilot feedback about the product (signed in; own rate limit). page is a path only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [category, message]
+              properties:
+                category: { $ref: "#/components/schemas/ProductCategory" }
+                rating: { type: [integer, "null"], minimum: 1, maximum: 5 }
+                message: { type: string, minLength: 3, maxLength: 2000 }
+                page:
+                  {
+                    type: [string, "null"],
+                    pattern: "^/[^\\s]*$",
+                    maxLength: 200,
+                  }
+      responses:
+        "201": { description: Created }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  # ───────────────────────────── admin
+  /admin/structures:
+    get:
+      tags: [admin]
+      summary: List structures with all locales and statuses
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/ContentStatus" }
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 100 }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Structures
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AdminStructure" }
+                  total: { type: integer }
+        "403": { $ref: "#/components/responses/Problem" }
+  /admin/structures/{structureId}:
+    patch:
+      tags: [admin]
+      summary: Edit structure fields (Reviewer). code and side are not editable (ADR-045); audited with a diff
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                latin_name: { type: string, minLength: 2, maxLength: 200 }
+                fma_id: { type: [integer, "null"], minimum: 1 }
+                group: { type: string, pattern: "^[a-z][a-z0-9_]{1,49}$" }
+                is_demo: { type: boolean }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminStructure" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /admin/structures/{structureId}/references:
+    get:
+      tags: [admin]
+      summary: References linked to a structure
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+      responses:
+        "200":
+          description: Links
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [reference_id, title, pages]
+                  properties:
+                    reference_id: { type: string, format: uuid }
+                    title: { type: string }
+                    pages: { type: [string, "null"] }
+    put:
+      tags: [admin]
+      summary: Replace the structure's reference links (Reviewer; audited)
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [reference_id]
+                    properties:
+                      reference_id: { type: string, format: uuid }
+                      pages: { type: [string, "null"], maxLength: 50 }
+      responses:
+        "200": { description: The new links (same shape as GET) }
+        "404":
+          {
+            description: "REFERENCE_NOT_FOUND",
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: "#/components/schemas/Problem" } },
+              },
+          }
+  /admin/structures/{structureId}/translations/{locale}:
+    put:
+      tags: [admin]
+      summary: Create or replace a translation (resets status to draft)
+      parameters:
+        - $ref: "#/components/parameters/StructureId"
+        - name: locale
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/Locale" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TranslationWrite" }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Translation" }
+  /admin/workflow/{entityType}/{entityId}/{action}:
+    post:
+      tags: [admin]
+      summary: Content review transition
+      description: |
+        Allowed transitions: draft→in_review (submit), in_review→approved (approve),
+        in_review→changes_requested (request_changes), approved→archived (archive).
+        `approve` requires role content_reviewer or admin and must not be the last editor.
+      parameters:
+        - name: entityType
+          in: path
+          required: true
+          schema: { type: string, enum: [translation, question, reference] }
+        - name: entityId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: action
+          in: path
+          required: true
+          schema:
+            { type: string, enum: [submit, approve, request_changes, archive] }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                comment: { type: string, maxLength: 2000 }
+      responses:
+        "200":
+          description: New status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { $ref: "#/components/schemas/ContentStatus" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: Transition not allowed from current status
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+  /admin/review-queue:
+    get:
+      tags: [admin]
+      summary: Items waiting for review
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Queue
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/ReviewItem" }
+                  total: { type: integer }
+  /admin/references:
+    get:
+      tags: [admin]
+      summary: References with usage counts (Reviewer)
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 100 }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: References
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AdminReference" }
+                  total: { type: integer }
+    post:
+      tags: [admin]
+      summary: Create a reference (status draft; audited)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReferenceWrite" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminReference" }
+  /admin/references/{referenceId}:
+    put:
+      tags: [admin]
+      summary: Replace a reference (back to draft). Archived references are read-only (409 ARCHIVED)
+      parameters:
+        - name: referenceId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReferenceWrite" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminReference" }
+        "409": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [admin]
+      summary: Delete an unused reference. Linked to structures or documents → 409 REFERENCE_IN_USE (archive instead)
+      parameters:
+        - name: referenceId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204": { description: Deleted }
+        "409": { $ref: "#/components/responses/Problem" }
+  /admin/questions:
+    get:
+      tags: [admin]
+      summary: Question bank (Reviewer)
+      parameters:
+        - name: type
+          in: query
+          schema: { $ref: "#/components/schemas/QuestionType" }
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/ContentStatus" }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Questions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AdminQuestion" }
+                  total: { type: integer }
+    post:
+      tags: [admin]
+      summary: Create a question (status draft; audited)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminQuestionWrite" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+  /admin/questions/{questionId}:
+    put:
+      tags: [admin]
+      summary: >-
+        Replace a question (back to draft; approved → version + 1). Answer ids are kept. Once the
+        question is used in attempts its grading key (type, target, answer ids/correctness,
+        pair ids) cannot change: 409 QUESTION_IN_USE (ADR-046)
+      parameters:
+        - name: questionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminQuestionWrite" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminQuestion" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/ValidationProblem" }
+    patch:
+      tags: [admin]
+      summary: Archive or restore a question (Phase 8)
+      parameters:
+        - name: questionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Updated }
+  /admin/models:
+    get:
+      tags: [admin]
+      summary: Models with licence, files, mesh mappings and region structures without a mesh (Reviewer)
+      responses:
+        "200":
+          description: Models
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AdminModel" }
+  /admin/models/{modelId}/mappings/{meshKey}:
+    put:
+      tags: [admin]
+      summary: Re-point one existing mesh to another structure (Admin; target side must be none; audited)
+      parameters:
+        - name: modelId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: meshKey
+          in: path
+          required: true
+          schema: { type: string, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [structure_id]
+              properties:
+                structure_id: { type: string, format: uuid }
+      responses:
+        "200":
+          description: The model after the change
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminModel" }
+        "404":
+          {
+            description: "MESH_NOT_FOUND / STRUCTURE_NOT_FOUND",
+            content:
+              {
+                application/problem+json:
+                  { schema: { $ref: "#/components/schemas/Problem" } },
+              },
+          }
+  /admin/knowledge:
+    get:
+      tags: [admin]
+      summary: Knowledge base status (Reviewer)
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  [documents, chunks, last_indexed_at, embedding_model, sources]
+                properties:
+                  documents: { type: integer }
+                  chunks: { type: integer }
+                  last_indexed_at: { type: [string, "null"], format: date-time }
+                  embedding_model: { type: string }
+                  sources:
+                    type: array
+                    items: { type: string }
+  /admin/knowledge/reindex:
+    post:
+      tags: [admin]
+      summary: >-
+        Incremental re-index of the reference sections (Admin; synchronous; only changed documents
+        are embedded). One run at a time across workers: 409 REINDEX_RUNNING; bad input 409 REINDEX_FAILED
+      responses:
+        "200":
+          description: Result
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, embedded, unchanged, chunks, new_links]
+                properties:
+                  documents: { type: integer }
+                  embedded: { type: integer }
+                  unchanged: { type: integer }
+                  chunks: { type: integer }
+                  new_links: { type: integer }
+        "409": { $ref: "#/components/responses/Problem" }
+  /admin/product-feedback:
+    get:
+      tags: [admin]
+      summary: Pilot feedback with summary (Reviewer)
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [open, resolved, rejected] }
+        - name: category
+          in: query
+          schema: { $ref: "#/components/schemas/ProductCategory" }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Feedback page; items carry no user identity
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total, summary]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          category,
+                          rating,
+                          message,
+                          page,
+                          locale,
+                          status,
+                          created_at,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        category:
+                          { $ref: "#/components/schemas/ProductCategory" }
+                        rating:
+                          { type: [integer, "null"], minimum: 1, maximum: 5 }
+                        message: { type: string }
+                        page: { type: [string, "null"] }
+                        locale: { type: [string, "null"] }
+                        status:
+                          { type: string, enum: [open, resolved, rejected] }
+                        resolution_note: { type: [string, "null"] }
+                        created_at: { type: string, format: date-time }
+                  total: { type: integer }
+                  summary:
+                    type: object
+                    required: [total, open, rated, average_rating, by_category]
+                    properties:
+                      total: { type: integer }
+                      open: { type: integer }
+                      rated: { type: integer }
+                      average_rating: { type: [number, "null"] }
+                      by_category:
+                        {
+                          type: object,
+                          additionalProperties: { type: integer },
+                        }
+  /admin/product-feedback/{feedbackId}:
+    patch:
+      tags: [admin]
+      summary: Resolve or reject pilot feedback (Reviewer; audited)
+      parameters:
+        - name: feedbackId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [resolved, rejected] }
+                resolution_note: { type: [string, "null"], maxLength: 1000 }
+      responses:
+        "200": { description: Updated item }
+  /admin/product-feedback/export.csv:
+    get:
+      tags: [admin]
+      summary: >-
+        CSV export for the pilot report (Admin). UTF-8 with BOM; no user identity; cells that
+        start with = + - @ tab or CR are prefixed with ' (formula injection)
+      responses:
+        "200":
+          description: CSV
+          content:
+            text/csv:
+              schema: { type: string }
+  /admin/users:
+    get:
+      tags: [admin]
+      summary: List users
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 100 }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/User" }
+                  total: { type: integer }
+  /admin/users/{userId}:
+    patch:
+      tags: [admin]
+      summary: Change roles or block a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                roles:
+                  type: array
+                  items: { $ref: "#/components/schemas/Role" }
+                is_active: { type: boolean }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/User" }
+  /admin/audit-logs:
+    get:
+      tags: [admin]
+      summary: Audit log (read-only)
+      parameters:
+        - name: entity_type
+          in: query
+          schema: { type: string }
+        - name: actor_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: from
+          in: query
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          schema: { type: string, format: date-time }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Entries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/AuditLog" }
+                  total: { type: integer }
+  /admin/feedback:
+    get:
+      tags: [admin]
+      summary: Content error reports
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [open, resolved, rejected] }
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Reports
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/FeedbackItem" }
+                  total: { type: integer }
+  /admin/feedback/{feedbackId}:
+    patch:
+      tags: [admin]
+      summary: Resolve or reject a report
+      parameters:
+        - name: feedbackId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties:
+                status: { type: string, enum: [resolved, rejected] }
+                resolution_note: { type: string, maxLength: 2000 }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FeedbackItem" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: ma_refresh
+
+  headers:
+    RefreshCookie:
+      description: "`ma_refresh=<token>; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=2592000`"
+      schema: { type: string }
+
+  parameters:
+    Locale:
+      name: locale
+      in: query
+      schema: { $ref: "#/components/schemas/Locale" }
+    StructureId:
+      name: structureId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    AttemptId:
+      name: attemptId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ConversationId:
+      name: conversationId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PageSize:
+      name: page_size
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    ValidationProblem:
+      description: Validation error
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+
+  schemas:
+    # ── shared
+    Locale:
+      type: string
+      enum: [uz, en, ru, kaa]
+      description: "MVP UI supports uz and en; ru and kaa (Karakalpak) are reserved."
+    Role:
+      type: string
+      enum: [student, teacher, content_reviewer, admin]
+    ContentStatus:
+      type: string
+      enum: [draft, in_review, changes_requested, approved, archived]
+    Side:
+      type: string
+      enum: [left, right, none]
+    Message:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok, degraded, down] }
+        checks:
+          type: object
+          additionalProperties: { type: string }
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          {
+            type: string,
+            format: uri-reference,
+            example: "https://medatlas3d.example/problems/validation",
+          }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string, example: AUTH_INVALID_CREDENTIALS }
+        request_id: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [loc, msg]
+            properties:
+              loc:
+                type: array
+                items: { type: [string, integer] }
+              msg: { type: string }
+
+    # ── auth / users
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required: [full_name, email, password, locale, accepted_terms]
+      properties:
+        full_name: { type: string, minLength: 2, maxLength: 120 }
+        email: { type: string, format: email, maxLength: 254 }
+        password:
+          { type: string, format: password, minLength: 10, maxLength: 128 }
+        locale: { $ref: "#/components/schemas/Locale" }
+        accepted_terms: { type: boolean, const: true }
+        course_year: { type: [integer, "null"], minimum: 1, maximum: 7 }
+        faculty: { type: [string, "null"], maxLength: 120 }
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+    TokenRequest:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token: { type: string, minLength: 20, maxLength: 256 }
+    ResetPasswordRequest:
+      type: object
+      additionalProperties: false
+      required: [token, new_password]
+      properties:
+        token: { type: string, minLength: 20, maxLength: 256 }
+        new_password:
+          { type: string, format: password, minLength: 10, maxLength: 128 }
+    AuthResponse:
+      type: object
+      required: [access_token, token_type, expires_in, user]
+      properties:
+        access_token: { type: string }
+        token_type: { type: string, const: bearer }
+        expires_in: { type: integer, example: 900 }
+        user: { $ref: "#/components/schemas/User" }
+    User:
+      type: object
+      required:
+        [
+          id,
+          full_name,
+          email,
+          locale,
+          roles,
+          email_verified,
+          is_active,
+          created_at,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        full_name: { type: string }
+        email: { type: string, format: email }
+        locale: { $ref: "#/components/schemas/Locale" }
+        roles:
+          type: array
+          items: { $ref: "#/components/schemas/Role" }
+        email_verified: { type: boolean }
+        is_active: { type: boolean }
+        course_year: { type: [integer, "null"] }
+        faculty: { type: [string, "null"] }
+        onboarding_completed: { type: boolean }
+        created_at: { type: string, format: date-time }
+    UserUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        full_name: { type: string, minLength: 2, maxLength: 120 }
+        locale: { $ref: "#/components/schemas/Locale" }
+        course_year: { type: [integer, "null"], minimum: 1, maximum: 7 }
+        faculty: { type: [string, "null"], maxLength: 120 }
+        onboarding_completed: { type: boolean }
+
+    # ── anatomy
+    AnatomySystem:
+      type: object
+      required: [id, code, name, is_available]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: skeletal }
+        name: { type: string }
+        is_available:
+          { type: boolean, description: "false = shown as 'coming soon'" }
+    Names:
+      type: object
+      required: [latin]
+      properties:
+        latin: { type: string, example: Humerus }
+        uz: { type: [string, "null"], example: Yelka suyagi }
+        en: { type: [string, "null"], example: Humerus }
+        ru: { type: [string, "null"] }
+        kaa: { type: [string, "null"] }
+    StructureSummary:
+      type: object
+      required: [id, code, side, parent_id, names, group, is_demo]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: bone.humerus }
+        side: { $ref: "#/components/schemas/Side" }
+        parent_id: { type: [string, "null"], format: uuid }
+        group: { type: string, example: arm }
+        names: { $ref: "#/components/schemas/Names" }
+        is_demo: { type: boolean }
+        # Extensions added in Phase 6 (ADR-028); optional for clients
+        region:
+          { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax], example: upper_limb }
+        sort_order: { type: integer }
+        system:
+          type: string
+          example: skeletal
+          description: System code (skeletal, muscular); extension, ADR-062
+        review_status:
+          type: string
+          enum: [approved, draft]
+          description: draft = names not yet reviewed by an expert; shown only while CONTENT_EXPOSE_DRAFTS=true
+    StructureDetail:
+      allOf:
+        - $ref: "#/components/schemas/StructureSummary"
+        - type: object
+          required:
+            [content, content_locale, content_status, relations, references]
+          properties:
+            content_locale:
+              $ref: "#/components/schemas/Locale"
+            content_status:
+              type: string
+              enum: [approved, fallback_en, unavailable]
+              description: "fallback_en = requested locale not yet approved; English shown"
+            content:
+              type: object
+              properties:
+                location: { type: [string, "null"], description: Markdown }
+                structure: { type: [string, "null"], description: Markdown }
+                function: { type: [string, "null"], description: Markdown }
+            relations:
+              type: array
+              items:
+                type: object
+                required: [type, structure]
+                properties:
+                  type:
+                    {
+                      type: string,
+                      enum:
+                        [articulates_with, attaches_to, part_of, adjacent_to],
+                    }
+                  structure: { $ref: "#/components/schemas/StructureSummary" }
+            references:
+              type: array
+              items: { $ref: "#/components/schemas/Reference" }
+            bookmarked:
+              { type: [boolean, "null"], description: null for guests }
+    SearchResult:
+      type: object
+      required: [structure, matched_text, matched_locale, score]
+      properties:
+        structure: { $ref: "#/components/schemas/StructureSummary" }
+        matched_text: { type: string }
+        matched_locale: { type: string, enum: [la, uz, en, ru, kaa] }
+        score: { type: number }
+        model_codes:
+          type: array
+          items: { type: string }
+    Reference:
+      type: object
+      required: [id, title]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        authors: { type: [string, "null"] }
+        publisher: { type: [string, "null"] }
+        year: { type: [integer, "null"] }
+        edition: { type: [string, "null"] }
+        url: { type: [string, "null"], format: uri }
+        license: { type: [string, "null"] }
+        pages: { type: [string, "null"] }
+    ReferenceWrite:
+      type: object
+      additionalProperties: false
+      required: [title]
+      properties:
+        title: { type: string, minLength: 2, maxLength: 300 }
+        authors: { type: [string, "null"], maxLength: 300 }
+        publisher: { type: [string, "null"], maxLength: 200 }
+        year: { type: [integer, "null"], minimum: 1500, maximum: 2100 }
+        edition: { type: [string, "null"], maxLength: 50 }
+        url: { type: [string, "null"], format: uri }
+        license: { type: [string, "null"], maxLength: 100 }
+        is_open_license: { type: boolean }
+
+    # ── models
+    Model3DSummary:
+      type: object
+      required: [id, code, name, region, is_demo_allowed]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: upper_limb }
+        name: { type: string }
+        region: { type: string }
+        is_demo_allowed: { type: boolean }
+        thumbnail_url: { type: [string, "null"], format: uri }
+    Model3DDetail:
+      allOf:
+        - $ref: "#/components/schemas/Model3DSummary"
+        - type: object
+          required: [version, lods, mesh_map, attribution]
+          properties:
+            version: { type: string }
+            lods:
+              type: array
+              items:
+                type: object
+                required: [level, url, size_bytes, triangles]
+                properties:
+                  level: { type: integer, enum: [0, 1] }
+                  url: { type: string, format: uri }
+                  size_bytes: { type: integer }
+                  triangles: { type: integer }
+                  sha256: { type: string }
+            mesh_map:
+              type: object
+              description: mesh_key → structure reference
+              additionalProperties:
+                type: object
+                required: [structure_id, code, side]
+                properties:
+                  structure_id: { type: string, format: uuid }
+                  code: { type: string }
+                  side: { $ref: "#/components/schemas/Side" }
+            attribution: { type: string }
+            license: { type: string, example: CC-BY-4.0 }
+            # Extensions added in Phase 6 (ADR-028)
+            source_name: { type: string, example: BodyParts3D (DBCLS) }
+            review_status: { type: string, enum: [approved, draft] }
+
+    # ── progress
+    ProgressSummary:
+      type: object
+      required:
+        [
+          overall_mastery,
+          structures_viewed,
+          structures_total,
+          quizzes_taken,
+          avg_score,
+          time_spent_sec,
+          weekly_time,
+          groups,
+          recent_attempts,
+          recommendations,
+        ]
+      properties:
+        overall_mastery: { type: number, minimum: 0, maximum: 1 }
+        structures_viewed: { type: integer }
+        structures_total: { type: integer }
+        quizzes_taken: { type: integer }
+        avg_score: { type: [number, "null"] }
+        time_spent_sec: { type: integer }
+        weekly_time:
+          type: array
+          items:
+            type: object
+            required: [date, seconds]
+            properties:
+              date: { type: string, format: date }
+              seconds: { type: integer }
+        groups:
+          type: array
+          items:
+            type: object
+            required: [group, name, mastery]
+            properties:
+              group: { type: string }
+              name: { type: string }
+              mastery: { type: number }
+        recent_attempts:
+          type: array
+          items: { $ref: "#/components/schemas/AttemptSummary" }
+        recommendations:
+          type: array
+          items:
+            type: object
+            required: [kind, title]
+            properties:
+              kind:
+                { type: string, enum: [review_group, take_quiz, explore_model] }
+              title: { type: string }
+              target: { type: string }
+
+    # ── quiz
+    QuestionType:
+      type: string
+      enum: [single, multi, find_in_3d, match]
+    Quiz:
+      type: object
+      required: [id, title, question_count, time_limit_sec]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, example: carpus }
+        title: { type: string }
+        description: { type: [string, "null"] }
+        question_count: { type: integer }
+        time_limit_sec: { type: [integer, "null"] }
+        model_code:
+          {
+            type: [string, "null"],
+            description: Needed for find_in_3d questions,
+          }
+    PublicQuestion:
+      type: object
+      description: Question as sent during an attempt — never contains correctness data
+      required: [id, type, prompt, order]
+      properties:
+        id: { type: string, format: uuid }
+        order: { type: integer }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        prompt: { type: string }
+        options:
+          type: array
+          description: single/multi
+          items:
+            type: object
+            required: [id, text]
+            properties:
+              id: { type: string, format: uuid }
+              text: { type: string }
+        match_left:
+          type: array
+          items:
+            type: object
+            required: [id, text]
+            properties:
+              id: { type: string }
+              text: { type: string }
+        match_right:
+          type: array
+          items:
+            type: object
+            required: [id, text]
+            properties:
+              id: { type: string }
+              text: { type: string }
+        model_code: { type: [string, "null"] }
+        is_demo: { type: boolean }
+        review_status:
+          type: string
+          description: draft/in_review questions are shown with a badge while CONTENT_EXPOSE_DRAFTS is on (ADR-028, ADR-036)
+    GivenAnswer:
+      type: object
+      additionalProperties: false
+      properties:
+        option_ids:
+          type: array
+          maxItems: 10
+          items: { type: string, format: uuid }
+        structure_id: { type: string, format: uuid }
+        pairs:
+          type: array
+          maxItems: 20
+          items:
+            type: object
+            required: [left, right]
+            properties:
+              left: { type: string }
+              right: { type: string }
+    AttemptSummary:
+      type: object
+      required: [id, quiz_id, quiz_title, started_at, status]
+      properties:
+        id: { type: string, format: uuid }
+        quiz_id: { type: string, format: uuid }
+        quiz_title: { type: string }
+        started_at: { type: string, format: date-time }
+        submitted_at: { type: [string, "null"], format: date-time }
+        status: { type: string, enum: [in_progress, submitted, expired] }
+        score: { type: [number, "null"] }
+        max_score: { type: [number, "null"] }
+    AttemptPage:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/AttemptSummary" }
+        total: { type: integer }
+    AttemptInProgress:
+      type: object
+      required: [id, quiz, started_at, deadline_at, status, questions, answers]
+      properties:
+        id: { type: string, format: uuid }
+        quiz: { $ref: "#/components/schemas/Quiz" }
+        started_at: { type: string, format: date-time }
+        deadline_at: { type: [string, "null"], format: date-time }
+        status: { type: string, enum: [in_progress, submitted, expired] }
+        questions:
+          type: array
+          items: { $ref: "#/components/schemas/PublicQuestion" }
+        answers:
+          type: object
+          description: question_id → saved answer
+          additionalProperties: { $ref: "#/components/schemas/GivenAnswer" }
+    AttemptResult:
+      type: object
+      required: [attempt, score, max_score, percent, duration_sec, items]
+      properties:
+        attempt: { $ref: "#/components/schemas/AttemptSummary" }
+        score: { type: number }
+        max_score: { type: number }
+        percent: { type: number }
+        duration_sec: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            required: [question, given, points, correct]
+            properties:
+              question: { $ref: "#/components/schemas/PublicQuestion" }
+              given: { $ref: "#/components/schemas/GivenAnswer" }
+              points: { type: number }
+              correct:
+                type: object
+                description: Revealed only after submission
+                properties:
+                  option_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  structure_id: { type: string, format: uuid }
+                  pairs:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        left: { type: string }
+                        right: { type: string }
+              explanation: { type: [string, "null"] }
+              structure_code:
+                type: [string, "null"]
+                description: find_in_3d only — structure code to highlight in the 3D result view
+
+    # ── ai
+    AILevel:
+      type: string
+      enum: [basic, intermediate, advanced]
+      default: intermediate
+    AIQuota:
+      type: object
+      required: [limit, used, resets_at]
+      properties:
+        limit: { type: integer }
+        used: { type: integer }
+        resets_at: { type: string, format: date-time }
+    AIConversation:
+      type: object
+      required: [id, title, created_at, level]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        structure_id: { type: [string, "null"], format: uuid }
+        level: { $ref: "#/components/schemas/AILevel" }
+        created_at: { type: string, format: date-time }
+    Citation:
+      type: object
+      required: [index, reference]
+      properties:
+        index: { type: integer, minimum: 1 }
+        reference: { $ref: "#/components/schemas/Reference" }
+        structure_id: { type: [string, "null"], format: uuid }
+        snippet: { type: string, maxLength: 300 }
+        review_status:
+          type: string
+          enum: [approved, draft]
+          description: Extension (ADR-032). "draft" while the source is not expert-reviewed.
+    AIMessage:
+      type: object
+      required: [id, role, content, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [user, assistant] }
+        content: { type: string }
+        citations:
+          type: array
+          items: { $ref: "#/components/schemas/Citation" }
+        grounded: { type: [boolean, "null"] }
+        refusal:
+          {
+            type: [string, "null"],
+            enum: [no_context, clinical, off_topic, null],
+          }
+        created_at: { type: string, format: date-time }
+
+    # ── admin
+    Translation:
+      type: object
+      required: [id, locale, name, status, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        locale: { $ref: "#/components/schemas/Locale" }
+        name: { type: string }
+        synonyms:
+          type: array
+          items: { type: string }
+        location: { type: [string, "null"] }
+        structure: { type: [string, "null"] }
+        function: { type: [string, "null"] }
+        status: { $ref: "#/components/schemas/ContentStatus" }
+        is_demo: { type: boolean }
+        updated_by: { type: [string, "null"], format: uuid }
+        reviewed_by: { type: [string, "null"], format: uuid }
+        reviewed_at: { type: [string, "null"], format: date-time }
+        updated_at: { type: string, format: date-time }
+    TranslationWrite:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 200 }
+        synonyms:
+          type: array
+          maxItems: 20
+          items: { type: string, maxLength: 200 }
+        location: { type: [string, "null"], maxLength: 5000 }
+        structure: { type: [string, "null"], maxLength: 10000 }
+        function: { type: [string, "null"], maxLength: 5000 }
+        is_demo: { type: boolean, default: false }
+    AdminStructure:
+      allOf:
+        - $ref: "#/components/schemas/StructureSummary"
+        - type: object
+          required: [latin_name, translations]
+          properties:
+            latin_name: { type: string }
+            fma_id: { type: [integer, "null"] }
+            system_code: { type: string }
+            region: { type: string }
+            sort_order: { type: integer }
+            translations:
+              type: array
+              items: { $ref: "#/components/schemas/Translation" }
+            reference_ids:
+              type: array
+              items: { type: string, format: uuid }
+    AdminStructureWrite:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          { type: string, pattern: "^[a-z]+(\\.[a-z0-9_]+)+$", maxLength: 100 }
+        side: { $ref: "#/components/schemas/Side" }
+        system_code: { type: string }
+        region: { type: string }
+        group: { type: string }
+        parent_id: { type: [string, "null"], format: uuid }
+        latin_name: { type: string, maxLength: 200 }
+        fma_id: { type: [integer, "null"] }
+        sort_order: { type: integer }
+        is_demo: { type: boolean }
+        reference_ids:
+          type: array
+          items: { type: string, format: uuid }
+    ReviewItem:
+      type: object
+      required: [entity_type, entity_id, title, status, submitted_at]
+      properties:
+        entity_type: { type: string, enum: [translation, question, reference] }
+        entity_id: { type: string, format: uuid }
+        title: { type: string }
+        locale: { type: [string, "null"] }
+        status: { $ref: "#/components/schemas/ContentStatus" }
+        submitted_by: { type: [string, "null"], format: uuid }
+        submitted_at: { type: string, format: date-time }
+    AdminQuestion:
+      allOf:
+        - $ref: "#/components/schemas/AdminQuestionWrite"
+        - type: object
+          required: [id, status, created_at]
+          properties:
+            id: { type: string, format: uuid }
+            status: { $ref: "#/components/schemas/ContentStatus" }
+            created_at: { type: string, format: date-time }
+    AdminQuestionWrite:
+      type: object
+      additionalProperties: false
+      description: >-
+        single: 2–8 answers, exactly one correct; multi: 2–8 answers, at least one correct;
+        match: 2–8 pairs; find_in_3d: structure_id, no answers or pairs
+      required: [type, prompt]
+      properties:
+        type: { $ref: "#/components/schemas/QuestionType" }
+        structure_id: { type: [string, "null"], format: uuid }
+        difficulty: { type: integer, minimum: 1, maximum: 3, default: 2 }
+        prompt: { $ref: "#/components/schemas/LocalizedText" }
+        explanation:
+          oneOf:
+            - $ref: "#/components/schemas/LocalizedText"
+            - type: "null"
+        answers:
+          type: array
+          maxItems: 8
+          items:
+            type: object
+            additionalProperties: false
+            required: [content, is_correct]
+            properties:
+              id:
+                {
+                  type: string,
+                  format: uuid,
+                  description: keep an existing answer,
+                }
+              content: { $ref: "#/components/schemas/LocalizedText" }
+              is_correct: { type: boolean }
+        match_pairs:
+          type: array
+          maxItems: 8
+          items:
+            type: object
+            additionalProperties: false
+            required: [left, right]
+            properties:
+              id: { type: string, pattern: "^p[0-9]{1,3}$" }
+              left: { $ref: "#/components/schemas/LocalizedText" }
+              right: { $ref: "#/components/schemas/LocalizedText" }
+        is_demo: { type: boolean, default: false }
+    LocalizedText:
+      type: object
+      required: [uz, en]
+      properties:
+        uz: { type: string, minLength: 1 }
+        en: { type: string, minLength: 1 }
+    ProductCategory:
+      type: string
+      enum: [bug, idea, content, praise, other]
+    AdminReference:
+      allOf:
+        - $ref: "#/components/schemas/Reference"
+        - type: object
+          required:
+            [
+              is_open_license,
+              status,
+              structure_count,
+              document_count,
+              updated_at,
+            ]
+          properties:
+            is_open_license: { type: boolean }
+            status: { $ref: "#/components/schemas/ContentStatus" }
+            structure_count: { type: integer }
+            document_count: { type: integer }
+            updated_at: { type: string, format: date-time }
+    AdminModel:
+      type: object
+      required:
+        [
+          id,
+          code,
+          version,
+          region,
+          license,
+          commercial_use_ok,
+          files,
+          mapped_meshes,
+          region_structures,
+          structures_without_mesh,
+          mappings,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        version: { type: string }
+        region: { type: string }
+        is_current: { type: boolean }
+        source_name: { type: string }
+        source_url: { type: [string, "null"], format: uri }
+        license: { type: string }
+        attribution_text: { type: string }
+        commercial_use_ok: { type: boolean }
+        review_status: { $ref: "#/components/schemas/ContentStatus" }
+        is_demo_allowed: { type: boolean }
+        files:
+          type: array
+          items:
+            type: object
+            properties:
+              lod_level: { type: integer }
+              storage_key: { type: string }
+              size_bytes: { type: integer }
+              triangles: { type: integer }
+        mapped_meshes: { type: integer }
+        region_structures: { type: integer }
+        structures_without_mesh:
+          type: array
+          items: { type: string, description: structure code }
+        mappings:
+          type: array
+          items:
+            type: object
+            properties:
+              mesh_key: { type: string }
+              structure_id: { type: string, format: uuid }
+              structure_code: { type: string }
+              latin_name: { type: string }
+    AuditLog:
+      type: object
+      required: [id, action, entity_type, created_at]
+      properties:
+        id: { type: integer }
+        actor_id: { type: [string, "null"], format: uuid }
+        action: { type: string, example: translation.approve }
+        entity_type: { type: string }
+        entity_id: { type: [string, "null"] }
+        diff: { type: [object, "null"] }
+        created_at: { type: string, format: date-time }
+    FeedbackItem:
+      type: object
+      required: [id, entity_type, entity_id, comment, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        entity_type: { type: string }
+        entity_id: { type: string, format: uuid }
+        comment: { type: string }
+        status: { type: string, enum: [open, resolved, rejected] }
+        resolution_note: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }

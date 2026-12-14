@@ -1,0 +1,25 @@
+# Build context is the repository root (backend and frontend images both need shared files).
+**/.git
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/dist
+**/playwright-report
+**/test-results
+**/.outbox
+**/.coverage
+**/htmlcov
+.env
+.env.*
+!.env.example
+!.env.production.example
+assets-pipeline/source
+assets-pipeline/output
+assets-pipeline/node_modules
+knowledge-base/source
+loadtest
+docs
+.claude

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MedAtlas 3D — Student Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Serif+4:ital,wght@1,400;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#07111F}
+a{color:#5EEAD4;text-decoration:none}a:hover{color:#99F6E4}
+</style>
+</helmet>
+<div style="min-height: 1040px; background: #07111F; color: #E8F1FA; font-family: Inter, system-ui, sans-serif">
+
+  <header style="height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 20px; border-bottom: 1px solid #1E3A5F; background: #0B1A2E; flex-wrap: wrap">
+    <a href="Dashboard.dc.html" style="display: flex; align-items: center; gap: 10px; color: #E8F1FA">
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#07111F" stroke="#23406A"></rect><ellipse cx="32" cy="32" rx="20" ry="8" fill="none" stroke="#2DD4BF" stroke-width="3" transform="rotate(-30 32 32)"></ellipse><path d="M22 42 L22 22 L32 34 L42 22 L42 42" fill="none" stroke="#E8F1FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">MedAtlas <span style="color: #2DD4BF">3D</span></span>
+    </a>
+    <nav aria-label="Asosiy" style="display: flex; gap: 4px; font-size: 14px; font-weight: 500">
+      <a href="Dashboard.dc.html" aria-current="page" style="padding: 8px 12px; border-radius: 8px; color: #E8F1FA; background: #12263F">Kabinet</a>
+      <a href="Explorer.dc.html" style="padding: 8px 12px; border-radius: 8px; color: #9DB2C8">3D Atlas</a>
+      <a href="Quiz.dc.html" style="padding: 8px 12px; border-radius: 8px; color: #9DB2C8">Testlar</a>
+    </nav>
+    <div style="flex: 1"></div>
+    <button type="button" aria-label="Profil: Dilnoza" style="width: 40px; height: 40px; border: 0; border-radius: 999px; background: #1E3A5F; color: #E8F1FA; font: 600 14px Inter, sans-serif">D</button>
+  </header>
+
+  <div style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+        <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; line-height: 40px">Xush kelibsiz, Dilnoza</h1>
+        <p style="margin: 0; color: #9DB2C8; font-size: 16px">Bugun kaft usti suyaklarini takrorlash vaqti — u eng zaif mavzuingiz.</p>
+      </div>
+      <a href="Explorer.dc.html" style="flex: 0 1 460px; display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #0B1A2E; border: 1px solid #23406A; border-radius: 16px; color: #E8F1FA">
+        <span style="flex: none; width: 52px; height: 52px; border-radius: 12px; background: rgba(45,212,191,0.12); display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: #9DB2C8">Davom ettirish</span><span style="display: block; font-weight: 600; font-size: 16px">Kaft usti suyaklari · 3 / 8 koʻrilgan</span></span>
+        <span style="flex: none; height: 40px; padding: 0 14px; border-radius: 10px; background: #2DD4BF; color: #04201C; font-weight: 600; font-size: 14px; display: grid; place-items: center">Ochish</span>
+      </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+      <div style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px"><div style="font-size: 13px; color: #9DB2C8">Umumiy oʻzlashtirish</div><div style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 36px">61%</div><div style="margin-top: 10px; height: 6px; border-radius: 3px; background: #1E3A5F"><div style="width: 61%; height: 6px; border-radius: 3px; background: #2DD4BF"></div></div></div>
+      <div style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px"><div style="font-size: 13px; color: #9DB2C8">Oʻrganilgan suyaklar</div><div style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 36px">27 <span style="font-size: 18px; color: #9DB2C8; font-weight: 600">/ 63</span></div><div style="margin-top: 6px; font-size: 13px; color: #9DB2C8">Yuqori 19 · Pastki 8</div></div>
+      <div style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px"><div style="font-size: 13px; color: #9DB2C8">Testlar</div><div style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 36px">6</div><div style="margin-top: 6px; font-size: 13px; color: #9DB2C8">Oʻrtacha natija 74%</div></div>
+      <div style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px"><div style="font-size: 13px; color: #9DB2C8">Bu hafta</div><div style="margin-top: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 36px">3 s 31 d</div><div style="margin-top: 6px; font-size: 13px; color: #9DB2C8">5 kun faol</div></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px">
+      <section style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px 22px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Oʻqishga sarflangan vaqt</h2><span style="font-size: 13px; color: #9DB2C8">daqiqa / kun</span></div>
+        <svg viewBox="0 0 560 200" role="img" aria-label="Haftalik vaqt: Du 35, Se 50, Ch 0, Pa 42, Ju 64, Sh 20, Ya 0 daqiqa" style="width: 100%; height: auto; margin-top: 12px">
+          <g stroke="#1E3A5F" stroke-width="1"><line x1="40" y1="170" x2="540" y2="170"></line><line x1="40" y1="105.7" x2="540" y2="105.7" stroke-dasharray="2 4"></line><line x1="40" y1="41.4" x2="540" y2="41.4" stroke-dasharray="2 4"></line></g>
+          <g fill="#9DB2C8" font-family="Inter, sans-serif" font-size="11" text-anchor="end"><text x="32" y="174">0</text><text x="32" y="109.7">30</text><text x="32" y="45.4">60</text></g>
+          <g fill="#2DD4BF">
+            <path d="M61.7 170 V99 Q61.7 95 65.7 95 H85.7 Q89.7 95 89.7 99 V170 Z"><title>Dushanba: 35 daqiqa</title></path>
+            <path d="M133.1 170 V67 Q133.1 63 137.1 63 H157.1 Q161.1 63 161.1 67 V170 Z"><title>Seshanba: 50 daqiqa</title></path>
+            <path d="M276 170 V84 Q276 80 280 80 H300 Q304 80 304 84 V170 Z"><title>Payshanba: 42 daqiqa</title></path>
+            <path d="M347.4 170 V37 Q347.4 33 351.4 33 H371.4 Q375.4 33 375.4 37 V170 Z"><title>Juma: 64 daqiqa</title></path>
+            <path d="M418.9 170 V131 Q418.9 127 422.9 127 H442.9 Q446.9 127 446.9 131 V170 Z"><title>Shanba: 20 daqiqa</title></path>
+          </g>
+          <text x="361.4" y="25" fill="#E8F1FA" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">64</text>
+          <g fill="#9DB2C8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><text x="75.7" y="192">Du</text><text x="147.1" y="192">Se</text><text x="218.6" y="192">Ch</text><text x="290" y="192">Pa</text><text x="361.4" y="192">Ju</text><text x="432.9" y="192">Sh</text><text x="504.3" y="192">Ya</text></g>
+        </svg>
+        <a href="#" style="display: inline-block; margin-top: 6px; font-size: 13px">Jadval koʻrinishida</a>
+      </section>
+
+      <section style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px 22px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Mavzular boʻyicha oʻzlashtirish</h2><span style="font-size: 13px; color: #9DB2C8">Yuqori mucha</span></div>
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 14px">
+              <span>{{g.name}}</span>
+              <span style="height: 10px; border-radius: 5px; background: #1E3A5F"><span style="display: block; height: 10px; border-radius: 5px; width: {{g.width}}; background: #2DD4BF"></span></span>
+              <span style="text-align: right; font-weight: 600">{{g.pct}} <span style="color: {{g.markColor}}">{{g.mark}}</span></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 14px; font-size: 12px; color: #9DB2C8">▲ kuchli (≥ 75%) · ▼ takrorlash kerak (&lt; 50%)</div>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px">
+      <section style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px 22px">
+        <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Tavsiyalar</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <a href="Quiz.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #12263F; color: #E8F1FA"><span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(251,191,36,0.14); color: #FCD34D; display: grid; place-items: center; font-weight: 700">▼</span><span style="flex: 1; font-size: 14px; line-height: 20px"><b>Kaft usti suyaklari — 38%</b><br><span style="color: #9DB2C8">Takrorlash testi · 10 savol</span></span></a>
+          <a href="Explorer.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #12263F; color: #E8F1FA"><span style="flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(45,212,191,0.14); color: #5EEAD4; display: grid; place-items: center; font-weight: 700">3D</span><span style="flex: 1; font-size: 14px; line-height: 20px"><b>Pastki mucha modelini oching</b><br><span style="color: #9DB2C8">31 suyakdan 8 tasi koʻrilgan</span></span></a>
+        </div>
+      </section>
+      <section style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px 22px">
+        <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Oxirgi testlar</h2>
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{attempts}}" as="a" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1E3A5F; font-size: 14px">
+              <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 500">{{a.title}}</span><span style="display: block; font-size: 12px; color: #9DB2C8">{{a.date}}</span></span>
+              <span style="font-weight: 700; font-size: 16px">{{a.score}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="background: #0B1A2E; border: 1px solid #1E3A5F; border-radius: 16px; padding: 20px 22px">
+        <h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px">Saqlanganlar</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <a href="Explorer.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #12263F; font-size: 14px; color: #E8F1FA">Yelka suyagi <i style="font-family: 'Source Serif 4', serif; color: #5EEAD4">Humerus</i></a>
+          <a href="Explorer.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #12263F; font-size: 14px; color: #E8F1FA">Qayiqsimon suyak <i style="font-family: 'Source Serif 4', serif; color: #5EEAD4">Os scaphoideum</i></a>
+          <a href="Explorer.dc.html" style="padding: 8px 12px; border-radius: 10px; background: #12263F; font-size: 14px; color: #E8F1FA">Son suyagi <i style="font-family: 'Source Serif 4', serif; color: #5EEAD4">Femur</i></a>
+        </div>
+      </section>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #6B819A">Maket: barcha raqamlar namuna maʼlumotlar.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const raw = [['Yelka kamari', 78], ['Yelka', 85], ['Bilak', 66], ['Kaft usti suyaklari', 38], ['Kaft suyaklari', 52], ['Barmoq falangalari', 47]];
+const groups = raw.map(([name, v]) => ({
+  name, pct: v + '%', width: v + '%',
+  mark: v >= 75 ? '▲' : (v < 50 ? '▼' : ''),
+  markColor: v >= 75 ? '#86EFAC' : '#FCD34D'
+}));
+const attempts = [
+  { title: 'Kaft usti suyaklari', date: '8-dekabr · 10 savol · 6 daq', score: '40%' },
+  { title: 'Yelka kamari va yelka', date: '6-dekabr · 15 savol · 9 daq', score: '87%' },
+  { title: 'Aralash: yuqori mucha', date: '4-dekabr · 20 savol · 14 daq', score: '75%' }
+];
+return { groups, attempts };
+}
+}
+</script>
+</body>
+</html>

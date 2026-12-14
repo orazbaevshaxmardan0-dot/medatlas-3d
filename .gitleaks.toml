@@ -1,0 +1,28 @@
+# gitleaks (SRS SEC-08): default rules; generated/third-party folders are not scanned.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "dependencies, build output, local-only files"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)dist/''',
+  '''(^|/)playwright-report/''',
+  '''(^|/)test-results/''',
+  '''(^|/)\.outbox/''',
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.env$''',
+  '''(^|/)\.env\.production$''',
+  '''(^|/)backups/''',
+  '''frontend/public/models/upper_limb/''',
+]
+
+[[allowlists]]
+description = "empty KEY= placeholders in .env.example (the match runs on into the next line)"
+regexTarget = "match"
+regexes = ['''_API_KEY=\s*\n''']
+
+[[allowlists]]
+description = "fake token used by frontend unit tests"
+regexes = ['''abcdefghij_KLMN-123''']

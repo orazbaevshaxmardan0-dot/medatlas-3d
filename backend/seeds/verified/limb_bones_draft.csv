@@ -1,0 +1,120 @@
+code,region,group,sort_order,latin_name,en_name,uz_name_draft,bilateral,fma_id,review_status
+bone.clavicle,upper_limb,shoulder_girdle,1,Clavicula,Clavicle,O'mrov suyagi,true,,draft
+bone.scapula,upper_limb,shoulder_girdle,2,Scapula,Scapula,Kurak suyagi,true,,draft
+bone.humerus,upper_limb,arm,3,Humerus,Humerus,Yelka suyagi,true,,draft
+bone.radius,upper_limb,forearm,4,Radius,Radius,Bilak suyagi,true,,draft
+bone.ulna,upper_limb,forearm,5,Ulna,Ulna,Tirsak suyagi,true,,draft
+bone.scaphoid,upper_limb,carpus,6,Os scaphoideum,Scaphoid bone,Qayiqsimon suyak,true,,draft
+bone.lunate,upper_limb,carpus,7,Os lunatum,Lunate bone,Yarimoysimon suyak,true,,draft
+bone.triquetrum,upper_limb,carpus,8,Os triquetrum,Triquetrum,Uchqirrali suyak,true,,draft
+bone.pisiform,upper_limb,carpus,9,Os pisiforme,Pisiform bone,No'xatsimon suyak,true,,draft
+bone.trapezium,upper_limb,carpus,10,Os trapezium,Trapezium,Katta trapetsiyasimon suyak,true,,draft
+bone.trapezoid,upper_limb,carpus,11,Os trapezoideum,Trapezoid bone,Kichik trapetsiyasimon suyak,true,,draft
+bone.capitate,upper_limb,carpus,12,Os capitatum,Capitate bone,Boshchali suyak,true,,draft
+bone.hamate,upper_limb,carpus,13,Os hamatum,Hamate bone,Ilmoqli suyak,true,,draft
+bone.metacarpal_1,upper_limb,metacarpus,14,Os metacarpi I,First metacarpal bone,I kaft suyagi,true,,draft
+bone.metacarpal_2,upper_limb,metacarpus,15,Os metacarpi II,Second metacarpal bone,II kaft suyagi,true,,draft
+bone.metacarpal_3,upper_limb,metacarpus,16,Os metacarpi III,Third metacarpal bone,III kaft suyagi,true,,draft
+bone.metacarpal_4,upper_limb,metacarpus,17,Os metacarpi IV,Fourth metacarpal bone,IV kaft suyagi,true,,draft
+bone.metacarpal_5,upper_limb,metacarpus,18,Os metacarpi V,Fifth metacarpal bone,V kaft suyagi,true,,draft
+bone.hand_phalanx_1_proximal,upper_limb,hand_phalanges,19,Phalanx proximalis pollicis,Proximal phalanx of thumb,Bosh barmoqning proksimal falangasi,true,,draft
+bone.hand_phalanx_1_distal,upper_limb,hand_phalanges,20,Phalanx distalis pollicis,Distal phalanx of thumb,Bosh barmoqning distal falangasi,true,,draft
+bone.hand_phalanx_2_proximal,upper_limb,hand_phalanges,21,Phalanx proximalis digiti II manus,Proximal phalanx of index finger,Ko'rsatkich barmoqning proksimal falangasi,true,,draft
+bone.hand_phalanx_2_middle,upper_limb,hand_phalanges,22,Phalanx media digiti II manus,Middle phalanx of index finger,Ko'rsatkich barmoqning o'rta falangasi,true,,draft
+bone.hand_phalanx_2_distal,upper_limb,hand_phalanges,23,Phalanx distalis digiti II manus,Distal phalanx of index finger,Ko'rsatkich barmoqning distal falangasi,true,,draft
+bone.hand_phalanx_3_proximal,upper_limb,hand_phalanges,24,Phalanx proximalis digiti III manus,Proximal phalanx of middle finger,O'rta barmoqning proksimal falangasi,true,,draft
+bone.hand_phalanx_3_middle,upper_limb,hand_phalanges,25,Phalanx media digiti III manus,Middle phalanx of middle finger,O'rta barmoqning o'rta falangasi,true,,draft
+bone.hand_phalanx_3_distal,upper_limb,hand_phalanges,26,Phalanx distalis digiti III manus,Distal phalanx of middle finger,O'rta barmoqning distal falangasi,true,,draft
+bone.hand_phalanx_4_proximal,upper_limb,hand_phalanges,27,Phalanx proximalis digiti IV manus,Proximal phalanx of ring finger,Nomsiz barmoqning proksimal falangasi,true,,draft
+bone.hand_phalanx_4_middle,upper_limb,hand_phalanges,28,Phalanx media digiti IV manus,Middle phalanx of ring finger,Nomsiz barmoqning o'rta falangasi,true,,draft
+bone.hand_phalanx_4_distal,upper_limb,hand_phalanges,29,Phalanx distalis digiti IV manus,Distal phalanx of ring finger,Nomsiz barmoqning distal falangasi,true,,draft
+bone.hand_phalanx_5_proximal,upper_limb,hand_phalanges,30,Phalanx proximalis digiti V manus,Proximal phalanx of little finger,Jimjiloqning proksimal falangasi,true,,draft
+bone.hand_phalanx_5_middle,upper_limb,hand_phalanges,31,Phalanx media digiti V manus,Middle phalanx of little finger,Jimjiloqning o'rta falangasi,true,,draft
+bone.hand_phalanx_5_distal,upper_limb,hand_phalanges,32,Phalanx distalis digiti V manus,Distal phalanx of little finger,Jimjiloqning distal falangasi,true,,draft
+bone.hip_bone,lower_limb,pelvic_girdle,33,Os coxae,Hip bone,Chanoq suyagi,true,,draft
+bone.femur,lower_limb,thigh,34,Femur,Femur,Son suyagi,true,,draft
+bone.patella,lower_limb,knee,35,Patella,Patella,Tizza qopqog'i,true,,draft
+bone.tibia,lower_limb,leg,36,Tibia,Tibia,Katta boldir suyagi,true,,draft
+bone.fibula,lower_limb,leg,37,Fibula,Fibula,Kichik boldir suyagi,true,,draft
+bone.talus,lower_limb,tarsus,38,Talus,Talus,Oshiq suyagi,true,,draft
+bone.calcaneus,lower_limb,tarsus,39,Calcaneus,Calcaneus,Tovon suyagi,true,,draft
+bone.navicular,lower_limb,tarsus,40,Os naviculare,Navicular bone,Qayiqsimon suyak (oyoq),true,,draft
+bone.cuboid,lower_limb,tarsus,41,Os cuboideum,Cuboid bone,Kubsimon suyak,true,,draft
+bone.cuneiform_medial,lower_limb,tarsus,42,Os cuneiforme mediale,Medial cuneiform bone,Medial ponasimon suyak,true,,draft
+bone.cuneiform_intermediate,lower_limb,tarsus,43,Os cuneiforme intermedium,Intermediate cuneiform bone,Oraliq ponasimon suyak,true,,draft
+bone.cuneiform_lateral,lower_limb,tarsus,44,Os cuneiforme laterale,Lateral cuneiform bone,Lateral ponasimon suyak,true,,draft
+bone.metatarsal_1,lower_limb,metatarsus,45,Os metatarsi I,First metatarsal bone,I oyoq kafti suyagi,true,,draft
+bone.metatarsal_2,lower_limb,metatarsus,46,Os metatarsi II,Second metatarsal bone,II oyoq kafti suyagi,true,,draft
+bone.metatarsal_3,lower_limb,metatarsus,47,Os metatarsi III,Third metatarsal bone,III oyoq kafti suyagi,true,,draft
+bone.metatarsal_4,lower_limb,metatarsus,48,Os metatarsi IV,Fourth metatarsal bone,IV oyoq kafti suyagi,true,,draft
+bone.metatarsal_5,lower_limb,metatarsus,49,Os metatarsi V,Fifth metatarsal bone,V oyoq kafti suyagi,true,,draft
+bone.foot_phalanx_1_proximal,lower_limb,foot_phalanges,50,Phalanx proximalis hallucis,Proximal phalanx of great toe,Oyoq bosh barmog'ining proksimal falangasi,true,,draft
+bone.foot_phalanx_1_distal,lower_limb,foot_phalanges,51,Phalanx distalis hallucis,Distal phalanx of great toe,Oyoq bosh barmog'ining distal falangasi,true,,draft
+bone.foot_phalanx_2_proximal,lower_limb,foot_phalanges,52,Phalanx proximalis digiti II pedis,Proximal phalanx of second toe,Oyoq II barmog'ining proksimal falangasi,true,,draft
+bone.foot_phalanx_2_middle,lower_limb,foot_phalanges,53,Phalanx media digiti II pedis,Middle phalanx of second toe,Oyoq II barmog'ining o'rta falangasi,true,,draft
+bone.foot_phalanx_2_distal,lower_limb,foot_phalanges,54,Phalanx distalis digiti II pedis,Distal phalanx of second toe,Oyoq II barmog'ining distal falangasi,true,,draft
+bone.foot_phalanx_3_proximal,lower_limb,foot_phalanges,55,Phalanx proximalis digiti III pedis,Proximal phalanx of third toe,Oyoq III barmog'ining proksimal falangasi,true,,draft
+bone.foot_phalanx_3_middle,lower_limb,foot_phalanges,56,Phalanx media digiti III pedis,Middle phalanx of third toe,Oyoq III barmog'ining o'rta falangasi,true,,draft
+bone.foot_phalanx_3_distal,lower_limb,foot_phalanges,57,Phalanx distalis digiti III pedis,Distal phalanx of third toe,Oyoq III barmog'ining distal falangasi,true,,draft
+bone.foot_phalanx_4_proximal,lower_limb,foot_phalanges,58,Phalanx proximalis digiti IV pedis,Proximal phalanx of fourth toe,Oyoq IV barmog'ining proksimal falangasi,true,,draft
+bone.foot_phalanx_4_middle,lower_limb,foot_phalanges,59,Phalanx media digiti IV pedis,Middle phalanx of fourth toe,Oyoq IV barmog'ining o'rta falangasi,true,,draft
+bone.foot_phalanx_4_distal,lower_limb,foot_phalanges,60,Phalanx distalis digiti IV pedis,Distal phalanx of fourth toe,Oyoq IV barmog'ining distal falangasi,true,,draft
+bone.foot_phalanx_5_proximal,lower_limb,foot_phalanges,61,Phalanx proximalis digiti V pedis,Proximal phalanx of little toe,Oyoq V barmog'ining proksimal falangasi,true,,draft
+bone.foot_phalanx_5_middle,lower_limb,foot_phalanges,62,Phalanx media digiti V pedis,Middle phalanx of little toe,Oyoq V barmog'ining o'rta falangasi,true,,draft
+bone.foot_phalanx_5_distal,lower_limb,foot_phalanges,63,Phalanx distalis digiti V pedis,Distal phalanx of little toe,Oyoq V barmog'ining distal falangasi,true,,draft
+bone.frontal,skull,neurocranium,64,Os frontale,Frontal bone,Peshona suyagi,false,,draft
+bone.parietal,skull,neurocranium,65,Os parietale,Parietal bone,Tepa suyagi,true,,draft
+bone.occipital,skull,neurocranium,66,Os occipitale,Occipital bone,Ensa suyagi,false,,draft
+bone.temporal,skull,neurocranium,67,Os temporale,Temporal bone,Chakka suyagi,true,,draft
+bone.sphenoid,skull,neurocranium,68,Os sphenoidale,Sphenoid bone,Ponasimon suyak,false,,draft
+bone.ethmoid,skull,neurocranium,69,Os ethmoidale,Ethmoid bone,G'alvirsimon suyak,false,,draft
+bone.maxilla,skull,viscerocranium,70,Maxilla,Maxilla,Yuqori jag' suyagi,true,,draft
+bone.zygomatic,skull,viscerocranium,71,Os zygomaticum,Zygomatic bone,Yonoq suyagi,true,,draft
+bone.nasal,skull,viscerocranium,72,Os nasale,Nasal bone,Burun suyagi,true,,draft
+bone.lacrimal,skull,viscerocranium,73,Os lacrimale,Lacrimal bone,Ko'z yosh suyagi,true,,draft
+bone.palatine,skull,viscerocranium,74,Os palatinum,Palatine bone,Tanglay suyagi,true,,draft
+bone.inferior_nasal_concha,skull,viscerocranium,75,Concha nasalis inferior,Inferior nasal concha,Pastki burun chig'anog'i,true,,draft
+bone.vomer,skull,viscerocranium,76,Vomer,Vomer,Dimog' suyagi,false,,draft
+bone.mandible,skull,viscerocranium,77,Mandibula,Mandible,Pastki jag' suyagi,false,,draft
+bone.hyoid,skull,hyoid,78,Os hyoideum,Hyoid bone,Til osti suyagi,false,,draft
+bone.vertebra_c1,vertebral_column,cervical_vertebrae,79,Atlas (vertebra cervicalis I),Atlas,Birinchi bo'yin umurtqasi (atlant),false,,draft
+bone.vertebra_c2,vertebral_column,cervical_vertebrae,80,Axis (vertebra cervicalis II),Axis,Ikkinchi bo'yin umurtqasi (aksis),false,,draft
+bone.vertebra_c3,vertebral_column,cervical_vertebrae,81,Vertebra cervicalis III,Third cervical vertebra,Uchinchi bo'yin umurtqasi,false,,draft
+bone.vertebra_c4,vertebral_column,cervical_vertebrae,82,Vertebra cervicalis IV,Fourth cervical vertebra,To'rtinchi bo'yin umurtqasi,false,,draft
+bone.vertebra_c5,vertebral_column,cervical_vertebrae,83,Vertebra cervicalis V,Fifth cervical vertebra,Beshinchi bo'yin umurtqasi,false,,draft
+bone.vertebra_c6,vertebral_column,cervical_vertebrae,84,Vertebra cervicalis VI,Sixth cervical vertebra,Oltinchi bo'yin umurtqasi,false,,draft
+bone.vertebra_c7,vertebral_column,cervical_vertebrae,85,Vertebra cervicalis VII (vertebra prominens),Seventh cervical vertebra,Yettinchi bo'yin umurtqasi,false,,draft
+bone.vertebra_t1,vertebral_column,thoracic_vertebrae,86,Vertebra thoracica I,First thoracic vertebra,Birinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t2,vertebral_column,thoracic_vertebrae,87,Vertebra thoracica II,Second thoracic vertebra,Ikkinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t3,vertebral_column,thoracic_vertebrae,88,Vertebra thoracica III,Third thoracic vertebra,Uchinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t4,vertebral_column,thoracic_vertebrae,89,Vertebra thoracica IV,Fourth thoracic vertebra,To'rtinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t5,vertebral_column,thoracic_vertebrae,90,Vertebra thoracica V,Fifth thoracic vertebra,Beshinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t6,vertebral_column,thoracic_vertebrae,91,Vertebra thoracica VI,Sixth thoracic vertebra,Oltinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t7,vertebral_column,thoracic_vertebrae,92,Vertebra thoracica VII,Seventh thoracic vertebra,Yettinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t8,vertebral_column,thoracic_vertebrae,93,Vertebra thoracica VIII,Eighth thoracic vertebra,Sakkizinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t9,vertebral_column,thoracic_vertebrae,94,Vertebra thoracica IX,Ninth thoracic vertebra,To'qqizinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t10,vertebral_column,thoracic_vertebrae,95,Vertebra thoracica X,Tenth thoracic vertebra,O'ninchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t11,vertebral_column,thoracic_vertebrae,96,Vertebra thoracica XI,Eleventh thoracic vertebra,O'n birinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_t12,vertebral_column,thoracic_vertebrae,97,Vertebra thoracica XII,Twelfth thoracic vertebra,O'n ikkinchi ko'krak umurtqasi,false,,draft
+bone.vertebra_l1,vertebral_column,lumbar_vertebrae,98,Vertebra lumbalis I,First lumbar vertebra,Birinchi bel umurtqasi,false,,draft
+bone.vertebra_l2,vertebral_column,lumbar_vertebrae,99,Vertebra lumbalis II,Second lumbar vertebra,Ikkinchi bel umurtqasi,false,,draft
+bone.vertebra_l3,vertebral_column,lumbar_vertebrae,100,Vertebra lumbalis III,Third lumbar vertebra,Uchinchi bel umurtqasi,false,,draft
+bone.vertebra_l4,vertebral_column,lumbar_vertebrae,101,Vertebra lumbalis IV,Fourth lumbar vertebra,To'rtinchi bel umurtqasi,false,,draft
+bone.vertebra_l5,vertebral_column,lumbar_vertebrae,102,Vertebra lumbalis V,Fifth lumbar vertebra,Beshinchi bel umurtqasi,false,,draft
+bone.sacrum,vertebral_column,sacrum,103,Os sacrum,Sacrum,Dumg'aza suyagi,false,,draft
+bone.sternum_manubrium,thorax,sternum,104,Manubrium sterni,Manubrium of sternum,To'sh dastasi,false,,draft
+bone.sternum_body,thorax,sternum,105,Corpus sterni,Body of sternum,To'sh tanasi,false,,draft
+bone.xiphoid,thorax,sternum,106,Processus xiphoideus,Xiphoid process,Xanjarsimon o'simta,false,,draft
+bone.rib_1,thorax,ribs,107,Costa I,First rib,Birinchi qovurg'a,true,,draft
+bone.rib_2,thorax,ribs,108,Costa II,Second rib,Ikkinchi qovurg'a,true,,draft
+bone.rib_3,thorax,ribs,109,Costa III,Third rib,Uchinchi qovurg'a,true,,draft
+bone.rib_4,thorax,ribs,110,Costa IV,Fourth rib,To'rtinchi qovurg'a,true,,draft
+bone.rib_5,thorax,ribs,111,Costa V,Fifth rib,Beshinchi qovurg'a,true,,draft
+bone.rib_6,thorax,ribs,112,Costa VI,Sixth rib,Oltinchi qovurg'a,true,,draft
+bone.rib_7,thorax,ribs,113,Costa VII,Seventh rib,Yettinchi qovurg'a,true,,draft
+bone.rib_8,thorax,ribs,114,Costa VIII,Eighth rib,Sakkizinchi qovurg'a,true,,draft
+bone.rib_9,thorax,ribs,115,Costa IX,Ninth rib,To'qqizinchi qovurg'a,true,,draft
+bone.rib_10,thorax,ribs,116,Costa X,Tenth rib,O'ninchi qovurg'a,true,,draft
+bone.rib_11,thorax,ribs,117,Costa XI,Eleventh rib,O'n birinchi qovurg'a,true,,draft
+bone.rib_12,thorax,ribs,118,Costa XII,Twelfth rib,O'n ikkinchi qovurg'a,true,,draft
+bone.coccyx,vertebral_column,sacrum,119,Os coccygis,Coccyx,Dum suyagi,false,,draft

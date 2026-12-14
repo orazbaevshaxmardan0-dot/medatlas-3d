@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "model_code": "demo_upper_limb",
+  "version": "1",
+  "is_demo": true,
+  "up_axis": "+Y",
+  "forward_axis": "+Z (anterior)",
+  "units": "m",
+  "license": {
+    "name": "Project-internal procedural geometry",
+    "attribution": "MedAtlas 3D schematic demo geometry — not anatomical data.",
+    "source": "assets-pipeline/src/demoGeometry.mjs"
+  },
+  "files": [
+    {
+      "lod": 0,
+      "url": "lod0.glb",
+      "bytes": 89432,
+      "sha256": "cc59a29c3e97aef0c0b26a0bcbd6bb5afc2b5d33a3f19d5fcfd646ac57124549",
+      "triangles": 13488
+    },
+    {
+      "lod": 1,
+      "url": "lod1.glb",
+      "bytes": 93568,
+      "sha256": "78945a76bdeb91c122cddde214ecbf0ca7c49bc3510ac66566b23d4ecec606d5",
+      "triangles": 7532
+    }
+  ],
+  "mesh_map": {
+    "bone.clavicle.r": {
+      "code": "bone.clavicle",
+      "side": "r"
+    },
+    "bone.scapula.r": {
+      "code": "bone.scapula",
+      "side": "r"
+    },
+    "bone.humerus.r": {
+      "code": "bone.humerus",
+      "side": "r"
+    },
+    "bone.radius.r": {
+      "code": "bone.radius",
+      "side": "r"
+    },
+    "bone.ulna.r": {
+      "code": "bone.ulna",
+      "side": "r"
+    },
+    "bone.scaphoid.r": {
+      "code": "bone.scaphoid",
+      "side": "r"
+    },
+    "bone.lunate.r": {
+      "code": "bone.lunate",
+      "side": "r"
+    },
+    "bone.triquetrum.r": {
+      "code": "bone.triquetrum",
+      "side": "r"
+    },
+    "bone.pisiform.r": {
+      "code": "bone.pisiform",
+      "side": "r"
+    },
+    "bone.trapezium.r": {
+      "code": "bone.trapezium",
+      "side": "r"
+    },
+    "bone.trapezoid.r": {
+      "code": "bone.trapezoid",
+      "side": "r"
+    },
+    "bone.capitate.r": {
+      "code": "bone.capitate",
+      "side": "r"
+    },
+    "bone.hamate.r": {
+      "code": "bone.hamate",
+      "side": "r"
+    },
+    "bone.metacarpal_1.r": {
+      "code": "bone.metacarpal_1",
+      "side": "r"
+    },
+    "bone.metacarpal_2.r": {
+      "code": "bone.metacarpal_2",
+      "side": "r"
+    },
+    "bone.metacarpal_3.r": {
+      "code": "bone.metacarpal_3",
+      "side": "r"
+    },
+    "bone.metacarpal_4.r": {
+      "code": "bone.metacarpal_4",
+      "side": "r"
+    },
+    "bone.metacarpal_5.r": {
+      "code": "bone.metacarpal_5",
+      "side": "r"
+    },
+    "bone.hand_phalanx_1_proximal.r": {
+      "code": "bone.hand_phalanx_1_proximal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_1_distal.r": {
+      "code": "bone.hand_phalanx_1_distal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_2_proximal.r": {
+      "code": "bone.hand_phalanx_2_proximal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_2_middle.r": {
+      "code": "bone.hand_phalanx_2_middle",
+      "side": "r"
+    },
+    "bone.hand_phalanx_2_distal.r": {
+      "code": "bone.hand_phalanx_2_distal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_3_proximal.r": {
+      "code": "bone.hand_phalanx_3_proximal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_3_middle.r": {
+      "code": "bone.hand_phalanx_3_middle",
+      "side": "r"
+    },
+    "bone.hand_phalanx_3_distal.r": {
+      "code": "bone.hand_phalanx_3_distal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_4_proximal.r": {
+      "code": "bone.hand_phalanx_4_proximal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_4_middle.r": {
+      "code": "bone.hand_phalanx_4_middle",
+      "side": "r"
+    },
+    "bone.hand_phalanx_4_distal.r": {
+      "code": "bone.hand_phalanx_4_distal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_5_proximal.r": {
+      "code": "bone.hand_phalanx_5_proximal",
+      "side": "r"
+    },
+    "bone.hand_phalanx_5_middle.r": {
+      "code": "bone.hand_phalanx_5_middle",
+      "side": "r"
+    },
+    "bone.hand_phalanx_5_distal.r": {
+      "code": "bone.hand_phalanx_5_distal",
+      "side": "r"
+    }
+  },
+  "structures": [
+    {
+      "code": "bone.clavicle",
+      "region": "upper_limb",
+      "group": "shoulder_girdle",
+      "sort_order": 1,
+      "latin_name": "Clavicula",
+      "names": {
+        "en": "Clavicle",
+        "uz": "Oʻmrov suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.scapula",
+      "region": "upper_limb",
+      "group": "shoulder_girdle",
+      "sort_order": 2,
+      "latin_name": "Scapula",
+      "names": {
+        "en": "Scapula",
+        "uz": "Kurak suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.humerus",
+      "region": "upper_limb",
+      "group": "arm",
+      "sort_order": 3,
+      "latin_name": "Humerus",
+      "names": {
+        "en": "Humerus",
+        "uz": "Yelka suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.radius",
+      "region": "upper_limb",
+      "group": "forearm",
+      "sort_order": 4,
+      "latin_name": "Radius",
+      "names": {
+        "en": "Radius",
+        "uz": "Bilak suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.ulna",
+      "region": "upper_limb",
+      "group": "forearm",
+      "sort_order": 5,
+      "latin_name": "Ulna",
+      "names": {
+        "en": "Ulna",
+        "uz": "Tirsak suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.scaphoid",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 6,
+      "latin_name": "Os scaphoideum",
+      "names": {
+        "en": "Scaphoid bone",
+        "uz": "Qayiqsimon suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.lunate",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 7,
+      "latin_name": "Os lunatum",
+      "names": {
+        "en": "Lunate bone",
+        "uz": "Yarimoysimon suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.triquetrum",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 8,
+      "latin_name": "Os triquetrum",
+      "names": {
+        "en": "Triquetrum",
+        "uz": "Uchqirrali suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.pisiform",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 9,
+      "latin_name": "Os pisiforme",
+      "names": {
+        "en": "Pisiform bone",
+        "uz": "Noʻxatsimon suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.trapezium",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 10,
+      "latin_name": "Os trapezium",
+      "names": {
+        "en": "Trapezium",
+        "uz": "Katta trapetsiyasimon suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.trapezoid",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 11,
+      "latin_name": "Os trapezoideum",
+      "names": {
+        "en": "Trapezoid bone",
+        "uz": "Kichik trapetsiyasimon suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.capitate",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 12,
+      "latin_name": "Os capitatum",
+      "names": {
+        "en": "Capitate bone",
+        "uz": "Boshchali suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hamate",
+      "region": "upper_limb",
+      "group": "carpus",
+      "sort_order": 13,
+      "latin_name": "Os hamatum",
+      "names": {
+        "en": "Hamate bone",
+        "uz": "Ilmoqli suyak"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.metacarpal_1",
+      "region": "upper_limb",
+      "group": "metacarpus",
+      "sort_order": 14,
+      "latin_name": "Os metacarpi I",
+      "names": {
+        "en": "First metacarpal bone",
+        "uz": "I kaft suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.metacarpal_2",
+      "region": "upper_limb",
+      "group": "metacarpus",
+      "sort_order": 15,
+      "latin_name": "Os metacarpi II",
+      "names": {
+        "en": "Second metacarpal bone",
+        "uz": "II kaft suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.metacarpal_3",
+      "region": "upper_limb",
+      "group": "metacarpus",
+      "sort_order": 16,
+      "latin_name": "Os metacarpi III",
+      "names": {
+        "en": "Third metacarpal bone",
+        "uz": "III kaft suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.metacarpal_4",
+      "region": "upper_limb",
+      "group": "metacarpus",
+      "sort_order": 17,
+      "latin_name": "Os metacarpi IV",
+      "names": {
+        "en": "Fourth metacarpal bone",
+        "uz": "IV kaft suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.metacarpal_5",
+      "region": "upper_limb",
+      "group": "metacarpus",
+      "sort_order": 18,
+      "latin_name": "Os metacarpi V",
+      "names": {
+        "en": "Fifth metacarpal bone",
+        "uz": "V kaft suyagi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_1_proximal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 19,
+      "latin_name": "Phalanx proximalis pollicis",
+      "names": {
+        "en": "Proximal phalanx of thumb",
+        "uz": "Bosh barmoqning proksimal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_1_distal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 20,
+      "latin_name": "Phalanx distalis pollicis",
+      "names": {
+        "en": "Distal phalanx of thumb",
+        "uz": "Bosh barmoqning distal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_2_proximal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 21,
+      "latin_name": "Phalanx proximalis digiti II manus",
+      "names": {
+        "en": "Proximal phalanx of index finger",
+        "uz": "Koʻrsatkich barmoqning proksimal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_2_middle",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 22,
+      "latin_name": "Phalanx media digiti II manus",
+      "names": {
+        "en": "Middle phalanx of index finger",
+        "uz": "Koʻrsatkich barmoqning oʻrta falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_2_distal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 23,
+      "latin_name": "Phalanx distalis digiti II manus",
+      "names": {
+        "en": "Distal phalanx of index finger",
+        "uz": "Koʻrsatkich barmoqning distal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_3_proximal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 24,
+      "latin_name": "Phalanx proximalis digiti III manus",
+      "names": {
+        "en": "Proximal phalanx of middle finger",
+        "uz": "Oʻrta barmoqning proksimal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_3_middle",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 25,
+      "latin_name": "Phalanx media digiti III manus",
+      "names": {
+        "en": "Middle phalanx of middle finger",
+        "uz": "Oʻrta barmoqning oʻrta falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_3_distal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 26,
+      "latin_name": "Phalanx distalis digiti III manus",
+      "names": {
+        "en": "Distal phalanx of middle finger",
+        "uz": "Oʻrta barmoqning distal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_4_proximal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 27,
+      "latin_name": "Phalanx proximalis digiti IV manus",
+      "names": {
+        "en": "Proximal phalanx of ring finger",
+        "uz": "Nomsiz barmoqning proksimal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_4_middle",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 28,
+      "latin_name": "Phalanx media digiti IV manus",
+      "names": {
+        "en": "Middle phalanx of ring finger",
+        "uz": "Nomsiz barmoqning oʻrta falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_4_distal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 29,
+      "latin_name": "Phalanx distalis digiti IV manus",
+      "names": {
+        "en": "Distal phalanx of ring finger",
+        "uz": "Nomsiz barmoqning distal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_5_proximal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 30,
+      "latin_name": "Phalanx proximalis digiti V manus",
+      "names": {
+        "en": "Proximal phalanx of little finger",
+        "uz": "Jimjiloqning proksimal falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_5_middle",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 31,
+      "latin_name": "Phalanx media digiti V manus",
+      "names": {
+        "en": "Middle phalanx of little finger",
+        "uz": "Jimjiloqning oʻrta falangasi"
+      },
+      "review_status": "draft"
+    },
+    {
+      "code": "bone.hand_phalanx_5_distal",
+      "region": "upper_limb",
+      "group": "hand_phalanges",
+      "sort_order": 32,
+      "latin_name": "Phalanx distalis digiti V manus",
+      "names": {
+        "en": "Distal phalanx of little finger",
+        "uz": "Jimjiloqning distal falangasi"
+      },
+      "review_status": "draft"
+    }
+  ],
+  "generated_at": "2026-12-10T12:09:59.521Z"
+}

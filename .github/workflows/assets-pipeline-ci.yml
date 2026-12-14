@@ -1,0 +1,37 @@
+name: assets-pipeline-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets-pipeline/**"
+      - "backend/seeds/verified/**"
+      - "frontend/public/models/**"
+      - ".github/workflows/assets-pipeline-ci.yml"
+  pull_request:
+    paths:
+      - "assets-pipeline/**"
+      - "backend/seeds/verified/**"
+      - "frontend/public/models/**"
+      - ".github/workflows/assets-pipeline-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: assets-pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: assets-pipeline/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Validate committed demo model against seed data
+        run: node scripts/validate.mjs ../frontend/public/models/demo_upper_limb/v1

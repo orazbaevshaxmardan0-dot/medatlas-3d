@@ -1,0 +1,69 @@
+name: e2e-ci
+
+# SRS §8 / NFR-06 / NFR-07: Playwright journey + axe-core on real backend, PostgreSQL and Redis.
+# AI providers are the offline fakes; no secrets are needed.
+on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", "backend/**", ".github/workflows/e2e-ci.yml"]
+  pull_request:
+    paths: ["frontend/**", "backend/**", ".github/workflows/e2e-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: medatlas
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: medatlas
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U medatlas" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_PASSWORD: ci-only-password
+      POSTGRES_HOST: localhost
+      E2E_REDIS_URL: redis://127.0.0.1:6379/1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Backend dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Playwright browsers
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: E2E (Chromium full; Firefox, WebKit, tablet @smoke)
+        working-directory: frontend
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7

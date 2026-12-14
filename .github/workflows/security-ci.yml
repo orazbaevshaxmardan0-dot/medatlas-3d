@@ -1,0 +1,44 @@
+name: security-ci
+
+# NFR-08 / SEC-08: secrets scan and known-vulnerability audit of dependencies.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1" # weekly: new advisories appear without code changes
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (history + working tree)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            git /repo --config /repo/.gitleaks.toml --redact --no-banner
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            dir /repo --config /repo/.gitleaks.toml --redact --no-banner
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (frontend, assets-pipeline)
+        run: |
+          (cd frontend && npm audit --audit-level=high)
+          (cd assets-pipeline && npm audit --audit-level=high)
+      - uses: astral-sh/setup-uv@v6
+      - name: pip-audit (backend, locked runtime dependencies)
+        working-directory: backend
+        run: |
+          uv export --locked --no-dev --no-hashes --format requirements-txt -o /tmp/req.txt
+          uvx pip-audit -r /tmp/req.txt --disable-pip --no-deps

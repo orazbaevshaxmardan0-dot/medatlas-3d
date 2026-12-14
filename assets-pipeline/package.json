@@ -1,0 +1,23 @@
+{
+  "name": "medatlas-assets-pipeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "3D model pipeline: OBJ → GLB (meshopt, LOD) + manifest + validator",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:demo": "node scripts/build-demo.mjs",
+    "obj-to-glb": "node scripts/obj-to-glb.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.187.0"
+  }
+}

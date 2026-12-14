@@ -1,0 +1,97 @@
+code,region,group,sort_order,latin_name,en_name,uz_name_draft,bilateral,fma_id,review_status,system
+muscle.trapezius,upper_limb,girdle_muscles,201,Musculus trapezius,Trapezius,Trapetsiyasimon mushak,true,,draft,muscular
+muscle.levator_scapulae,upper_limb,girdle_muscles,202,Musculus levator scapulae,Levator scapulae,Kurakni ko'taruvchi mushak,true,,draft,muscular
+muscle.rhomboid_major,upper_limb,girdle_muscles,203,Musculus rhomboideus major,Rhomboid major,Katta rombsimon mushak,true,,draft,muscular
+muscle.rhomboid_minor,upper_limb,girdle_muscles,204,Musculus rhomboideus minor,Rhomboid minor,Kichik rombsimon mushak,true,,draft,muscular
+muscle.serratus_anterior,upper_limb,girdle_muscles,205,Musculus serratus anterior,Serratus anterior,Oldingi tishsimon mushak,true,,draft,muscular
+muscle.pectoralis_major,upper_limb,girdle_muscles,206,Musculus pectoralis major,Pectoralis major,Katta ko'krak mushagi,true,,draft,muscular
+muscle.pectoralis_minor,upper_limb,girdle_muscles,207,Musculus pectoralis minor,Pectoralis minor,Kichik ko'krak mushagi,true,,draft,muscular
+muscle.subclavius,upper_limb,girdle_muscles,208,Musculus subclavius,Subclavius,O'mrov osti mushagi,true,,draft,muscular
+muscle.deltoid,upper_limb,shoulder_muscles,211,Musculus deltoideus,Deltoid,Deltasimon mushak,true,,draft,muscular
+muscle.supraspinatus,upper_limb,shoulder_muscles,212,Musculus supraspinatus,Supraspinatus,Qirra usti mushagi,true,,draft,muscular
+muscle.infraspinatus,upper_limb,shoulder_muscles,213,Musculus infraspinatus,Infraspinatus,Qirra osti mushagi,true,,draft,muscular
+muscle.teres_minor,upper_limb,shoulder_muscles,214,Musculus teres minor,Teres minor,Kichik yumaloq mushak,true,,draft,muscular
+muscle.teres_major,upper_limb,shoulder_muscles,215,Musculus teres major,Teres major,Katta yumaloq mushak,true,,draft,muscular
+muscle.subscapularis,upper_limb,shoulder_muscles,216,Musculus subscapularis,Subscapularis,Kurak osti mushagi,true,,draft,muscular
+muscle.biceps_brachii,upper_limb,arm_muscles,221,Musculus biceps brachii,Biceps brachii,Yelkaning ikki boshli mushagi,true,,draft,muscular
+muscle.coracobrachialis,upper_limb,arm_muscles,222,Musculus coracobrachialis,Coracobrachialis,Tumshuq-yelka mushagi,true,,draft,muscular
+muscle.brachialis,upper_limb,arm_muscles,223,Musculus brachialis,Brachialis,Yelka mushagi,true,,draft,muscular
+muscle.triceps_brachii,upper_limb,arm_muscles,224,Musculus triceps brachii,Triceps brachii,Yelkaning uch boshli mushagi,true,,draft,muscular
+muscle.anconeus,upper_limb,arm_muscles,225,Musculus anconeus,Anconeus,Tirsak mushagi,true,,draft,muscular
+muscle.pronator_teres,upper_limb,forearm_anterior_muscles,231,Musculus pronator teres,Pronator teres,Yumaloq pronator,true,,draft,muscular
+muscle.flexor_carpi_radialis,upper_limb,forearm_anterior_muscles,232,Musculus flexor carpi radialis,Flexor carpi radialis,Kaftning bilak tomon bukuvchisi,true,,draft,muscular
+muscle.palmaris_longus,upper_limb,forearm_anterior_muscles,233,Musculus palmaris longus,Palmaris longus,Uzun kaft mushagi,true,,draft,muscular
+muscle.flexor_carpi_ulnaris,upper_limb,forearm_anterior_muscles,234,Musculus flexor carpi ulnaris,Flexor carpi ulnaris,Kaftning tirsak tomon bukuvchisi,true,,draft,muscular
+muscle.flexor_digitorum_superficialis,upper_limb,forearm_anterior_muscles,235,Musculus flexor digitorum superficialis,Flexor digitorum superficialis,Barmoqlarning yuza bukuvchisi,true,,draft,muscular
+muscle.flexor_digitorum_profundus,upper_limb,forearm_anterior_muscles,236,Musculus flexor digitorum profundus,Flexor digitorum profundus,Barmoqlarning chuqur bukuvchisi,true,,draft,muscular
+muscle.flexor_pollicis_longus,upper_limb,forearm_anterior_muscles,237,Musculus flexor pollicis longus,Flexor pollicis longus,Bosh barmoqning uzun bukuvchisi,true,,draft,muscular
+muscle.pronator_quadratus,upper_limb,forearm_anterior_muscles,238,Musculus pronator quadratus,Pronator quadratus,Kvadrat pronator,true,,draft,muscular
+muscle.brachioradialis,upper_limb,forearm_posterior_muscles,241,Musculus brachioradialis,Brachioradialis,Yelka-bilak mushagi,true,,draft,muscular
+muscle.extensor_carpi_radialis_longus,upper_limb,forearm_posterior_muscles,242,Musculus extensor carpi radialis longus,Extensor carpi radialis longus,Kaftning bilak tomon uzun yozuvchisi,true,,draft,muscular
+muscle.extensor_carpi_radialis_brevis,upper_limb,forearm_posterior_muscles,243,Musculus extensor carpi radialis brevis,Extensor carpi radialis brevis,Kaftning bilak tomon kalta yozuvchisi,true,,draft,muscular
+muscle.extensor_digitorum,upper_limb,forearm_posterior_muscles,244,Musculus extensor digitorum,Extensor digitorum,Barmoqlar yozuvchisi,true,,draft,muscular
+muscle.extensor_digiti_minimi,upper_limb,forearm_posterior_muscles,245,Musculus extensor digiti minimi,Extensor digiti minimi,Jimjiloq yozuvchisi,true,,draft,muscular
+muscle.extensor_carpi_ulnaris,upper_limb,forearm_posterior_muscles,246,Musculus extensor carpi ulnaris,Extensor carpi ulnaris,Kaftning tirsak tomon yozuvchisi,true,,draft,muscular
+muscle.supinator,upper_limb,forearm_posterior_muscles,247,Musculus supinator,Supinator,Supinator,true,,draft,muscular
+muscle.abductor_pollicis_longus,upper_limb,forearm_posterior_muscles,248,Musculus abductor pollicis longus,Abductor pollicis longus,Bosh barmoqni uzoqlashtiruvchi uzun mushak,true,,draft,muscular
+muscle.extensor_pollicis_brevis,upper_limb,forearm_posterior_muscles,249,Musculus extensor pollicis brevis,Extensor pollicis brevis,Bosh barmoqning kalta yozuvchisi,true,,draft,muscular
+muscle.extensor_pollicis_longus,upper_limb,forearm_posterior_muscles,250,Musculus extensor pollicis longus,Extensor pollicis longus,Bosh barmoqning uzun yozuvchisi,true,,draft,muscular
+muscle.extensor_indicis,upper_limb,forearm_posterior_muscles,251,Musculus extensor indicis,Extensor indicis,Ko'rsatkich barmoq yozuvchisi,true,,draft,muscular
+muscle.abductor_pollicis_brevis,upper_limb,hand_muscles,261,Musculus abductor pollicis brevis,Abductor pollicis brevis,Bosh barmoqni uzoqlashtiruvchi kalta mushak,true,,draft,muscular
+muscle.flexor_pollicis_brevis,upper_limb,hand_muscles,262,Musculus flexor pollicis brevis,Flexor pollicis brevis,Bosh barmoqning kalta bukuvchisi,true,,draft,muscular
+muscle.opponens_pollicis,upper_limb,hand_muscles,263,Musculus opponens pollicis,Opponens pollicis,Bosh barmoqni qarama-qarshi qo'yuvchi mushak,true,,draft,muscular
+muscle.adductor_pollicis,upper_limb,hand_muscles,264,Musculus adductor pollicis,Adductor pollicis,Bosh barmoqni yaqinlashtiruvchi mushak,true,,draft,muscular
+muscle.abductor_digiti_minimi_hand,upper_limb,hand_muscles,265,Musculus abductor digiti minimi manus,Abductor digiti minimi of hand,Jimjiloqni uzoqlashtiruvchi mushak,true,,draft,muscular
+muscle.flexor_digiti_minimi_brevis_hand,upper_limb,hand_muscles,266,Musculus flexor digiti minimi brevis manus,Flexor digiti minimi brevis of hand,Jimjiloqning kalta bukuvchisi,true,,draft,muscular
+muscle.opponens_digiti_minimi,upper_limb,hand_muscles,267,Musculus opponens digiti minimi,Opponens digiti minimi,Jimjiloqni qarama-qarshi qo'yuvchi mushak,true,,draft,muscular
+muscle.lumbricals_hand,upper_limb,hand_muscles,268,Musculi lumbricales manus,Lumbricals of hand,Qo'l panjasining chuvalchangsimon mushaklari,true,,draft,muscular
+muscle.dorsal_interossei_hand,upper_limb,hand_muscles,269,Musculi interossei dorsales manus,Dorsal interossei of hand,Qo'l panjasining orqa suyaklararo mushaklari,true,,draft,muscular
+muscle.palmar_interossei,upper_limb,hand_muscles,270,Musculi interossei palmares,Palmar interossei,Kaft suyaklararo mushaklari,true,,draft,muscular
+muscle.iliacus,lower_limb,hip_muscles,301,Musculus iliacus,Iliacus,Yonbosh mushagi,true,,draft,muscular
+muscle.psoas_major,lower_limb,hip_muscles,302,Musculus psoas major,Psoas major,Katta bel mushagi,true,,draft,muscular
+muscle.gluteus_maximus,lower_limb,hip_muscles,303,Musculus gluteus maximus,Gluteus maximus,Katta dumba mushagi,true,,draft,muscular
+muscle.gluteus_medius,lower_limb,hip_muscles,304,Musculus gluteus medius,Gluteus medius,O'rta dumba mushagi,true,,draft,muscular
+muscle.gluteus_minimus,lower_limb,hip_muscles,305,Musculus gluteus minimus,Gluteus minimus,Kichik dumba mushagi,true,,draft,muscular
+muscle.tensor_fasciae_latae,lower_limb,hip_muscles,306,Musculus tensor fasciae latae,Tensor fasciae latae,Keng fassiyani taranglovchi mushak,true,,draft,muscular
+muscle.piriformis,lower_limb,hip_muscles,307,Musculus piriformis,Piriformis,Noksimon mushak,true,,draft,muscular
+muscle.obturator_internus,lower_limb,hip_muscles,308,Musculus obturatorius internus,Obturator internus,Ichki yopqich mushak,true,,draft,muscular
+muscle.gemellus_superior,lower_limb,hip_muscles,309,Musculus gemellus superior,Gemellus superior,Yuqori egizak mushak,true,,draft,muscular
+muscle.gemellus_inferior,lower_limb,hip_muscles,310,Musculus gemellus inferior,Gemellus inferior,Pastki egizak mushak,true,,draft,muscular
+muscle.quadratus_femoris,lower_limb,hip_muscles,311,Musculus quadratus femoris,Quadratus femoris,Sonning kvadrat mushagi,true,,draft,muscular
+muscle.obturator_externus,lower_limb,hip_muscles,312,Musculus obturatorius externus,Obturator externus,Tashqi yopqich mushak,true,,draft,muscular
+muscle.sartorius,lower_limb,thigh_anterior_muscles,321,Musculus sartorius,Sartorius,Tikuvchi mushak,true,,draft,muscular
+muscle.rectus_femoris,lower_limb,thigh_anterior_muscles,322,Musculus rectus femoris,Rectus femoris,Sonning to'g'ri mushagi,true,,draft,muscular
+muscle.vastus_lateralis,lower_limb,thigh_anterior_muscles,323,Musculus vastus lateralis,Vastus lateralis,Lateral keng mushak,true,,draft,muscular
+muscle.vastus_medialis,lower_limb,thigh_anterior_muscles,324,Musculus vastus medialis,Vastus medialis,Medial keng mushak,true,,draft,muscular
+muscle.vastus_intermedius,lower_limb,thigh_anterior_muscles,325,Musculus vastus intermedius,Vastus intermedius,Oraliq keng mushak,true,,draft,muscular
+muscle.pectineus,lower_limb,thigh_medial_muscles,331,Musculus pectineus,Pectineus,Taroqsimon mushak,true,,draft,muscular
+muscle.adductor_longus,lower_limb,thigh_medial_muscles,332,Musculus adductor longus,Adductor longus,Uzun yaqinlashtiruvchi mushak,true,,draft,muscular
+muscle.adductor_brevis,lower_limb,thigh_medial_muscles,333,Musculus adductor brevis,Adductor brevis,Kalta yaqinlashtiruvchi mushak,true,,draft,muscular
+muscle.adductor_magnus,lower_limb,thigh_medial_muscles,334,Musculus adductor magnus,Adductor magnus,Katta yaqinlashtiruvchi mushak,true,,draft,muscular
+muscle.gracilis,lower_limb,thigh_medial_muscles,335,Musculus gracilis,Gracilis,Nozik mushak,true,,draft,muscular
+muscle.biceps_femoris,lower_limb,thigh_posterior_muscles,341,Musculus biceps femoris,Biceps femoris,Sonning ikki boshli mushagi,true,,draft,muscular
+muscle.semitendinosus,lower_limb,thigh_posterior_muscles,342,Musculus semitendinosus,Semitendinosus,Yarim payli mushak,true,,draft,muscular
+muscle.semimembranosus,lower_limb,thigh_posterior_muscles,343,Musculus semimembranosus,Semimembranosus,Yarim pardali mushak,true,,draft,muscular
+muscle.tibialis_anterior,lower_limb,leg_anterior_muscles,351,Musculus tibialis anterior,Tibialis anterior,Oldingi katta boldir mushagi,true,,draft,muscular
+muscle.extensor_digitorum_longus,lower_limb,leg_anterior_muscles,352,Musculus extensor digitorum longus,Extensor digitorum longus,Oyoq barmoqlarining uzun yozuvchisi,true,,draft,muscular
+muscle.extensor_hallucis_longus,lower_limb,leg_anterior_muscles,353,Musculus extensor hallucis longus,Extensor hallucis longus,Oyoq bosh barmog'ining uzun yozuvchisi,true,,draft,muscular
+muscle.fibularis_tertius,lower_limb,leg_anterior_muscles,354,Musculus fibularis tertius,Fibularis tertius,Uchinchi kichik boldir mushagi,true,,draft,muscular
+muscle.fibularis_longus,lower_limb,leg_lateral_muscles,361,Musculus fibularis longus,Fibularis longus,Uzun kichik boldir mushagi,true,,draft,muscular
+muscle.fibularis_brevis,lower_limb,leg_lateral_muscles,362,Musculus fibularis brevis,Fibularis brevis,Kalta kichik boldir mushagi,true,,draft,muscular
+muscle.gastrocnemius,lower_limb,leg_posterior_muscles,371,Musculus gastrocnemius,Gastrocnemius,Boldirning ikki boshli mushagi,true,,draft,muscular
+muscle.soleus,lower_limb,leg_posterior_muscles,372,Musculus soleus,Soleus,Kambalasimon mushak,true,,draft,muscular
+muscle.plantaris,lower_limb,leg_posterior_muscles,373,Musculus plantaris,Plantaris,Tovon mushagi,true,,draft,muscular
+muscle.popliteus,lower_limb,leg_posterior_muscles,374,Musculus popliteus,Popliteus,Taqim mushagi,true,,draft,muscular
+muscle.flexor_digitorum_longus,lower_limb,leg_posterior_muscles,375,Musculus flexor digitorum longus,Flexor digitorum longus,Oyoq barmoqlarining uzun bukuvchisi,true,,draft,muscular
+muscle.flexor_hallucis_longus,lower_limb,leg_posterior_muscles,376,Musculus flexor hallucis longus,Flexor hallucis longus,Oyoq bosh barmog'ining uzun bukuvchisi,true,,draft,muscular
+muscle.tibialis_posterior,lower_limb,leg_posterior_muscles,377,Musculus tibialis posterior,Tibialis posterior,Orqa katta boldir mushagi,true,,draft,muscular
+muscle.extensor_hallucis_brevis,lower_limb,foot_muscles,381,Musculus extensor hallucis brevis,Extensor hallucis brevis,Oyoq bosh barmog'ining kalta yozuvchisi,true,,draft,muscular
+muscle.abductor_hallucis,lower_limb,foot_muscles,382,Musculus abductor hallucis,Abductor hallucis,Oyoq bosh barmog'ini uzoqlashtiruvchi mushak,true,,draft,muscular
+muscle.flexor_hallucis_brevis,lower_limb,foot_muscles,383,Musculus flexor hallucis brevis,Flexor hallucis brevis,Oyoq bosh barmog'ining kalta bukuvchisi,true,,draft,muscular
+muscle.adductor_hallucis,lower_limb,foot_muscles,384,Musculus adductor hallucis,Adductor hallucis,Oyoq bosh barmog'ini yaqinlashtiruvchi mushak,true,,draft,muscular
+muscle.flexor_digitorum_brevis,lower_limb,foot_muscles,385,Musculus flexor digitorum brevis,Flexor digitorum brevis,Oyoq barmoqlarining kalta bukuvchisi,true,,draft,muscular
+muscle.quadratus_plantae,lower_limb,foot_muscles,386,Musculus quadratus plantae,Quadratus plantae,Tovonning kvadrat mushagi,true,,draft,muscular
+muscle.abductor_digiti_minimi_foot,lower_limb,foot_muscles,387,Musculus abductor digiti minimi pedis,Abductor digiti minimi of foot,Oyoq jimjilog'ini uzoqlashtiruvchi mushak,true,,draft,muscular
+muscle.flexor_digiti_minimi_brevis_foot,lower_limb,foot_muscles,388,Musculus flexor digiti minimi brevis pedis,Flexor digiti minimi brevis of foot,Oyoq jimjilog'ining kalta bukuvchisi,true,,draft,muscular
+muscle.lumbricals_foot,lower_limb,foot_muscles,389,Musculi lumbricales pedis,Lumbricals of foot,Oyoq panjasining chuvalchangsimon mushaklari,true,,draft,muscular
+muscle.plantar_interossei,lower_limb,foot_muscles,390,Musculi interossei plantares,Plantar interossei,Tovon suyaklararo mushaklari,true,,draft,muscular

@@ -1,0 +1,42 @@
+# Alert rules (NFR-01 p95 < 300 ms, availability). Shown at /alerts in Prometheus; to get
+# notified add Alertmanager or point an uptime checker at https://$DOMAIN/api/v1/ready.
+groups:
+  - name: medatlas
+    rules:
+      - alert: ApiDown
+        expr: up{job="medatlas-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: API /metrics has not answered for 2 minutes
+
+      - alert: High5xxRate
+        expr: |
+          sum(rate(medatlas_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(medatlas_http_requests_total[5m])), 1e-9) > 0.02
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: More than 2% of API requests fail with 5xx
+
+      - alert: SlowP95
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(medatlas_http_request_duration_seconds_bucket{route!~"/ai/.*"}[10m]))
+          ) > 0.3
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: API p95 latency above 300 ms (NFR-01), AI routes excluded
+
+      - alert: AiProviderErrors
+        expr: sum(increase(medatlas_ai_answers_total{outcome="provider_error"}[15m])) > 5
+        labels: { severity: warning }
+        annotations:
+          summary: AI provider errors in the last 15 minutes
+
+      - alert: EmailFailures
+        expr: sum(increase(medatlas_emails_total{result="failed"}[30m])) > 3
+        labels: { severity: warning }
+        annotations:
+          summary: Verification / reset emails are failing (check SMTP)

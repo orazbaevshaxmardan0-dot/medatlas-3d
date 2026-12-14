@@ -1,0 +1,70 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedAtlas 3D design tokens v0.1 (2026-12-09). Source of truth for frontend/tailwind.config.ts and CSS variables (Phase 4).",
+  "color": {
+    "navy": {
+      "950": { "$value": "#07111F", "$type": "color", "$description": "Dark background" },
+      "900": { "$value": "#0B1A2E", "$type": "color", "$description": "Dark panel / surface" },
+      "800": { "$value": "#12263F", "$type": "color", "$description": "Dark raised surface" },
+      "700": { "$value": "#1E3A5F", "$type": "color", "$description": "Dark border / track" },
+      "600": { "$value": "#23406A", "$type": "color", "$description": "Dark control border" }
+    },
+    "frost": {
+      "50":  { "$value": "#E8F1FA", "$type": "color", "$description": "Text on dark" },
+      "300": { "$value": "#9DB2C8", "$type": "color", "$description": "Secondary text on dark" },
+      "500": { "$value": "#6B819A", "$type": "color", "$description": "Disabled / tertiary on dark (non-text or large text only)" }
+    },
+    "turquoise": {
+      "200": { "$value": "#99F6E4", "$type": "color" },
+      "300": { "$value": "#5EEAD4", "$type": "color", "$description": "Links / accent text on dark" },
+      "400": { "$value": "#2DD4BF", "$type": "color", "$description": "Selection, primary accent (dark)" },
+      "700": { "$value": "#0F766E", "$type": "color", "$description": "Accent text (light)" },
+      "on":  { "$value": "#04201C", "$type": "color", "$description": "Text on turquoise-400" }
+    },
+    "sky": {
+      "300": { "$value": "#7DD3FC", "$type": "color", "$description": "3D hover outline" },
+      "400": { "$value": "#38BDF8", "$type": "color" },
+      "700": { "$value": "#0369A1", "$type": "color", "$description": "Primary button (light)" }
+    },
+    "bone": {
+      "light": { "$value": "#F3EDE2", "$type": "color" },
+      "base":  { "$value": "#E9E1D3", "$type": "color", "$description": "Bone material albedo" },
+      "shade": { "$value": "#C9BFAE", "$type": "color" }
+    },
+    "light": {
+      "bg":      { "$value": "#F5F8FC", "$type": "color" },
+      "surface": { "$value": "#FFFFFF", "$type": "color" },
+      "border":  { "$value": "#D6E0EC", "$type": "color" },
+      "text":    { "$value": "#0B1A2E", "$type": "color" },
+      "muted":   { "$value": "#4A5D75", "$type": "color" }
+    },
+    "status": {
+      "success": { "dark": { "$value": "#4ADE80", "$type": "color" }, "light": { "$value": "#15803D", "$type": "color" } },
+      "warning": { "dark": { "$value": "#FBBF24", "$type": "color" }, "light": { "$value": "#B45309", "$type": "color" } },
+      "danger":  { "dark": { "$value": "#F87171", "$type": "color" }, "light": { "$value": "#B91C1C", "$type": "color" } }
+    }
+  },
+  "font": {
+    "display": { "$value": "'Plus Jakarta Sans', system-ui, sans-serif", "$type": "fontFamily" },
+    "body":    { "$value": "Inter, system-ui, sans-serif", "$type": "fontFamily" },
+    "latin":   { "$value": "'Source Serif 4', Georgia, serif", "$type": "fontFamily", "$description": "Italic, for Latin anatomical terms only" },
+    "mono":    { "$value": "'JetBrains Mono', ui-monospace, monospace", "$type": "fontFamily" }
+  },
+  "typeScale": {
+    "display": { "$value": { "size": "48px", "lineHeight": "56px", "weight": 800 } },
+    "h1":      { "$value": { "size": "32px", "lineHeight": "40px", "weight": 700 } },
+    "h2":      { "$value": { "size": "22px", "lineHeight": "30px", "weight": 700 } },
+    "latin":   { "$value": { "size": "20px", "lineHeight": "28px", "weight": 400, "style": "italic" } },
+    "body":    { "$value": { "size": "16px", "lineHeight": "26px", "weight": 400 } },
+    "small":   { "$value": { "size": "14px", "lineHeight": "22px", "weight": 400 } },
+    "caption": { "$value": { "size": "12px", "lineHeight": "18px", "weight": 500 } }
+  },
+  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "6": "24px", "8": "32px", "12": "48px", "16": "64px" },
+  "radius": { "sm": "6px", "md": "10px", "lg": "16px", "xl": "24px", "full": "999px" },
+  "motion": {
+    "fast":   { "$value": "150ms cubic-bezier(0.2, 0, 0, 1)" },
+    "panel":  { "$value": "220ms cubic-bezier(0.2, 0, 0, 1)" },
+    "camera": { "$value": "500ms cubic-bezier(0.4, 0, 0.2, 1)" }
+  },
+  "size": { "touchTarget": "44px", "topbar": "64px", "leftPanel": "288px", "rightPanel": "360px", "aiPanel": "340px" }
+}

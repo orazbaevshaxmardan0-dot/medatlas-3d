@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>MedAtlas 3D — Test: 3D modelda toping</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Serif+4:ital,wght@1,400;1,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#07111F}
+a{color:#5EEAD4;text-decoration:none}a:hover{color:#99F6E4}
+</style>
+</helmet>
+<div style="min-height: 900px; height: 900px; background: #07111F; color: #E8F1FA; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <header style="height: 64px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 20px; border-bottom: 1px solid #1E3A5F; background: #0B1A2E">
+    <a href="Dashboard.dc.html" aria-label="Kabinetga qaytish" style="width: 40px; height: 40px; border: 1px solid #23406A; border-radius: 10px; color: #E8F1FA; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 15px">Kaft usti suyaklari</span><span style="font-size: 12px; color: #9DB2C8">Takrorlash testi · 10 savol</span></div>
+    <div style="flex: 1; max-width: 420px; margin-left: 24px">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9DB2C8; margin-bottom: 6px"><span>Savol 4 / 10</span><span>3 ta javob berildi</span></div>
+      <div style="height: 6px; border-radius: 3px; background: #1E3A5F"><div style="width: 30%; height: 6px; border-radius: 3px; background: #2DD4BF"></div></div>
+    </div>
+    <div style="flex: 1"></div>
+    <div role="timer" aria-label="Qolgan vaqt 6 daqiqa 42 soniya" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid #23406A; border-radius: 10px; font: 500 15px 'JetBrains Mono', monospace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9DB2C8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>06:42</div>
+    <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #23406A; border-radius: 10px; background: #12263F; color: #E8F1FA; font: 600 14px Inter, sans-serif">Yakunlash</button>
+  </header>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+    <aside style="width: 400px; flex: none; border-right: 1px solid #1E3A5F; background: #0B1A2E; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; gap: 8px"><span style="padding: 3px 9px; border-radius: 999px; border: 1px solid #23406A; color: #9DB2C8; font-size: 12px">3D modelda toping</span><span style="padding: 3px 9px; border-radius: 999px; border: 1px solid #23406A; color: #9DB2C8; font-size: 12px">1 ball</span></div>
+      <div>
+        <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; line-height: 34px">Modelda quyidagi suyakni toping:</h1>
+        <div style="margin-top: 10px; font-family: 'Source Serif 4', serif; font-style: italic; font-size: 30px; color: #5EEAD4">Os lunatum</div>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: #9DB2C8">Suyakni bosing. Test davomida yorliqlar va nomlar yashirilgan. Klaviatura: <span style="font-family: 'JetBrains Mono', monospace">Tab</span> bilan suyaklar boʻylab yuring, <span style="font-family: 'JetBrains Mono', monospace">Enter</span> bilan tanlang.</p>
+      <div style="padding: 14px 16px; border-radius: 12px; background: #12263F; display: flex; align-items: center; gap: 12px; font-size: 14px">
+        <span style="width: 12px; height: 12px; border-radius: 999px; background: {{dot}}"></span>
+        <span style="flex: 1">{{statusText}}</span>
+        <button type="button" onClick="{{clear}}" style="height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #5EEAD4; font: 500 13px Inter, sans-serif">Bekor qilish</button>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #23406A; border-radius: 10px; background: #12263F; color: #E8F1FA; font: 600 14px Inter, sans-serif">Oldingi</button>
+        <button type="button" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: #2DD4BF; color: #04201C; font: 600 14px Inter, sans-serif">Keyingi savol</button>
+      </div>
+      <div style="flex: 1"></div>
+      <div>
+        <div style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: #9DB2C8; margin-bottom: 10px">SAVOLLAR</div>
+        <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{nav}}" as="q" hint-placeholder-count="10">
+            <button type="button" aria-label="{{q.label}}" style="height: 30px; border-radius: 7px; border: {{q.border}}; background: {{q.bg}}; color: {{q.color}}; font: 600 12px Inter, sans-serif">{{q.n}}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 10px; font-size: 12px; color: #9DB2C8">■ javob berilgan · □ javobsiz · ramka — joriy</div>
+      </div>
+    </aside>
+
+    <main style="flex: 1; min-width: 0; position: relative; background: radial-gradient(ellipse at 50% 45%, #12263F 0%, #07111F 70%); display: grid; place-items: center; overflow: hidden">
+      <svg viewBox="0 0 600 620" role="img" aria-label="Oʻng qoʻl kaft usti suyaklari, oldindan koʻrinish. Nomlar yashirilgan." style="height: 660px; max-width: 100%">
+        <defs><linearGradient id="qb" x1="0" x2="1"><stop offset="0" stop-color="#F3EDE2"></stop><stop offset="1" stop-color="#C9BFAE"></stop></linearGradient></defs>
+        <g fill="none" stroke="url(#qb)" stroke-linecap="round">
+          <path d="M150 290 L96 150" stroke-width="30"></path><path d="M235 280 L215 60" stroke-width="28"></path><path d="M300 270 L305 40" stroke-width="28"></path><path d="M360 278 L385 70" stroke-width="26"></path><path d="M410 296 L455 120" stroke-width="24"></path>
+        </g>
+        <path d="M140 600 L150 500 C160 470 200 455 250 460 L330 470 L340 600 Z" fill="url(#qb)"></path>
+        <path d="M360 600 L362 500 C365 480 395 470 420 485 L430 600 Z" fill="url(#qb)"></path>
+        <ellipse cx="200" cy="412" rx="50" ry="32" transform="rotate(-20 200 412)" fill="{{c.scaphoid.fill}}" stroke="{{c.scaphoid.stroke}}" stroke-width="3" onClick="{{c.scaphoid.pick}}" style="cursor: pointer"><title>Suyak A</title></ellipse>
+        <ellipse cx="288" cy="424" rx="40" ry="34" fill="{{c.lunate.fill}}" stroke="{{c.lunate.stroke}}" stroke-width="3" onClick="{{c.lunate.pick}}" style="cursor: pointer"><title>Suyak B</title></ellipse>
+        <ellipse cx="362" cy="414" rx="34" ry="28" fill="{{c.triquetrum.fill}}" stroke="{{c.triquetrum.stroke}}" stroke-width="3" onClick="{{c.triquetrum.pick}}" style="cursor: pointer"><title>Suyak C</title></ellipse>
+        <circle cx="404" cy="392" r="20" fill="{{c.pisiform.fill}}" stroke="{{c.pisiform.stroke}}" stroke-width="3" onClick="{{c.pisiform.pick}}" style="cursor: pointer"><title>Suyak D</title></circle>
+        <ellipse cx="166" cy="322" rx="38" ry="34" fill="{{c.trapezium.fill}}" stroke="{{c.trapezium.stroke}}" stroke-width="3" onClick="{{c.trapezium.pick}}" style="cursor: pointer"><title>Suyak E</title></ellipse>
+        <ellipse cx="234" cy="318" rx="30" ry="30" fill="{{c.trapezoid.fill}}" stroke="{{c.trapezoid.stroke}}" stroke-width="3" onClick="{{c.trapezoid.pick}}" style="cursor: pointer"><title>Suyak F</title></ellipse>
+        <ellipse cx="298" cy="326" rx="34" ry="46" fill="{{c.capitate.fill}}" stroke="{{c.capitate.stroke}}" stroke-width="3" onClick="{{c.capitate.pick}}" style="cursor: pointer"><title>Suyak G</title></ellipse>
+        <ellipse cx="368" cy="330" rx="36" ry="38" fill="{{c.hamate.fill}}" stroke="{{c.hamate.stroke}}" stroke-width="3" onClick="{{c.hamate.pick}}" style="cursor: pointer"><title>Suyak H</title></ellipse>
+      </svg>
+      <div style="position: absolute; left: 20px; top: 16px; font-size: 13px; color: #9DB2C8">Oʻng qoʻl · kaft tomoni · yorliqlar oʻchirilgan</div>
+      <div role="toolbar" aria-label="3D boshqaruvi" style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; background: rgba(11,26,46,0.92); border: 1px solid #23406A; border-radius: 14px">
+        <button type="button" aria-label="Aylantirish" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #1E3A5F; color: #E8F1FA; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 3v6h-6"></path></svg></button>
+        <button type="button" aria-label="Kattalashtirish" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #9DB2C8; font: 600 18px Inter, sans-serif">+</button>
+        <button type="button" aria-label="Kichiklashtirish" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #9DB2C8; font: 600 18px Inter, sans-serif">−</button>
+        <button type="button" aria-label="Asl holatga qaytarish" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #9DB2C8; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { picked: 'capitate' }; }
+renderVals() {
+const ids = ['scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate'];
+const c = {};
+ids.forEach((id) => {
+  const on = this.state.picked === id;
+  c[id] = { fill: on ? '#2DD4BF' : 'url(#qb)', stroke: on ? '#99F6E4' : '#07111F', pick: () => this.setState({ picked: id }) };
+});
+const answered = [1, 2, 3];
+const nav = Array.from({ length: 10 }, (_, i) => {
+  const n = i + 1, cur = n === 4, done = answered.includes(n);
+  return { n: String(n), label: 'Savol ' + n + (done ? ', javob berilgan' : ', javobsiz'),
+    bg: done ? '#1E3A5F' : 'transparent', color: cur ? '#E8F1FA' : (done ? '#E8F1FA' : '#9DB2C8'),
+    border: cur ? '2px solid #2DD4BF' : '1px solid #23406A' };
+});
+const has = !!this.state.picked;
+return { c, nav, dot: has ? '#2DD4BF' : '#6B819A',
+  statusText: has ? 'Suyak tanlandi — javob saqlanadi' : 'Hali suyak tanlanmagan',
+  clear: () => this.setState({ picked: null }) };
+}
+}
+</script>
+</body>
+</html>
