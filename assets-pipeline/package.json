@@ -11,7 +11,7 @@
     "build:demo": "node scripts/build-demo.mjs",
     "obj-to-glb": "node scripts/obj-to-glb.mjs",
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",
