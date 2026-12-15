@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SceneErrorBoundary } from '@/components/SceneErrorBoundary';
 
+import { layersOf } from '@/features/explorer/layers';
 import { fetchModel, sceneUrls } from '@/features/explorer/manifest';
 import { useExplorerStore } from '@/features/explorer/store';
 import { hasWebGL2 } from '@/features/explorer/webgl';
@@ -37,13 +38,9 @@ export function FindIn3D({ modelCode, value, onPick, highlightCode }: Props) {
     () => new Map((manifest.data?.structures ?? []).map((s) => [s.id, s.code])),
     [manifest.data],
   );
-  const muscles = useMemo(
-    () =>
-      new Set(
-        (manifest.data?.structures ?? []).filter((s) => s.system === 'muscular').map((s) => s.code),
-      ),
-    [manifest.data],
-  );
+  const layers = useMemo(() => layersOf(manifest.data?.structures ?? []), [manifest.data]);
+  const muscles = useMemo(() => new Set(layers.muscular), [layers]);
+  const landmarks = useMemo(() => new Set(layers.landmark), [layers]);
   const byCode = useMemo(
     () => new Map((manifest.data?.structures ?? []).map((s) => [s.code, s.id])),
     [manifest.data],
@@ -88,6 +85,7 @@ export function FindIn3D({ modelCode, value, onPick, highlightCode }: Props) {
             labelFor={null}
             ariaLabel={t('quiz.sceneLabel')}
             muscles={muscles}
+            landmarks={landmarks}
           />
         </Suspense>
       </SceneErrorBoundary>

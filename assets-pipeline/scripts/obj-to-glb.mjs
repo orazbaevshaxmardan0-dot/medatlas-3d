@@ -17,6 +17,7 @@ import { parseArgs } from 'node:util';
 
 import { parseCsv } from '../src/csv.mjs';
 import { buildDocument, createIO } from '../src/gltf.mjs';
+import { buildLandmarks } from '../src/landmarks.mjs';
 import { structureFromSeed } from '../src/manifest.mjs';
 import { loadParts } from '../src/objModel.mjs';
 import { publishModel } from '../src/publish.mjs';
@@ -44,6 +45,8 @@ const { values } = parseArgs({
     'z-up': { type: 'boolean', default: false },
     // Per-mesh triangle cap for LOD0 (ADR-066); unset keeps every mesh at full detail.
     'lod0-max-triangles': { type: 'string' },
+    // Landmark seed CSV (ADR-067): marker meshes placed by rule on the model's bones.
+    landmarks: { type: 'string' },
     'license-name': { type: 'string', default: 'CC BY 4.0' },
     attribution: {
       type: 'string',
@@ -73,6 +76,17 @@ async function main() {
     scale,
     zUp: values['z-up'],
   });
+  if (values.landmarks) {
+    const rows = parseCsv(await readFile(values.landmarks, 'utf8'));
+    const lm = buildLandmarks(parts, rows);
+    parts.push(...lm.parts);
+    Object.assign(meshMap, lm.meshMap);
+    seed.push(...rows);
+    for (const r of rows) seedCodes.add(r.code);
+    console.log(
+      `landmarks: ${lm.parts.length} markers${lm.skipped.length ? `, bone not in model: ${lm.skipped.join(' ')}` : ''}`,
+    );
+  }
   const usedCodes = new Set(Object.values(meshMap).map((m) => m.code));
 
   const io = await createIO();

@@ -40,6 +40,7 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     assert [(s["code"], s["name"], s["is_available"]) for s in systems] == [
         ("skeletal", "Skeletal system", True),
         ("muscular", "Muscular system", True),
+        ("landmark", "Bone landmarks", True),
     ]
     q = "/api/v1/structures?system=skeletal&region="
     upper = (await client.get(f"{q}upper_limb")).json()
@@ -54,6 +55,11 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     assert sum(m["region"] == "lower_limb" for m in muscles) == 48
     assert sum(m["region"] == "trunk" for m in muscles) == 14
     assert sum(m["region"] == "head_neck" for m in muscles) == 27
+    # Bone landmarks (ADR-067): their own system, placed on the skeleton model as markers.
+    landmarks = (await client.get("/api/v1/structures?system=landmark")).json()
+    assert len(landmarks) == 24
+    on_skeleton = (await client.get("/api/v1/structures?model=skeleton")).json()
+    assert sum(s["system"] == "landmark" for s in on_skeleton) == 24
     diaphragm = next(m for m in muscles if m["code"] == "muscle.diaphragm")
     assert diaphragm["side"] == "none"
     gastro = next(m for m in muscles if m["code"] == "muscle.gastrocnemius")
@@ -62,10 +68,10 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     assert deltoid["names"]["latin"] == "Musculus deltoideus"
     assert deltoid["group"] == "shoulder_muscles" and deltoid["review_status"] == "draft"
     whole = (await client.get("/api/v1/structures?region=upper_limb")).json()
-    assert len(whole) == 32 + 48
+    assert len(whole) == 32 + 48 + 9  # bones, muscles, landmarks (ADR-067)
     # Axial skeleton (draft names): 15 skull bones, 25 vertebrae + sacrum, sternum (3) + 12 ribs.
     axial = {
-        region: (await client.get(f"/api/v1/structures?region={region}")).json()
+        region: (await client.get(f"/api/v1/structures?system=skeletal&region={region}")).json()
         for region in ("skull", "vertebral_column", "thorax")
     }
     assert {r: len(v) for r, v in axial.items()} == {
@@ -231,7 +237,7 @@ async def test_seed_rejects_unknown_codes(db_settings: Settings, tmp_path: objec
         await s.rollback()
         count = len((await s.scalars(select(AnatomyStructure))).all())
     await engine.dispose()
-    assert count == 119 + 137
+    assert count == 119 + 137 + 24
 
     bad_csv = root / "bad.csv"
     bad_csv.write_text("code,region\nbone.x,upper_limb\n", encoding="utf-8")

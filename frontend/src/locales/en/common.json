@@ -116,7 +116,10 @@
       "suboccipital_muscles": "Suboccipital muscles",
       "eye_muscles": "Extraocular muscles",
       "back_muscles": "Muscles of the back",
-      "thorax_abdomen_muscles": "Muscles of the thorax and abdomen"
+      "thorax_abdomen_muscles": "Muscles of the thorax and abdomen",
+      "upper_limb_landmarks": "Upper limb landmarks",
+      "lower_limb_landmarks": "Lower limb landmarks",
+      "axial_landmarks": "Skull and spine landmarks"
     },
     "loginRequired": "This model is available to signed-in users only.",
     "bookmark": "Bookmark",
@@ -130,7 +133,8 @@
     "layers": {
       "title": "Layers",
       "skeletal": "Bones",
-      "muscular": "Muscles"
+      "muscular": "Muscles",
+      "landmark": "Landmarks"
     }
   },
   "auth": {

@@ -1,7 +1,8 @@
 """Expert review worksheet for the anatomy names (docs/content_review/README.md).
 
 Run from the repository root: python docs/content_review/make_review_sheet.py
-Reads the bone and muscle seed CSVs (backend/seeds/verified); writes anatomy_names_review.csv
+Reads the bone, muscle and landmark seed CSVs (backend/seeds/verified); writes
+anatomy_names_review.csv
 (UTF-8 with BOM so Excel opens it correctly). It never changes review_status: only an expert
 approves names.
 """
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SEEDS = [
     ROOT / "backend" / "seeds" / "verified" / "limb_bones_draft.csv",
     ROOT / "backend" / "seeds" / "verified" / "muscles_draft.csv",
+    ROOT / "backend" / "seeds" / "verified" / "landmarks_draft.csv",
 ]
 OUT = Path(__file__).resolve().parent / "anatomy_names_review.csv"
 

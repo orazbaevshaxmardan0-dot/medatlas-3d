@@ -14,6 +14,7 @@ import { StructureList } from './components/StructureList';
 import { Toolbar } from './components/Toolbar';
 import { fetchDefaultAware, isDefaultModel, modelCode, sceneUrls } from './manifest';
 import { structureName } from './names';
+import { layersOf } from './layers';
 import { useExplorerStore } from './store';
 import { useExplorerShortcuts } from './useExplorerShortcuts';
 import { useViewTracking } from './useViewTracking';
@@ -60,15 +61,11 @@ export function ExplorerPage() {
     [byCode, i18n.language],
   );
 
-  // Layers (ADR-062): codes per system, so muscles can be coloured and shown/hidden at once.
-  const layers = useMemo(() => {
-    const out = { skeletal: [] as string[], muscular: [] as string[] };
-    for (const s of manifest.data?.structures ?? []) {
-      (s.system === 'muscular' ? out.muscular : out.skeletal).push(s.code);
-    }
-    return out;
-  }, [manifest.data]);
+  // Layers (ADR-062, ADR-067): codes per system, so muscles and landmarks can be coloured
+  // and shown/hidden at once.
+  const layers = useMemo(() => layersOf(manifest.data?.structures ?? []), [manifest.data]);
   const muscles = useMemo(() => new Set(layers.muscular), [layers]);
+  const landmarks = useMemo(() => new Set(layers.landmark), [layers]);
 
   const selectedStructure = selected ? (byCode.get(selected) ?? null) : null;
   // Hooks run before the early returns below.
@@ -125,6 +122,7 @@ export function ExplorerPage() {
                 labelFor={labelFor}
                 ariaLabel={t('explorer.sceneLabel')}
                 muscles={muscles}
+                landmarks={landmarks}
               />
             </Suspense>
           </SceneErrorBoundary>
@@ -134,7 +132,9 @@ export function ExplorerPage() {
           </p>
         )}
         <div className="absolute top-3 left-3">
-          <Toolbar {...(layers.muscular.length > 0 && { layers })} />
+          <Toolbar
+            {...((layers.muscular.length > 0 || layers.landmark.length > 0) && { layers })}
+          />
         </div>
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end gap-4 text-xs text-text-muted">
           <p className="hidden flex-1 xl:block">{t('explorer.shortcuts')}</p>

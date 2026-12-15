@@ -12,6 +12,7 @@ import {
   sceneUrls,
   toManifest,
 } from './manifest';
+import { layersOf } from './layers';
 import { meshKeysForCode, reconcileMeshes } from './mapping';
 import { structureName } from './names';
 import { materialFor } from './scene/materials';
@@ -240,5 +241,40 @@ describe('progressive LOD (ADR-065)', () => {
   it('Save-Data keeps the light LOD only', () => {
     vi.stubGlobal('navigator', { ...navigator, connection: { saveData: true } });
     expect(sceneUrls(big)).toEqual({ modelUrl: '/models/big/1/lod1.glb' });
+  });
+});
+
+describe('landmarks (ADR-067)', () => {
+  it('layersOf puts structures in their system layer', () => {
+    const s = (code: string, system?: string) =>
+      ({
+        ...manifest.structures[0]!,
+        code,
+        ...(system && { system }),
+      }) as (typeof manifest.structures)[number];
+    expect(
+      layersOf([
+        s('bone.femur'),
+        s('muscle.soleus', 'muscular'),
+        s('landmark.olecranon', 'landmark'),
+      ]),
+    ).toEqual({
+      skeletal: ['bone.femur'],
+      muscular: ['muscle.soleus'],
+      landmark: ['landmark.olecranon'],
+    });
+  });
+
+  it('landmark markers keep their colour in X-ray', () => {
+    const base = {
+      isSelected: false,
+      isHovered: false,
+      xray: true,
+      anySelected: true,
+      isLandmark: true,
+    };
+    expect(materialFor(base)).toBe('landmark');
+    expect(materialFor({ ...base, isSelected: true })).toBe('landmarkSelected');
+    expect(materialFor({ ...base, isHovered: true })).toBe('landmarkHovered');
   });
 });

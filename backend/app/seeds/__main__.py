@@ -18,7 +18,11 @@ from app.seeds.loader import SeedError, seed_all
 
 REPO = Path(__file__).resolve().parents[3]
 SEEDS = REPO / "backend" / "seeds" / "verified"
-DEFAULT_CSV = [SEEDS / "limb_bones_draft.csv", SEEDS / "muscles_draft.csv"]
+DEFAULT_CSV = [
+    SEEDS / "limb_bones_draft.csv",
+    SEEDS / "muscles_draft.csv",
+    SEEDS / "landmarks_draft.csv",
+]
 DEFAULT_MODELS = REPO / "frontend" / "public" / "models"
 
 

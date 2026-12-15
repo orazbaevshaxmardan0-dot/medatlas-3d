@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/lib/utils';
 
+import type { Layers } from '../layers';
 import { useExplorerStore } from '../store';
 
 const btn =
@@ -9,7 +10,7 @@ const btn =
 
 export interface ToolbarProps {
   /** Structure codes per system; the layer buttons show only when there is more than bones. */
-  layers?: { skeletal: string[]; muscular: string[] };
+  layers?: Layers;
 }
 
 export function Toolbar({ layers }: ToolbarProps) {
@@ -48,8 +49,9 @@ export function Toolbar({ layers }: ToolbarProps) {
       </button>
       {layers && (
         <div role="group" aria-label={t('explorer.layers.title')} className="flex gap-2">
-          {(['skeletal', 'muscular'] as const).map((system) => {
+          {(['skeletal', 'muscular', 'landmark'] as const).map((system) => {
             const codes = layers[system];
+            if (codes.length === 0) return null;
             // A layer is "on" while any of its structures is shown.
             const on = codes.some((c) => !hidden.has(c));
             return (

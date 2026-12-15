@@ -1,0 +1,25 @@
+code,region,group,sort_order,latin_name,en_name,uz_name_draft,bilateral,fma_id,review_status,system
+landmark.acromion,upper_limb,upper_limb_landmarks,601,Acromion,Acromion,Akromion (yelka o'simtasi),true,,draft,landmark
+landmark.coracoid_process,upper_limb,upper_limb_landmarks,602,Processus coracoideus,Coracoid process,Tumshuqsimon o'simta,true,,draft,landmark
+landmark.inferior_angle_scapula,upper_limb,upper_limb_landmarks,603,Angulus inferior scapulae,Inferior angle of scapula,Kurakning pastki burchagi,true,,draft,landmark
+landmark.greater_tubercle,upper_limb,upper_limb_landmarks,604,Tuberculum majus humeri,Greater tubercle of humerus,Yelka suyagining katta do'mbog'i,true,,draft,landmark
+landmark.medial_epicondyle_humerus,upper_limb,upper_limb_landmarks,605,Epicondylus medialis humeri,Medial epicondyle of humerus,Yelka suyagining medial do'ngchasi,true,,draft,landmark
+landmark.lateral_epicondyle_humerus,upper_limb,upper_limb_landmarks,606,Epicondylus lateralis humeri,Lateral epicondyle of humerus,Yelka suyagining lateral do'ngchasi,true,,draft,landmark
+landmark.olecranon,upper_limb,upper_limb_landmarks,607,Olecranon,Olecranon,Tirsak o'simtasi,true,,draft,landmark
+landmark.styloid_process_ulna,upper_limb,upper_limb_landmarks,608,Processus styloideus ulnae,Styloid process of ulna,Tirsak suyagining bigizsimon o'simtasi,true,,draft,landmark
+landmark.styloid_process_radius,upper_limb,upper_limb_landmarks,609,Processus styloideus radii,Styloid process of radius,Bilak suyagining bigizsimon o'simtasi,true,,draft,landmark
+landmark.iliac_crest,lower_limb,lower_limb_landmarks,621,Crista iliaca,Iliac crest,Yonbosh suyagi qirrasi,true,,draft,landmark
+landmark.anterior_superior_iliac_spine,lower_limb,lower_limb_landmarks,622,Spina iliaca anterior superior,Anterior superior iliac spine,Yonbosh suyagining oldingi yuqori o'tkir qirrasi,true,,draft,landmark
+landmark.ischial_tuberosity,lower_limb,lower_limb_landmarks,623,Tuber ischiadicum,Ischial tuberosity,Quymich do'mbog'i,true,,draft,landmark
+landmark.head_of_femur,lower_limb,lower_limb_landmarks,624,Caput femoris,Head of femur,Son suyagining boshchasi,true,,draft,landmark
+landmark.greater_trochanter,lower_limb,lower_limb_landmarks,625,Trochanter major,Greater trochanter,Katta ko'st,true,,draft,landmark
+landmark.medial_epicondyle_femur,lower_limb,lower_limb_landmarks,626,Epicondylus medialis femoris,Medial epicondyle of femur,Son suyagining medial do'ngchasi,true,,draft,landmark
+landmark.lateral_epicondyle_femur,lower_limb,lower_limb_landmarks,627,Epicondylus lateralis femoris,Lateral epicondyle of femur,Son suyagining lateral do'ngchasi,true,,draft,landmark
+landmark.tibial_tuberosity,lower_limb,lower_limb_landmarks,628,Tuberositas tibiae,Tibial tuberosity,Katta boldir suyagining g'adir-budurligi,true,,draft,landmark
+landmark.medial_malleolus,lower_limb,lower_limb_landmarks,629,Malleolus medialis,Medial malleolus,Ichki to'piq,true,,draft,landmark
+landmark.head_of_fibula,lower_limb,lower_limb_landmarks,630,Caput fibulae,Head of fibula,Kichik boldir suyagining boshchasi,true,,draft,landmark
+landmark.lateral_malleolus,lower_limb,lower_limb_landmarks,631,Malleolus lateralis,Lateral malleolus,Tashqi to'piq,true,,draft,landmark
+landmark.calcaneal_tuberosity,lower_limb,lower_limb_landmarks,632,Tuber calcanei,Calcaneal tuberosity,Tovon do'mbog'i,true,,draft,landmark
+landmark.spinous_process_c7,vertebral_column,axial_landmarks,641,Processus spinosus vertebrae prominentis,Spinous process of C7,VII bo'yin umurtqasining o'tkir o'simtasi,false,,draft,landmark
+landmark.external_occipital_protuberance,skull,axial_landmarks,642,Protuberantia occipitalis externa,External occipital protuberance,Tashqi ensa do'mbog'i,false,,draft,landmark
+landmark.angle_of_mandible,skull,axial_landmarks,643,Angulus mandibulae,Angle of mandible,Pastki jag' burchagi,true,,draft,landmark

@@ -156,6 +156,18 @@ QUIZZES: list[dict[str, Any]] = [
         "filter": {"region": "head_neck", "system": "muscular"},
     },
     {
+        "code": "landmarks",
+        "titles": {"uz": "Suyak belgilari", "en": "Bone landmarks"},
+        "descriptions": {
+            "uz": "Doʻmboqlar, oʻsimtalar va toʻpiqlar: skeletda toping.",
+            "en": "Tubercles, processes and malleoli: find them on the skeleton.",
+        },
+        "model_code": SKELETON_MODEL,
+        "question_count": 10,
+        "time_limit_sec": 600,
+        "filter": {"system": "landmark"},
+    },
+    {
         "code": "mixed",
         "titles": {"uz": "Aralash test", "en": "Mixed quiz"},
         "descriptions": {"uz": "Barcha mavzulardan.", "en": "All topics."},

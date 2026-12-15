@@ -81,6 +81,9 @@ GROUP_NAMES: dict[str, dict[str, str]] = {
         "uz": "Koʻkrak va qorin mushaklari",
         "en": "Muscles of the thorax and abdomen",
     },
+    "upper_limb_landmarks": {"uz": "Yuqori mucha suyak belgilari", "en": "Upper limb landmarks"},
+    "lower_limb_landmarks": {"uz": "Pastki mucha suyak belgilari", "en": "Lower limb landmarks"},
+    "axial_landmarks": {"uz": "Bosh va umurtqa belgilari", "en": "Skull and spine landmarks"},
 }
 REGION_NAMES: dict[str, dict[str, str]] = {
     "upper_limb": {"uz": "Yuqori mucha", "en": "Upper limb"},

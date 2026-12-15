@@ -32,7 +32,14 @@ SYSTEMS: dict[str, dict[str, Any]] = {
         "sort_order": 2,
         "names": {"uz": "Mushak tizimi", "en": "Muscular system", "la": "Systema musculare"},
     },
+    # Bone landmarks (ADR-067): points on bones, kept apart so bone quizzes stay bones only.
+    "landmark": {
+        "sort_order": 3,
+        "names": {"uz": "Suyak belgilari", "en": "Bone landmarks", "la": "Puncta ossium"},
+    },
 }
+# Systems that never decide which system a model is filed under.
+MARKER_SYSTEMS = {"landmark"}
 DEFAULT_SYSTEM = "skeletal"
 MODEL_NAMES: dict[str, dict[str, str]] = {
     "demo_upper_limb": {"uz": "Yuqori mucha (sxematik demo)", "en": "Upper limb (schematic demo)"},
@@ -179,7 +186,8 @@ async def seed_model(
     regions = {s.region for s in mapped}
     # A model with muscles also carries the bones they attach to: file it under the
     # outermost system it shows (highest sort order).
-    system_id = max((s.system for s in mapped), key=lambda x: x.sort_order).id
+    filed = [s.system for s in mapped if s.system.code not in MARKER_SYSTEMS]
+    system_id = max(filed, key=lambda x: x.sort_order).id
 
     model = (
         await session.scalars(

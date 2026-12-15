@@ -28,6 +28,8 @@ export interface ModelMeshesProps {
   labelFor: ((code: string) => string) | null;
   /** Codes drawn in the muscle colour. */
   muscles?: ReadonlySet<string>;
+  /** Codes drawn as landmark markers (ADR-067). */
+  landmarks?: ReadonlySet<string>;
 }
 
 const noRaycast = () => undefined;
@@ -40,6 +42,7 @@ export function ModelMeshes({
   registry,
   labelFor,
   muscles = NONE,
+  landmarks = NONE,
 }: ModelMeshesProps) {
   // Draco off: drei would fetch its decoder from a CDN. Meshopt decoder is bundled (SRS 3D-01).
   const gltf = useGLTF(url, false, true);
@@ -128,6 +131,7 @@ export function ModelMeshes({
               xray,
               anySelected: selected !== null,
               isMuscle: muscles.has(code),
+              isLandmark: landmarks.has(code),
             })
           ];
 

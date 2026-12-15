@@ -6,6 +6,7 @@ import { MeshStandardMaterial } from 'three';
  */
 const BONE = '#e9e1d3';
 const MUSCLE = '#b8584f';
+const LANDMARK = '#f5c542';
 
 export interface MaterialSet {
   base: MeshStandardMaterial;
@@ -17,6 +18,9 @@ export interface MaterialSet {
   muscle: MeshStandardMaterial;
   muscleHovered: MeshStandardMaterial;
   muscleSelected: MeshStandardMaterial;
+  landmark: MeshStandardMaterial;
+  landmarkHovered: MeshStandardMaterial;
+  landmarkSelected: MeshStandardMaterial;
   unmapped: MeshStandardMaterial;
 }
 
@@ -33,7 +37,13 @@ export function materialFor(state: {
   anySelected: boolean;
   /** Muscles get their own colour; X-ray looks the same for every tissue. */
   isMuscle?: boolean;
+  /** Landmark markers (ADR-067) stay solid in X-ray so they show through the bone. */
+  isLandmark?: boolean;
 }): MaterialKey {
+  if (state.isLandmark === true) {
+    if (state.isSelected) return 'landmarkSelected';
+    return state.isHovered ? 'landmarkHovered' : 'landmark';
+  }
   const m = state.isMuscle === true;
   if (state.isSelected) return m ? 'muscleSelected' : 'selected';
   if (state.isHovered) return m ? 'muscleHovered' : 'hovered';
@@ -83,6 +93,24 @@ export function createMaterials(): MaterialSet {
       roughness: 0.5,
       emissive: '#2dd4bf',
       emissiveIntensity: 0.45,
+    }),
+    landmark: new MeshStandardMaterial({
+      color: LANDMARK,
+      roughness: 0.4,
+      emissive: LANDMARK,
+      emissiveIntensity: 0.25,
+    }),
+    landmarkHovered: new MeshStandardMaterial({
+      color: LANDMARK,
+      roughness: 0.4,
+      emissive: '#38bdf8',
+      emissiveIntensity: 0.6,
+    }),
+    landmarkSelected: new MeshStandardMaterial({
+      color: LANDMARK,
+      roughness: 0.4,
+      emissive: '#2dd4bf',
+      emissiveIntensity: 0.8,
     }),
     unmapped: new MeshStandardMaterial({ color: '#6b819a', roughness: 0.9 }),
   };

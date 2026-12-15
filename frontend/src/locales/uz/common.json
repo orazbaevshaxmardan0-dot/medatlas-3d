@@ -116,7 +116,10 @@
       "suboccipital_muscles": "Ensa osti mushaklari",
       "eye_muscles": "Koʻz mushaklari",
       "back_muscles": "Orqa mushaklari",
-      "thorax_abdomen_muscles": "Koʻkrak va qorin mushaklari"
+      "thorax_abdomen_muscles": "Koʻkrak va qorin mushaklari",
+      "upper_limb_landmarks": "Yuqori mucha suyak belgilari",
+      "lower_limb_landmarks": "Pastki mucha suyak belgilari",
+      "axial_landmarks": "Bosh va umurtqa belgilari"
     },
     "loginRequired": "Bu model faqat roʻyxatdan oʻtgan foydalanuvchilar uchun.",
     "bookmark": "Saqlash",
@@ -130,7 +133,8 @@
     "layers": {
       "title": "Qatlamlar",
       "skeletal": "Suyaklar",
-      "muscular": "Mushaklar"
+      "muscular": "Mushaklar",
+      "landmark": "Belgilar"
     }
   },
   "auth": {

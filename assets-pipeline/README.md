@@ -82,10 +82,14 @@ node scripts/make-bp3d-muscle-mapping.mjs --element-parts source/bodyparts3d/dow
 ```
 
 ```powershell
-node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_muscles.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model musculoskeletal --version 3 --scale 0.001 --z-up --lod0-max-triangles 12000 --attribution "<skelet bilan bir xil>"
+node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_muscles.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model musculoskeletal --version 4 --scale 0.001 --z-up --lod0-max-triangles 12000 --landmarks ../backend/seeds/verified/landmarks_draft.csv --attribution "<skelet bilan bir xil>"
 ```
 
 Natija: 475 mesh, LOD0 ≈ 14,4 MB / 1,55 mln uchburchak (SRS chegarasi 15 MB). `--lod0-max-triangles` faqat shu sondan zich meshlarni soddalashtiradi; qolganlari to'liq qoladi. BodyParts3D'da kurakning keng mushagi (latissimus dorsi), tovonning orqa suyaklararo mushaklari va barmoqlarning kalta yozuvchisi yo'q.
+
+## Suyak belgilari (ADR-067)
+
+`--landmarks <csv>` berilsa, `src/landmarks.mjs` qoidalari bo'yicha har bir belgi o'z suyagining geometriyasidan hisoblanadi va modelga 6 mm shar-mesh (`landmark.<kod>.<tomon>`) sifatida qo'shiladi. Suyagi modelda bo'lmagan belgi o'tkazib yuboriladi. Skelet modeli: `--model skeleton --version 2` (faqat `bodyparts3d_skeleton.csv`, `--landmarks` bilan).
 
 ## Tekshirish
 

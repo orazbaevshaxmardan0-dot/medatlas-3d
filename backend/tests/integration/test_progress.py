@@ -30,7 +30,7 @@ async def test_views_feed_the_dashboard(client: AsyncClient) -> None:
     h = bearer((await register(client, email="dash@example.com"))["access_token"])
     empty = (await client.get(f"{API}/progress/summary", params={"locale": "en"}, headers=h)).json()
     assert empty["structures_viewed"] == 0 and empty["quizzes_taken"] == 0
-    assert empty["structures_total"] == 119 + 137
+    assert empty["structures_total"] == 119 + 137 + 24
     assert len(empty["weekly_time"]) == 7
     kinds = [r["kind"] for r in empty["recommendations"]]
     assert kinds[0] == "take_quiz" and "explore_model" in kinds
@@ -48,7 +48,7 @@ async def test_views_feed_the_dashboard(client: AsyncClient) -> None:
     assert s["structures_viewed"] == 2
     assert s["time_spent_sec"] == 45
     assert s["weekly_time"][-1]["seconds"] == 45
-    assert s["overall_mastery"] == pytest.approx(round(2 * 0.3 / (119 + 137), 3), abs=0.001)
+    assert s["overall_mastery"] == pytest.approx(round(2 * 0.3 / (119 + 137 + 24), 3), abs=0.001)
     assert {g["name"] for g in s["groups"]} >= {"Carpus", "Tarsus"}
 
     unknown = {"items": [{"structure_id": str(uuid.uuid4()), "seconds": 1}]}
@@ -115,5 +115,5 @@ async def test_export_delete_and_purge(client: AsyncClient, db_settings: Setting
         assert await purge_deleted(s, now=datetime.now(UTC) + timedelta(days=31)) == 1
         left = await s.scalar(select(func.count()).select_from(User))
         assert left == 1
-        assert await s.scalar(select(func.count()).select_from(AnatomyStructure)) == 119 + 137
+        assert await s.scalar(select(func.count()).select_from(AnatomyStructure)) == 119 + 137 + 24
     await engine.dispose()
