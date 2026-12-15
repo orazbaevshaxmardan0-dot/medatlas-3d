@@ -248,7 +248,7 @@ describe('landmarks (ADR-067)', () => {
   it('layersOf puts structures in their system layer', () => {
     const s = (code: string, system?: string) =>
       ({
-        ...manifest.structures[0]!,
+        ...(manifest.structures[0] as (typeof manifest.structures)[number]),
         code,
         ...(system && { system }),
       }) as (typeof manifest.structures)[number];

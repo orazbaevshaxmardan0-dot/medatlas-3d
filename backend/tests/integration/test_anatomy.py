@@ -58,8 +58,10 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     # Bone landmarks (ADR-067): their own system, placed on the skeleton model as markers.
     landmarks = (await client.get("/api/v1/structures?system=landmark")).json()
     assert len(landmarks) == 24
-    on_skeleton = (await client.get("/api/v1/structures?model=skeleton")).json()
-    assert sum(s["system"] == "landmark" for s in on_skeleton) == 24
+    # The skeleton model is local only (ADR-027): CI has no BodyParts3D files.
+    if any((DEMO_MODELS / "skeleton").glob("*/manifest.json")):
+        on_skeleton = (await client.get("/api/v1/structures?model=skeleton")).json()
+        assert sum(s["system"] == "landmark" for s in on_skeleton) == 24
     diaphragm = next(m for m in muscles if m["code"] == "muscle.diaphragm")
     assert diaphragm["side"] == "none"
     gastro = next(m for m in muscles if m["code"] == "muscle.gastrocnemius")
