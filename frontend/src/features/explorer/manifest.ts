@@ -124,9 +124,38 @@ export async function fetchModel(code: string, signal?: AbortSignal): Promise<Mo
   return toManifest(model, structures);
 }
 
+/** LOD0 above this size is shown first as LOD1, then swapped in (ADR-065). */
+export const PREVIEW_ABOVE_BYTES = 4_000_000;
+
+/**
+ * URL of a lighter LOD to draw while LOD0 downloads, or undefined when LOD0 is small enough
+ * to load directly. On "Save-Data" connections the light LOD is kept: callers pass
+ * `saveData` and use the returned URL as the only model file.
+ */
+export function previewFileUrl(manifest: ModelManifest): string | undefined {
+  const lod0 = manifest.files.find((f) => f.lod === 0);
+  const lod1 = manifest.files.find((f) => f.lod === 1);
+  if (!lod0 || !lod1 || lod0.bytes <= PREVIEW_ABOVE_BYTES) return undefined;
+  return new URL(lod1.url, window.location.origin).pathname;
+}
+
+/** True when the browser asks to save data (Network Information API, where supported). */
+export function prefersSaveData(): boolean {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  return nav.connection?.saveData === true;
+}
+
 /** URL of the preferred LOD file (LOD0 by default), resolved against the page origin. */
 export function modelFileUrl(manifest: ModelManifest, lod = 0): string {
   const file = manifest.files.find((f) => f.lod === lod) ?? manifest.files[0];
   if (!file) throw new Error('model: no files');
   return new URL(file.url, window.location.origin).pathname;
+}
+
+/** Model file URLs for ExplorerScene: LOD0 plus an optional preview (ADR-065). */
+export function sceneUrls(manifest: ModelManifest): { modelUrl: string; previewUrl?: string } {
+  const preview = previewFileUrl(manifest);
+  if (preview === undefined) return { modelUrl: modelFileUrl(manifest) };
+  if (prefersSaveData()) return { modelUrl: preview };
+  return { modelUrl: modelFileUrl(manifest), previewUrl: preview };
 }

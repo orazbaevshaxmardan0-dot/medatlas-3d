@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SceneErrorBoundary } from '@/components/SceneErrorBoundary';
 
-import { fetchModel, modelFileUrl } from '@/features/explorer/manifest';
+import { fetchModel, sceneUrls } from '@/features/explorer/manifest';
 import { useExplorerStore } from '@/features/explorer/store';
 import { hasWebGL2 } from '@/features/explorer/webgl';
 
@@ -83,7 +83,7 @@ export function FindIn3D({ modelCode, value, onPick, highlightCode }: Props) {
       <SceneErrorBoundary>
         <Suspense fallback={<p className="p-4 text-text-muted">{t('common.loading')}</p>}>
           <ExplorerScene
-            modelUrl={modelFileUrl(manifest.data)}
+            {...sceneUrls(manifest.data)}
             meshMap={manifest.data.mesh_map}
             labelFor={null}
             ariaLabel={t('quiz.sceneLabel')}

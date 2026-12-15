@@ -95,3 +95,44 @@ muscle.abductor_digiti_minimi_foot,lower_limb,foot_muscles,387,Musculus abductor
 muscle.flexor_digiti_minimi_brevis_foot,lower_limb,foot_muscles,388,Musculus flexor digiti minimi brevis pedis,Flexor digiti minimi brevis of foot,Oyoq jimjilog'ining kalta bukuvchisi,true,,draft,muscular
 muscle.lumbricals_foot,lower_limb,foot_muscles,389,Musculi lumbricales pedis,Lumbricals of foot,Oyoq panjasining chuvalchangsimon mushaklari,true,,draft,muscular
 muscle.plantar_interossei,lower_limb,foot_muscles,390,Musculi interossei plantares,Plantar interossei,Tovon suyaklararo mushaklari,true,,draft,muscular
+muscle.platysma,head_neck,neck_muscles,401,Platysma,Platysma,Bo'yinning teri osti mushagi,true,,draft,muscular
+muscle.sternocleidomastoid,head_neck,neck_muscles,402,Musculus sternocleidomastoideus,Sternocleidomastoid,To'sh-o'mrov-so'rg'ichsimon mushak,true,,draft,muscular
+muscle.scalenus_anterior,head_neck,neck_muscles,403,Musculus scalenus anterior,Scalenus anterior,Oldingi narvonsimon mushak,true,,draft,muscular
+muscle.scalenus_medius,head_neck,neck_muscles,404,Musculus scalenus medius,Scalenus medius,O'rta narvonsimon mushak,true,,draft,muscular
+muscle.scalenus_posterior,head_neck,neck_muscles,405,Musculus scalenus posterior,Scalenus posterior,Orqa narvonsimon mushak,true,,draft,muscular
+muscle.longus_capitis,head_neck,neck_muscles,406,Musculus longus capitis,Longus capitis,Boshning uzun mushagi,true,,draft,muscular
+muscle.digastric,head_neck,neck_muscles,407,Musculus digastricus,Digastric,Ikki qorinchali mushak,true,,draft,muscular
+muscle.stylohyoid,head_neck,neck_muscles,408,Musculus stylohyoideus,Stylohyoid,Bigizsimon-til osti mushagi,true,,draft,muscular
+muscle.mylohyoid,head_neck,neck_muscles,409,Musculus mylohyoideus,Mylohyoid,Jag'-til osti mushagi,true,,draft,muscular
+muscle.geniohyoid,head_neck,neck_muscles,410,Musculus geniohyoideus,Geniohyoid,Iyak-til osti mushagi,true,,draft,muscular
+muscle.sternohyoid,head_neck,neck_muscles,411,Musculus sternohyoideus,Sternohyoid,To'sh-til osti mushagi,true,,draft,muscular
+muscle.sternothyroid,head_neck,neck_muscles,412,Musculus sternothyroideus,Sternothyroid,To'sh-qalqonsimon mushak,true,,draft,muscular
+muscle.thyrohyoid,head_neck,neck_muscles,413,Musculus thyrohyoideus,Thyrohyoid,Qalqonsimon-til osti mushagi,true,,draft,muscular
+muscle.omohyoid,head_neck,neck_muscles,414,Musculus omohyoideus,Omohyoid,Kurak-til osti mushagi,true,,draft,muscular
+muscle.rectus_capitis_anterior,head_neck,suboccipital_muscles,421,Musculus rectus capitis anterior,Rectus capitis anterior,Boshning oldingi to'g'ri mushagi,true,,draft,muscular
+muscle.rectus_capitis_lateralis,head_neck,suboccipital_muscles,422,Musculus rectus capitis lateralis,Rectus capitis lateralis,Boshning lateral to'g'ri mushagi,true,,draft,muscular
+muscle.rectus_capitis_posterior_major,head_neck,suboccipital_muscles,423,Musculus rectus capitis posterior major,Rectus capitis posterior major,Boshning orqa katta to'g'ri mushagi,true,,draft,muscular
+muscle.rectus_capitis_posterior_minor,head_neck,suboccipital_muscles,424,Musculus rectus capitis posterior minor,Rectus capitis posterior minor,Boshning orqa kichik to'g'ri mushagi,true,,draft,muscular
+muscle.obliquus_capitis_superior,head_neck,suboccipital_muscles,425,Musculus obliquus capitis superior,Obliquus capitis superior,Boshning yuqori qiyshiq mushagi,true,,draft,muscular
+muscle.obliquus_capitis_inferior,head_neck,suboccipital_muscles,426,Musculus obliquus capitis inferior,Obliquus capitis inferior,Boshning pastki qiyshiq mushagi,true,,draft,muscular
+muscle.superior_rectus,head_neck,eye_muscles,431,Musculus rectus superior bulbi,Superior rectus,Ko'zning yuqori to'g'ri mushagi,true,,draft,muscular
+muscle.inferior_rectus,head_neck,eye_muscles,432,Musculus rectus inferior bulbi,Inferior rectus,Ko'zning pastki to'g'ri mushagi,true,,draft,muscular
+muscle.medial_rectus,head_neck,eye_muscles,433,Musculus rectus medialis bulbi,Medial rectus,Ko'zning medial to'g'ri mushagi,true,,draft,muscular
+muscle.lateral_rectus,head_neck,eye_muscles,434,Musculus rectus lateralis bulbi,Lateral rectus,Ko'zning lateral to'g'ri mushagi,true,,draft,muscular
+muscle.superior_oblique,head_neck,eye_muscles,435,Musculus obliquus superior bulbi,Superior oblique,Ko'zning yuqori qiyshiq mushagi,true,,draft,muscular
+muscle.inferior_oblique,head_neck,eye_muscles,436,Musculus obliquus inferior bulbi,Inferior oblique,Ko'zning pastki qiyshiq mushagi,true,,draft,muscular
+muscle.levator_palpebrae_superioris,head_neck,eye_muscles,437,Musculus levator palpebrae superioris,Levator palpebrae superioris,Yuqori qovoqni ko'taruvchi mushak,true,,draft,muscular
+muscle.splenius_capitis,trunk,back_muscles,501,Musculus splenius capitis,Splenius capitis,Boshning tasmasimon mushagi,true,,draft,muscular
+muscle.splenius_cervicis,trunk,back_muscles,502,Musculus splenius cervicis,Splenius cervicis,Bo'yinning tasmasimon mushagi,true,,draft,muscular
+muscle.serratus_posterior_superior,trunk,back_muscles,503,Musculus serratus posterior superior,Serratus posterior superior,Yuqori orqa tishsimon mushak,true,,draft,muscular
+muscle.serratus_posterior_inferior,trunk,back_muscles,504,Musculus serratus posterior inferior,Serratus posterior inferior,Pastki orqa tishsimon mushak,true,,draft,muscular
+muscle.iliocostalis,trunk,back_muscles,505,Musculus iliocostalis,Iliocostalis,Yonbosh-qovurg'a mushagi,true,,draft,muscular
+muscle.longissimus,trunk,back_muscles,506,Musculus longissimus,Longissimus,Eng uzun mushak,true,,draft,muscular
+muscle.spinalis_thoracis,trunk,back_muscles,507,Musculus spinalis thoracis,Spinalis thoracis,Ko'krakning qirrali mushagi,true,,draft,muscular
+muscle.semispinalis,trunk,back_muscles,508,Musculus semispinalis,Semispinalis,Yarim qirrali mushak,true,,draft,muscular
+muscle.external_intercostals,trunk,thorax_abdomen_muscles,511,Musculi intercostales externi,External intercostal muscles,Tashqi qovurg'alararo mushaklar,true,,draft,muscular
+muscle.internal_intercostals,trunk,thorax_abdomen_muscles,512,Musculi intercostales interni,Internal intercostal muscles,Ichki qovurg'alararo mushaklar,true,,draft,muscular
+muscle.innermost_intercostals,trunk,thorax_abdomen_muscles,513,Musculi intercostales intimi,Innermost intercostal muscles,Eng ichki qovurg'alararo mushaklar,true,,draft,muscular
+muscle.transversus_thoracis,trunk,thorax_abdomen_muscles,514,Musculus transversus thoracis,Transversus thoracis,Ko'krakning ko'ndalang mushagi,true,,draft,muscular
+muscle.diaphragm,trunk,thorax_abdomen_muscles,515,Diaphragma,Diaphragm,Diafragma,false,,draft,muscular
+muscle.external_oblique,trunk,thorax_abdomen_muscles,516,Musculus obliquus externus abdominis,External oblique,Qorinning tashqi qiyshiq mushagi,true,,draft,muscular

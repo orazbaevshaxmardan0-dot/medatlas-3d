@@ -49,7 +49,10 @@ test('parseObj rejects out-of-range faces and empty files', () => {
 
 test('transformPositions scales mm → m and converts Z-up to Y-up', () => {
   const out = transformPositions(new Float32Array([1000, 2000, 3000]), { scale: 0.001, zUp: true });
-  assert.deepEqual([...out].map((n) => Math.round(n * 1000) / 1000), [1, 3, -2]);
+  assert.deepEqual(
+    [...out].map((n) => Math.round(n * 1000) / 1000),
+    [1, 3, -2],
+  );
 });
 
 test('concatMeshes offsets indices of later meshes', () => {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { buildMapping, conceptsFor, sideFromCentroidX } from '../scripts/make-bp3d-muscle-mapping.mjs';
+import { buildMapping, conceptsFor, sideFromCentroidX, sidesOf } from '../scripts/make-bp3d-muscle-mapping.mjs';
 
 const parts = new Map([
   ['right supraspinatus', { fma: 'FMA1', files: ['F1'] }],
@@ -64,4 +64,24 @@ test('lower limb: adductor minimus is filed under adductor magnus; foot lumbrica
     'left adductor minimus',
   ]);
   assert.equal(conceptsFor(row('muscle.lumbricals_foot', 'Lumbricals of foot'), 'r').length, 4);
+});
+
+test('unpaired muscles are one "m" mesh; a shared concept is split by geometry', () => {
+  const diaphragm = { ...row('muscle.diaphragm', 'Diaphragm'), bilateral: 'false' };
+  assert.deepEqual(sidesOf(diaphragm), ['m']);
+  assert.deepEqual(conceptsFor(diaphragm, 'm'), ['diaphragm']);
+  const shared = new Map([
+    ['diaphragm', { fma: 'FMA1', files: ['D1'] }],
+    ['external intercostal muscle', { fma: 'FMA2', files: ['I1', 'I1M'] }],
+  ]);
+  const side = (f) => (f.endsWith('M') ? 'l' : 'r');
+  const { rows, problems } = buildMapping(
+    [diaphragm, row('muscle.external_intercostals', 'External intercostal muscles')],
+    shared,
+    side,
+  );
+  assert.deepEqual(problems, []);
+  assert.ok(rows.includes('D1,FMA1,muscle.diaphragm,m,muscle.diaphragm.m'));
+  assert.ok(rows.includes('I1,FMA2,muscle.external_intercostals,r,muscle.external_intercostals.r'));
+  assert.ok(rows.includes('I1M,FMA2,muscle.external_intercostals,l,muscle.external_intercostals.l'));
 });

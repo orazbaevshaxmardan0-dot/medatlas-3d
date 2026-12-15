@@ -42,6 +42,8 @@ const { values } = parseArgs({
     },
     scale: { type: 'string', default: '0.001' },
     'z-up': { type: 'boolean', default: false },
+    // Per-mesh triangle cap for LOD0 (ADR-066); unset keeps every mesh at full detail.
+    'lod0-max-triangles': { type: 'string' },
     'license-name': { type: 'string', default: 'CC BY 4.0' },
     attribution: {
       type: 'string',
@@ -75,6 +77,7 @@ async function main() {
 
   const io = await createIO();
   await publishModel({
+    ...(values['lod0-max-triangles'] && { lod0MaxTriangles: Number(values['lod0-max-triangles']) }),
     io,
     doc: buildDocument(parts),
     outDir: path.join(values.out, values.model, values.version),

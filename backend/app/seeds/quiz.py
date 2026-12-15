@@ -132,6 +132,30 @@ QUIZZES: list[dict[str, Any]] = [
         "filter": {"region": "lower_limb", "system": "muscular"},
     },
     {
+        "code": "trunk_muscles",
+        "titles": {"uz": "Tana mushaklari", "en": "Muscles of the trunk"},
+        "descriptions": {
+            "uz": "Orqa, koʻkrak va qorin mushaklari, diafragma.",
+            "en": "Back, thoracic and abdominal muscles, the diaphragm.",
+        },
+        "model_code": MUSCLE_MODEL,
+        "question_count": 10,
+        "time_limit_sec": 600,
+        "filter": {"region": "trunk", "system": "muscular"},
+    },
+    {
+        "code": "head_neck_muscles",
+        "titles": {"uz": "Bosh va boʻyin mushaklari", "en": "Muscles of the head and neck"},
+        "descriptions": {
+            "uz": "Boʻyin, ensa osti va koʻz mushaklari.",
+            "en": "Neck, suboccipital and extraocular muscles.",
+        },
+        "model_code": MUSCLE_MODEL,
+        "question_count": 10,
+        "time_limit_sec": 600,
+        "filter": {"region": "head_neck", "system": "muscular"},
+    },
+    {
         "code": "mixed",
         "titles": {"uz": "Aralash test", "en": "Mixed quiz"},
         "descriptions": {"uz": "Barcha mavzulardan.", "en": "All topics."},

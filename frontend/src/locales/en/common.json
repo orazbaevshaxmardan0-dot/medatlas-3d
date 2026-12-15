@@ -71,7 +71,9 @@
       "lower_limb": "Lower limb",
       "skull": "Skull",
       "vertebral_column": "Vertebral column",
-      "thorax": "Thorax"
+      "thorax": "Thorax",
+      "trunk": "Trunk",
+      "head_neck": "Head and neck"
     },
     "groups": {
       "shoulder_girdle": "Shoulder girdle",
@@ -109,7 +111,12 @@
       "leg_anterior_muscles": "Anterior leg muscles",
       "leg_lateral_muscles": "Lateral leg muscles",
       "leg_posterior_muscles": "Posterior leg muscles",
-      "foot_muscles": "Muscles of the foot"
+      "foot_muscles": "Muscles of the foot",
+      "neck_muscles": "Muscles of the neck",
+      "suboccipital_muscles": "Suboccipital muscles",
+      "eye_muscles": "Extraocular muscles",
+      "back_muscles": "Muscles of the back",
+      "thorax_abdomen_muscles": "Muscles of the thorax and abdomen"
     },
     "loginRequired": "This model is available to signed-in users only.",
     "bookmark": "Bookmark",

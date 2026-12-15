@@ -71,7 +71,9 @@
       "lower_limb": "Pastki mucha",
       "skull": "Bosh skeleti",
       "vertebral_column": "Umurtqa pogʻonasi",
-      "thorax": "Koʻkrak qafasi"
+      "thorax": "Koʻkrak qafasi",
+      "trunk": "Tana",
+      "head_neck": "Bosh va boʻyin"
     },
     "groups": {
       "shoulder_girdle": "Yelka kamari",
@@ -109,7 +111,12 @@
       "leg_anterior_muscles": "Boldirning oldingi mushaklari",
       "leg_lateral_muscles": "Boldirning lateral mushaklari",
       "leg_posterior_muscles": "Boldirning orqa mushaklari",
-      "foot_muscles": "Oyoq panjasi mushaklari"
+      "foot_muscles": "Oyoq panjasi mushaklari",
+      "neck_muscles": "Boʻyin mushaklari",
+      "suboccipital_muscles": "Ensa osti mushaklari",
+      "eye_muscles": "Koʻz mushaklari",
+      "back_muscles": "Orqa mushaklari",
+      "thorax_abdomen_muscles": "Koʻkrak va qorin mushaklari"
     },
     "loginRequired": "Bu model faqat roʻyxatdan oʻtgan foydalanuvchilar uchun.",
     "bookmark": "Saqlash",

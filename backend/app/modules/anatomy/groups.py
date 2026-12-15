@@ -73,6 +73,14 @@ GROUP_NAMES: dict[str, dict[str, str]] = {
         "uz": "Oyoq panjasi mushaklari",
         "en": "Muscles of the foot",
     },
+    "neck_muscles": {"uz": "Boʻyin mushaklari", "en": "Muscles of the neck"},
+    "suboccipital_muscles": {"uz": "Ensa osti mushaklari", "en": "Suboccipital muscles"},
+    "eye_muscles": {"uz": "Koʻz mushaklari", "en": "Extraocular muscles"},
+    "back_muscles": {"uz": "Orqa mushaklari", "en": "Muscles of the back"},
+    "thorax_abdomen_muscles": {
+        "uz": "Koʻkrak va qorin mushaklari",
+        "en": "Muscles of the thorax and abdomen",
+    },
 }
 REGION_NAMES: dict[str, dict[str, str]] = {
     "upper_limb": {"uz": "Yuqori mucha", "en": "Upper limb"},
@@ -80,6 +88,8 @@ REGION_NAMES: dict[str, dict[str, str]] = {
     "skull": {"uz": "Bosh skeleti", "en": "Skull"},
     "vertebral_column": {"uz": "Umurtqa pogʻonasi", "en": "Vertebral column"},
     "thorax": {"uz": "Koʻkrak qafasi", "en": "Thorax"},
+    "trunk": {"uz": "Tana", "en": "Trunk"},
+    "head_neck": {"uz": "Bosh va boʻyin", "en": "Head and neck"},
 }
 
 

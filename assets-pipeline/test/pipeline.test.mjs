@@ -33,10 +33,34 @@ test('optimizeLods keeps mesh names and produces meshopt-compressed GLBs', async
   const { lod0, lod1 } = await optimizeLods(io, doc);
   const i0 = await inspectGlb(io, lod0);
   const i1 = await inspectGlb(io, lod1);
-  assert.deepEqual(i0.meshes.map((m) => m.meshKey), ['bone.humerus.r']);
+  assert.deepEqual(
+    i0.meshes.map((m) => m.meshKey),
+    ['bone.humerus.r'],
+  );
   assert.ok(i1.triangles < i0.triangles, 'LOD1 has fewer triangles');
-  const json = new TextDecoder().decode(lod0.slice(20, 20 + new DataView(lod0.buffer, lod0.byteOffset).getUint32(12, true)));
+  const json = new TextDecoder().decode(
+    lod0.slice(20, 20 + new DataView(lod0.buffer, lod0.byteOffset).getUint32(12, true)),
+  );
   assert.match(json, /EXT_meshopt_compression/);
+});
+
+test('lod0MaxTriangles caps only meshes above the limit (ADR-066)', async () => {
+  const io = await createIO();
+  const geo = buildDemoUpperLimb().get('bone.humerus');
+  const mesh = (meshKey) => ({
+    meshKey,
+    positions: new Float32Array(geo.getAttribute('position').array),
+    indices: new Uint32Array(geo.getIndex().array),
+  });
+  const full = await inspectGlb(io, (await optimizeLods(io, buildDocument([mesh('a.r')]))).lod0);
+  const capAt = Math.floor(full.triangles / 2);
+  const { lod0 } = await optimizeLods(io, buildDocument([mesh('a.r')]), { lod0MaxTriangles: capAt });
+  const capped = await inspectGlb(io, lod0);
+  assert.ok(capped.triangles < full.triangles, 'dense mesh simplified');
+  const { lod0: untouched } = await optimizeLods(io, buildDocument([mesh('a.r')]), {
+    lod0MaxTriangles: full.triangles,
+  });
+  assert.equal((await inspectGlb(io, untouched)).triangles, full.triangles);
 });
 
 test('obj-to-glb CLI: two OBJ elements merged into one mesh_key, then validated', async () => {
@@ -60,7 +84,15 @@ test('obj-to-glb CLI: two OBJ elements merged into one mesh_key, then validated'
     );
     await run(process.execPath, [
       path.join(SCRIPTS, 'obj-to-glb.mjs'),
-      '--mapping', mapping, '--source', src, '--model', 'test_limb', '--out', out, '--z-up',
+      '--mapping',
+      mapping,
+      '--source',
+      src,
+      '--model',
+      'test_limb',
+      '--out',
+      out,
+      '--z-up',
     ]);
     const modelDir = path.join(out, 'test_limb', '1');
     const manifest = JSON.parse(await readFile(path.join(modelDir, 'manifest.json'), 'utf8'));
@@ -82,11 +114,21 @@ test('obj-to-glb CLI fails (non-zero) when a structure is not in seed data', asy
   try {
     await writeFile(path.join(dir, 'FJ9.obj'), TETRA);
     const mapping = path.join(dir, 'map.csv');
-    await writeFile(mapping, 'element_file_id,fma_id,structure_code,side,mesh_key\nFJ9,1,bone.not_real,r,bone.not_real.r\n');
+    await writeFile(
+      mapping,
+      'element_file_id,fma_id,structure_code,side,mesh_key\nFJ9,1,bone.not_real,r,bone.not_real.r\n',
+    );
     await assert.rejects(
       run(process.execPath, [
         path.join(SCRIPTS, 'obj-to-glb.mjs'),
-        '--mapping', mapping, '--source', dir, '--model', 'bad', '--out', path.join(dir, 'out'),
+        '--mapping',
+        mapping,
+        '--source',
+        dir,
+        '--model',
+        'bad',
+        '--out',
+        path.join(dir, 'out'),
       ]),
       (err) => err.code === 1 && /not in seed data/.test(err.stderr),
     );

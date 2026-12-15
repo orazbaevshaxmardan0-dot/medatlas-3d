@@ -12,7 +12,7 @@ import { InfoPanel } from './components/InfoPanel';
 import { StructureActions } from './components/StructureActions';
 import { StructureList } from './components/StructureList';
 import { Toolbar } from './components/Toolbar';
-import { fetchDefaultAware, isDefaultModel, modelCode, modelFileUrl } from './manifest';
+import { fetchDefaultAware, isDefaultModel, modelCode, sceneUrls } from './manifest';
 import { structureName } from './names';
 import { useExplorerStore } from './store';
 import { useExplorerShortcuts } from './useExplorerShortcuts';
@@ -120,7 +120,7 @@ export function ExplorerPage() {
           <SceneErrorBoundary>
             <Suspense fallback={<p className="p-6 text-text-muted">{t('explorer.loading')}</p>}>
               <ExplorerScene
-                modelUrl={modelFileUrl(data)}
+                {...sceneUrls(data)}
                 meshMap={data.mesh_map}
                 labelFor={labelFor}
                 ariaLabel={t('explorer.sceneLabel')}

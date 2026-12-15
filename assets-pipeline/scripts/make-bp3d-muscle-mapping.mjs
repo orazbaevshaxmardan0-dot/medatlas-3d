@@ -82,6 +82,14 @@ export const PARTS = {
     'third lumbrical of right foot',
     'fourth lumbrical of right foot',
   ],
+  // Trunk, head and neck (ADR-066). Erector spinae parts are grouped per column; the
+  // intercostals are one BodyParts3D concept for both sides (split by geometry).
+  'muscle.iliocostalis': ['right iliocostalis cervicis', 'right iliocostalis thoracis', 'right iliocostalis lumborum'],
+  'muscle.longissimus': ['right longissimus capitis', 'right longissimus cervicis', 'right longissimus thoracis'],
+  'muscle.semispinalis': ['right semispinalis capitis', 'right semispinalis cervicis', 'right semispinalis thoracis'],
+  'muscle.external_intercostals': ['external intercostal muscle'],
+  'muscle.internal_intercostals': ['internal intercostal muscle'],
+  'muscle.innermost_intercostals': ['innermost intercostal muscle'],
   'muscle.plantar_interossei': [
     'first plantar interosseous of right foot',
     'second plantar interosseous of right foot',
@@ -91,11 +99,23 @@ export const PARTS = {
 
 const SIDE_WORD = { l: 'left', r: 'right' };
 
-/** Concept names for one side: the PARTS entry (or "right <en_name>") with the side word swapped. */
+/** Unpaired muscles (bilateral=false, e.g. the diaphragm) are one mesh with side "m". */
+export function sidesOf(row) {
+  return row.bilateral === 'false' ? ['m'] : ['l', 'r'];
+}
+
+/**
+ * Concept names for one side: the PARTS entry (or "right <en_name>") with the side word swapped.
+ * Unpaired rows use the plain name. A PARTS name without a side word (e.g. "external intercostal
+ * muscle", which BodyParts3D files under one name for both sides) is shared by both sides.
+ */
 export function conceptsFor(row, side) {
+  if (side === 'm') return PARTS[row.code] ?? [row.en_name.toLowerCase()];
   const right = PARTS[row.code] ?? [`right ${row.en_name.toLowerCase()}`];
   return right.map((n) => n.replace(/\bright\b/, SIDE_WORD[side]));
 }
+
+const SIDED = /\b(right|left)\b/;
 
 /**
  * Files per mesh (code + side) from the concept names. `sideOf(file)` returns 'l' | 'r' from
@@ -105,8 +125,9 @@ export function buildMapping(seed, parts, sideOf) {
   const rows = [];
   const problems = [];
   for (const s of seed) {
-    const byside = { l: new Map(), r: new Map() };
-    for (const side of ['l', 'r']) {
+    const sides = sidesOf(s);
+    const byside = { l: new Map(), r: new Map(), m: new Map() };
+    for (const side of sides) {
       for (const concept of conceptsFor(s, side)) {
         const entry = parts.get(concept);
         if (!entry) {
@@ -114,13 +135,19 @@ export function buildMapping(seed, parts, sideOf) {
           continue;
         }
         for (const f of entry.files) {
+          if (side === 'm') {
+            byside.m.set(f, entry.fma);
+            continue;
+          }
           const actual = sideOf(f);
+          // A shared (unsided) concept lists both sides' files: keep only this side's.
+          if (!SIDED.test(concept) && actual !== side) continue;
           if (actual !== side) problems.push(`${s.code}: ${f} named ${side} but lies on ${actual}`);
           byside[actual].set(f, entry.fma);
         }
       }
     }
-    for (const side of ['l', 'r']) {
+    for (const side of sides) {
       if (byside[side].size === 0) {
         problems.push(`${s.code} (${side}): no files`);
         continue;

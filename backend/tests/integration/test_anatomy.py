@@ -48,10 +48,14 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     assert len(lower) == 31
     # Muscles of the upper limb (ADR-062, draft names), filed under the muscular system.
     muscles = (await client.get("/api/v1/structures?system=muscular")).json()
-    assert len(muscles) == 96
+    assert len(muscles) == 137
     assert {m["system"] for m in muscles} == {"muscular"}
     assert sum(m["region"] == "upper_limb" for m in muscles) == 48
     assert sum(m["region"] == "lower_limb" for m in muscles) == 48
+    assert sum(m["region"] == "trunk" for m in muscles) == 14
+    assert sum(m["region"] == "head_neck" for m in muscles) == 27
+    diaphragm = next(m for m in muscles if m["code"] == "muscle.diaphragm")
+    assert diaphragm["side"] == "none"
     gastro = next(m for m in muscles if m["code"] == "muscle.gastrocnemius")
     assert gastro["group"] == "leg_posterior_muscles"
     deltoid = next(m for m in muscles if m["code"] == "muscle.deltoid")
@@ -227,7 +231,7 @@ async def test_seed_rejects_unknown_codes(db_settings: Settings, tmp_path: objec
         await s.rollback()
         count = len((await s.scalars(select(AnatomyStructure))).all())
     await engine.dispose()
-    assert count == 119 + 96
+    assert count == 119 + 137
 
     bad_csv = root / "bad.csv"
     bad_csv.write_text("code,region\nbone.x,upper_limb\n", encoding="utf-8")

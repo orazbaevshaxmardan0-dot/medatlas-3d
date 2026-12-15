@@ -37,11 +37,16 @@ async function fixture(seedRows) {
   );
   const args = (side) => [
     SCRIPT,
-    '--side', side,
-    '--element-parts', path.join(dir, 'parts.txt'),
-    '--source', dir,
-    '--seed', path.join(dir, 'seed.csv'),
-    '--out', path.join(dir, 'out.csv'),
+    '--side',
+    side,
+    '--element-parts',
+    path.join(dir, 'parts.txt'),
+    '--source',
+    dir,
+    '--seed',
+    path.join(dir, 'seed.csv'),
+    '--out',
+    path.join(dir, 'out.csv'),
   ];
   return { dir, args };
 }

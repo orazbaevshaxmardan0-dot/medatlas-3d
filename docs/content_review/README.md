@@ -2,7 +2,7 @@
 
 _Tayyorlangan: 2026-12-14. Hech bir nom hali tasdiqlanmagan: hammasi `draft`._
 
-Platformadagi 119 ta suyak va 96 ta mushak nomi (lotincha, inglizcha, o'zbekcha) qoralama holatida. Saytda ular
+Platformadagi 119 ta suyak va 137 ta mushak nomi (lotincha, inglizcha, o'zbekcha) qoralama holatida. Saytda ular
 "Qoralama — mutaxassis tekshirmagan" belgisi bilan chiqadi. Testlardagi savollar ham shu nomlardan
 yasalgan va "Tekshirilmagan savol" deb belgilangan. Nomni faqat anatomiya eksperti tasdiqlay oladi
 (PRD US-802/803: muallif o'z matnini tasdiqlamaydi).

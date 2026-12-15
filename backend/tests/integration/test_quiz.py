@@ -239,6 +239,8 @@ async def test_quizzes_keep_bones_and_muscles_apart(db_settings: Settings) -> No
             ("lower_limb", "skeletal"),
             ("upper_limb_muscles", "muscular"),
             ("lower_limb_muscles", "muscular"),
+            ("trunk_muscles", "muscular"),
+            ("head_neck_muscles", "muscular"),
         ):
             quiz = await s.scalar(select(Quiz).where(Quiz.code == code))
             assert quiz is not None

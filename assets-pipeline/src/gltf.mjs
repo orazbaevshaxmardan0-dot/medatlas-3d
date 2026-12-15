@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 
 import { Document, Logger, NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
-import { dedup, meshopt, prune, simplify, weld } from '@gltf-transform/functions';
+import { dedup, meshopt, prune, simplify, simplifyPrimitive, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { BufferAttribute, BufferGeometry } from 'three';
 
@@ -52,7 +52,10 @@ export function buildDocument(parts, opts = {}) {
     const prim = doc
       .createPrimitive()
       .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(part.positions).setBuffer(buffer))
-      .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(new Float32Array(normals)).setBuffer(buffer))
+      .setAttribute(
+        'NORMAL',
+        doc.createAccessor().setType('VEC3').setArray(new Float32Array(normals)).setBuffer(buffer),
+      )
       .setIndices(doc.createAccessor().setType('SCALAR').setArray(part.indices).setBuffer(buffer))
       .setMaterial(material);
     const mesh = doc.createMesh(part.meshKey).addPrimitive(prim);
@@ -66,14 +69,38 @@ async function cloneDocument(io, doc) {
   return io.readBinary(await io.writeBinary(doc));
 }
 
+function triangleCount(prim) {
+  const idx = prim.getIndices();
+  return (idx ? idx.getCount() : prim.getAttribute('POSITION').getCount()) / 3;
+}
+
 /**
- * Produce LOD0 (full detail) and LOD1 (simplified) GLB binaries.
+ * Simplify only primitives above `maxTriangles` down to about that count (ADR-066): a few very
+ * dense scans (intercostals, external oblique) otherwise dominate LOD0. Smaller meshes keep
+ * full detail. Returns the number of primitives changed.
+ */
+export function capTriangles(doc, maxTriangles, error = 0.01) {
+  let changed = 0;
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const tris = triangleCount(prim);
+      if (tris <= maxTriangles) continue;
+      simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: maxTriangles / tris, error });
+      changed++;
+    }
+  }
+  return changed;
+}
+
+/**
+ * Produce LOD0 (full detail, optionally capped per mesh) and LOD1 (simplified) GLB binaries.
  * @returns {Promise<{lod0: Uint8Array, lod1: Uint8Array}>}
  */
-export async function optimizeLods(io, doc, { lod1Ratio = 0.5, lod1Error = 0.01 } = {}) {
+export async function optimizeLods(io, doc, { lod1Ratio = 0.5, lod1Error = 0.01, lod0MaxTriangles } = {}) {
   await MeshoptSimplifier.ready;
   const base = await cloneDocument(io, doc);
   await base.transform(dedup(), weld(), prune({ keepLeaves: true }));
+  if (lod0MaxTriangles) capTriangles(base, lod0MaxTriangles);
 
   const lod0Doc = await cloneDocument(io, base);
   await lod0Doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));

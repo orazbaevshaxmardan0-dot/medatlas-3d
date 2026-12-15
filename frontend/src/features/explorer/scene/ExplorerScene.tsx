@@ -1,6 +1,6 @@
 import { Bounds, OrbitControls } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
-import { Suspense, useEffect, useState } from 'react';
+import { startTransition, Suspense, useCallback, useEffect, useState } from 'react';
 import type { Object3D } from 'three';
 
 import { useExplorerStore } from '../store';
@@ -10,6 +10,8 @@ import { ModelMeshes } from './ModelMeshes';
 
 export interface ExplorerSceneProps {
   modelUrl: string;
+  /** Lighter LOD drawn first; LOD0 replaces it once downloaded, camera untouched (ADR-065). */
+  previewUrl?: string | undefined;
   meshMap: Record<string, MeshEntry>;
   labelFor: ((code: string) => string) | null;
   ariaLabel: string;
@@ -32,9 +34,21 @@ function RedrawOnVisible() {
   return null;
 }
 
+/**
+ * Mounted next to the preview model once it is on screen; asks for LOD0 inside a transition,
+ * so React keeps the preview visible (no Suspense fallback) until LOD0 has loaded.
+ */
+function UpgradeWhenShown({ onShown }: { onShown: () => void }) {
+  useEffect(() => {
+    startTransition(onShown);
+  }, [onShown]);
+  return null;
+}
+
 /** The WebGL part of the explorer. Lazy-loaded: three.js is not in the main bundle. */
 export default function ExplorerScene({
   modelUrl,
+  previewUrl,
   meshMap,
   labelFor,
   ariaLabel,
@@ -43,6 +57,11 @@ export default function ExplorerScene({
   // Mutable registry shared with children; a lazy useState keeps one instance per mount.
   const [registry] = useState(() => new Map<string, Object3D[]>());
   const select = useExplorerStore((s) => s.select);
+  // Which modelUrl has been upgraded to; a new model starts from its preview again.
+  const [upgraded, setUpgraded] = useState<string | null>(null);
+  const showPreview = previewUrl !== undefined && upgraded !== modelUrl;
+  const url = showPreview ? previewUrl : modelUrl;
+  const upgrade = useCallback(() => setUpgraded(modelUrl), [modelUrl]);
 
   return (
     <Canvas
@@ -64,13 +83,14 @@ export default function ExplorerScene({
       <Suspense fallback={null}>
         <Bounds clip margin={1.15} maxDuration={0.5}>
           <ModelMeshes
-            url={modelUrl}
+            url={url}
             meshMap={meshMap}
             registry={registry}
             labelFor={labelFor}
             {...(muscles && { muscles })}
           />
           <FocusController registry={registry} />
+          {showPreview && <UpgradeWhenShown onShown={upgrade} />}
         </Bounds>
       </Suspense>
       <OrbitControls makeDefault enableDamping={false} minDistance={0.05} maxDistance={6} />

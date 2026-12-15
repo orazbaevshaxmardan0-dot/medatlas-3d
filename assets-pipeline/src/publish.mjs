@@ -23,9 +23,10 @@ export async function publishModel({
   structures,
   seedCodes,
   maxBytes = DEFAULT_MAX_BYTES,
+  lod0MaxTriangles,
   log = console.log,
 }) {
-  const { lod0, lod1 } = await optimizeLods(io, doc);
+  const { lod0, lod1 } = await optimizeLods(io, doc, lod0MaxTriangles ? { lod0MaxTriangles } : {});
   const info0 = await inspectGlb(io, lod0);
   const info1 = await inspectGlb(io, lod1);
 
@@ -58,6 +59,8 @@ export async function publishModel({
   await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 
   log(`OK    ${modelCode}@${version}: ${info0.meshes.length} meshes`);
-  log(`      lod0 ${files[0].bytes} B, ${files[0].triangles} tris | lod1 ${files[1].bytes} B, ${files[1].triangles} tris`);
+  log(
+    `      lod0 ${files[0].bytes} B, ${files[0].triangles} tris | lod1 ${files[1].bytes} B, ${files[1].triangles} tris`,
+  );
   return manifest;
 }

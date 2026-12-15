@@ -1,5 +1,5 @@
 import { Object3D } from 'three';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { demoApiModel, demoApiStructures } from '@/test/apiMock';
 
@@ -9,6 +9,7 @@ import {
   modelCode,
   modelFileUrl,
   SIGNED_IN_MODEL,
+  sceneUrls,
   toManifest,
 } from './manifest';
 import { meshKeysForCode, reconcileMeshes } from './mapping';
@@ -211,5 +212,33 @@ describe('layers (ADR-062)', () => {
     st().isolate('bone.humerus');
     st().setLayerHidden(['muscle.deltoid'], true);
     expect(st().hidden.size).toBe(0);
+  });
+});
+
+describe('progressive LOD (ADR-065)', () => {
+  const lod = (level: number, bytes: number) => ({
+    level,
+    url: `/models/big/1/lod${level}.glb`,
+    size_bytes: bytes,
+    triangles: 1,
+    sha256: 'x',
+  });
+  const big = toManifest({ ...demoApiModel, lods: [lod(0, 11_000_000), lod(1, 6_000_000)] }, []);
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('small models load LOD0 directly', () => {
+    expect(sceneUrls(manifest)).toEqual({ modelUrl: expect.stringMatching(/lod0\.glb$/) });
+  });
+
+  it('large models show LOD1 first, then LOD0', () => {
+    expect(sceneUrls(big)).toEqual({
+      modelUrl: '/models/big/1/lod0.glb',
+      previewUrl: '/models/big/1/lod1.glb',
+    });
+  });
+
+  it('Save-Data keeps the light LOD only', () => {
+    vi.stubGlobal('navigator', { ...navigator, connection: { saveData: true } });
+    expect(sceneUrls(big)).toEqual({ modelUrl: '/models/big/1/lod1.glb' });
   });
 });

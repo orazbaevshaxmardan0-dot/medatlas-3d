@@ -75,17 +75,17 @@ node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --source
 
 ## Suyaklar va mushaklar (`musculoskeletal`)
 
-Mushaklar seed'i `backend/seeds/verified/muscles_draft.csv` (yuqori va pastki mucha, 96 ta). Bir nechta qismdan iborat mushaklar (deltasimon, ikki/uch boshli va boshqalar) bitta mesh qilib birlashtiriladi; har bir fayl tomoni OBJ markazi bo'yicha ham tekshiriladi:
+Mushaklar seed'i `backend/seeds/verified/muscles_draft.csv` (yuqori va pastki mucha, tana, bosh va bo'yin, 137 ta). Juft bo'lmagan mushak (`bilateral=false`, diafragma) bitta `.m` mesh bo'ladi. Bir nechta qismdan iborat mushaklar (deltasimon, ikki/uch boshli va boshqalar) bitta mesh qilib birlashtiriladi; har bir fayl tomoni OBJ markazi bo'yicha ham tekshiriladi:
 
 ```powershell
 node scripts/make-bp3d-muscle-mapping.mjs --element-parts source/bodyparts3d/download/isa_element_parts.txt --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --out mappings/bodyparts3d_muscles.csv
 ```
 
 ```powershell
-node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_muscles.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model musculoskeletal --version 2 --scale 0.001 --z-up --attribution "<skelet bilan bir xil>"
+node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_muscles.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model musculoskeletal --version 3 --scale 0.001 --z-up --lod0-max-triangles 12000 --attribution "<skelet bilan bir xil>"
 ```
 
-Natija: 394 mesh, LOD0 ≈ 11,2 MB / 1,36 mln uchburchak (SRS chegarasi 15 MB). BodyParts3D'da kurakning keng mushagi (latissimus dorsi), tovonning orqa suyaklararo mushaklari va barmoqlarning kalta yozuvchisi yo'q.
+Natija: 475 mesh, LOD0 ≈ 14,4 MB / 1,55 mln uchburchak (SRS chegarasi 15 MB). `--lod0-max-triangles` faqat shu sondan zich meshlarni soddalashtiradi; qolganlari to'liq qoladi. BodyParts3D'da kurakning keng mushagi (latissimus dorsi), tovonning orqa suyaklararo mushaklari va barmoqlarning kalta yozuvchisi yo'q.
 
 ## Tekshirish
 
