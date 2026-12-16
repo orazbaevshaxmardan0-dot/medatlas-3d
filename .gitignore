@@ -41,6 +41,7 @@ Thumbs.db
 frontend/public/models/upper_limb/
 frontend/public/models/skeleton/
 frontend/public/models/musculoskeletal/
+frontend/public/models/viscera/
 
 # Downloaded source texts (large; re-download with the URL in knowledge-base/README.md)
 knowledge-base/source/

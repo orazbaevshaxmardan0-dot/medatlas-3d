@@ -6,6 +6,7 @@ import { MeshStandardMaterial } from 'three';
  */
 const BONE = '#e9e1d3';
 const MUSCLE = '#b8584f';
+const ORGAN = '#c98b8f';
 const LANDMARK = '#f5c542';
 
 export interface MaterialSet {
@@ -18,6 +19,9 @@ export interface MaterialSet {
   muscle: MeshStandardMaterial;
   muscleHovered: MeshStandardMaterial;
   muscleSelected: MeshStandardMaterial;
+  organ: MeshStandardMaterial;
+  organHovered: MeshStandardMaterial;
+  organSelected: MeshStandardMaterial;
   landmark: MeshStandardMaterial;
   landmarkHovered: MeshStandardMaterial;
   landmarkSelected: MeshStandardMaterial;
@@ -37,6 +41,8 @@ export function materialFor(state: {
   anySelected: boolean;
   /** Muscles get their own colour; X-ray looks the same for every tissue. */
   isMuscle?: boolean;
+  /** Internal organs (ADR-068): their own colour, like muscles. */
+  isOrgan?: boolean;
   /** Landmark markers (ADR-067) stay solid in X-ray so they show through the bone. */
   isLandmark?: boolean;
 }): MaterialKey {
@@ -44,11 +50,11 @@ export function materialFor(state: {
     if (state.isSelected) return 'landmarkSelected';
     return state.isHovered ? 'landmarkHovered' : 'landmark';
   }
-  const m = state.isMuscle === true;
-  if (state.isSelected) return m ? 'muscleSelected' : 'selected';
-  if (state.isHovered) return m ? 'muscleHovered' : 'hovered';
+  const tissue = state.isMuscle === true ? 'muscle' : state.isOrgan === true ? 'organ' : null;
+  if (state.isSelected) return tissue ? `${tissue}Selected` : 'selected';
+  if (state.isHovered) return tissue ? `${tissue}Hovered` : 'hovered';
   if (state.xray) return state.anySelected ? 'ghost' : 'xray';
-  return m ? 'muscle' : 'base';
+  return tissue ?? 'base';
 }
 
 export function createMaterials(): MaterialSet {
@@ -91,6 +97,19 @@ export function createMaterials(): MaterialSet {
     muscleSelected: new MeshStandardMaterial({
       color: MUSCLE,
       roughness: 0.5,
+      emissive: '#2dd4bf',
+      emissiveIntensity: 0.45,
+    }),
+    organ: new MeshStandardMaterial({ color: ORGAN, roughness: 0.5, metalness: 0 }),
+    organHovered: new MeshStandardMaterial({
+      color: ORGAN,
+      roughness: 0.5,
+      emissive: '#38bdf8',
+      emissiveIntensity: 0.35,
+    }),
+    organSelected: new MeshStandardMaterial({
+      color: ORGAN,
+      roughness: 0.45,
       emissive: '#2dd4bf',
       emissiveIntensity: 0.45,
     }),

@@ -256,11 +256,13 @@ describe('landmarks (ADR-067)', () => {
       layersOf([
         s('bone.femur'),
         s('muscle.soleus', 'muscular'),
+        s('organ.liver', 'visceral'),
         s('landmark.olecranon', 'landmark'),
       ]),
     ).toEqual({
       skeletal: ['bone.femur'],
       muscular: ['muscle.soleus'],
+      visceral: ['organ.liver'],
       landmark: ['landmark.olecranon'],
     });
   });
@@ -276,5 +278,22 @@ describe('landmarks (ADR-067)', () => {
     expect(materialFor(base)).toBe('landmark');
     expect(materialFor({ ...base, isSelected: true })).toBe('landmarkSelected');
     expect(materialFor({ ...base, isHovered: true })).toBe('landmarkHovered');
+  });
+});
+
+describe('organs (ADR-068)', () => {
+  it('organs have their own colour and fade like other tissue in X-ray', () => {
+    const base = {
+      isSelected: false,
+      isHovered: false,
+      xray: false,
+      anySelected: false,
+      isOrgan: true,
+    };
+    expect(materialFor(base)).toBe('organ');
+    expect(materialFor({ ...base, isSelected: true })).toBe('organSelected');
+    expect(materialFor({ ...base, isHovered: true })).toBe('organHovered');
+    expect(materialFor({ ...base, xray: true })).toBe('xray');
+    expect(materialFor({ ...base, xray: true, anySelected: true })).toBe('ghost');
   });
 });

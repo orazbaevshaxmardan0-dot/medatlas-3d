@@ -36,6 +36,7 @@ LIST_EPOCH = datetime(2026, 1, 1, tzinfo=UTC)
 # server without the BodyParts3D skeleton (ADR-027) still gets the text questions.
 SKELETON_MODEL = "skeleton"
 MUSCLE_MODEL = "musculoskeletal"
+VISCERA_MODEL = "viscera"
 
 QUIZZES: list[dict[str, Any]] = [
     {
@@ -166,6 +167,18 @@ QUIZZES: list[dict[str, Any]] = [
         "question_count": 10,
         "time_limit_sec": 600,
         "filter": {"system": "landmark"},
+    },
+    {
+        "code": "organs",
+        "titles": {"uz": "Ichki aʼzolar", "en": "Internal organs"},
+        "descriptions": {
+            "uz": "Yurak, jigar, ichaklar, buyraklar: modelda toping.",
+            "en": "Heart, liver, intestines, kidneys: find them on the model.",
+        },
+        "model_code": VISCERA_MODEL,
+        "question_count": 10,
+        "time_limit_sec": 600,
+        "filter": {"system": "visceral"},
     },
     {
         "code": "mixed",

@@ -73,7 +73,9 @@
       "vertebral_column": "Umurtqa pogʻonasi",
       "thorax": "Koʻkrak qafasi",
       "trunk": "Tana",
-      "head_neck": "Bosh va boʻyin"
+      "head_neck": "Bosh va boʻyin",
+      "abdomen": "Qorin boʻshligʻi",
+      "pelvis": "Chanoq boʻshligʻi"
     },
     "groups": {
       "shoulder_girdle": "Yelka kamari",
@@ -119,7 +121,13 @@
       "thorax_abdomen_muscles": "Koʻkrak va qorin mushaklari",
       "upper_limb_landmarks": "Yuqori mucha suyak belgilari",
       "lower_limb_landmarks": "Pastki mucha suyak belgilari",
-      "axial_landmarks": "Bosh va umurtqa belgilari"
+      "axial_landmarks": "Bosh va umurtqa belgilari",
+      "thoracic_organs": "Koʻkrak qafasi aʼzolari",
+      "digestive_organs": "Hazm aʼzolari",
+      "urinary_organs": "Siydik ayirish aʼzolari",
+      "endocrine_organs": "Ichki sekretsiya bezlari",
+      "genital_organs": "Jinsiy aʼzolar",
+      "head_neck_organs": "Bosh va boʻyin aʼzolari"
     },
     "loginRequired": "Bu model faqat roʻyxatdan oʻtgan foydalanuvchilar uchun.",
     "bookmark": "Saqlash",
@@ -134,6 +142,7 @@
       "title": "Qatlamlar",
       "skeletal": "Suyaklar",
       "muscular": "Mushaklar",
+      "visceral": "Aʼzolar",
       "landmark": "Belgilar"
     }
   },

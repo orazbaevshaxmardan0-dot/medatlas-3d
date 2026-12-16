@@ -91,6 +91,20 @@ Natija: 475 mesh, LOD0 ≈ 14,4 MB / 1,55 mln uchburchak (SRS chegarasi 15 MB). 
 
 `--landmarks <csv>` berilsa, `src/landmarks.mjs` qoidalari bo'yicha har bir belgi o'z suyagining geometriyasidan hisoblanadi va modelga 6 mm shar-mesh (`landmark.<kod>.<tomon>`) sifatida qo'shiladi. Suyagi modelda bo'lmagan belgi o'tkazib yuboriladi. Skelet modeli: `--model skeleton --version 2` (faqat `bodyparts3d_skeleton.csv`, `--landmarks` bilan).
 
+## Ichki a'zolar (`viscera`, ADR-068)
+
+A'zolar seed'i `backend/seeds/verified/organs_draft.csv` (25 ta). Yurak (kameralar devori), jigar (Couinaud segmentlari), och va yonbosh ichak (ko'p bo'laklar) bittadan mesh qilib birlashtiriladi:
+
+```powershell
+node scripts/make-bp3d-organ-mapping.mjs --element-parts source/bodyparts3d/download/isa_element_parts.txt --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --out mappings/bodyparts3d_organs.csv
+```
+
+```powershell
+node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_organs.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model viscera --version 1 --scale 0.001 --z-up --lod0-max-triangles 12000 --seed ../backend/seeds/verified/limb_bones_draft.csv --seed ../backend/seeds/verified/organs_draft.csv --attribution "<skelet bilan bir xil>"
+```
+
+Natija: 232 mesh, LOD0 ≈ 4,4 MB. BodyParts3D 4.0 da o'pka to'qimasi, yaxlit miya, sigmasimon va ko'r ichak, qalqonsimon bez yo'q.
+
 ## Tekshirish
 
 ```powershell

@@ -41,6 +41,7 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
         ("skeletal", "Skeletal system", True),
         ("muscular", "Muscular system", True),
         ("landmark", "Bone landmarks", True),
+        ("visceral", "Internal organs", True),
     ]
     q = "/api/v1/structures?system=skeletal&region="
     upper = (await client.get(f"{q}upper_limb")).json()
@@ -58,6 +59,18 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     # Bone landmarks (ADR-067): their own system, placed on the skeleton model as markers.
     landmarks = (await client.get("/api/v1/structures?system=landmark")).json()
     assert len(landmarks) == 24
+    # Internal organs (ADR-068, draft names): 25, filed by body cavity.
+    organs = (await client.get("/api/v1/structures?system=visceral")).json()
+    assert len(organs) == 25
+    by_region = {
+        region: len(
+            (await client.get(f"/api/v1/structures?system=visceral&region={region}")).json()
+        )
+        for region in ("thorax", "abdomen", "pelvis", "head_neck")
+    }
+    assert by_region == {"thorax": 5, "abdomen": 15, "pelvis": 4, "head_neck": 1}
+    liver = next(o for o in organs if o["code"] == "organ.liver")
+    assert liver["names"]["latin"] == "Hepar" and liver["group"] == "digestive_organs"
     # The skeleton model is local only (ADR-027): CI has no BodyParts3D files.
     if any((DEMO_MODELS / "skeleton").glob("*/manifest.json")):
         on_skeleton = (await client.get("/api/v1/structures?model=skeleton")).json()
@@ -239,7 +252,7 @@ async def test_seed_rejects_unknown_codes(db_settings: Settings, tmp_path: objec
         await s.rollback()
         count = len((await s.scalars(select(AnatomyStructure))).all())
     await engine.dispose()
-    assert count == 119 + 137 + 24
+    assert count == 119 + 137 + 24 + 25
 
     bad_csv = root / "bad.csv"
     bad_csv.write_text("code,region\nbone.x,upper_limb\n", encoding="utf-8")

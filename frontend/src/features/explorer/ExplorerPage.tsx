@@ -61,10 +61,11 @@ export function ExplorerPage() {
     [byCode, i18n.language],
   );
 
-  // Layers (ADR-062, ADR-067): codes per system, so muscles and landmarks can be coloured
+  // Layers (ADR-062, ADR-067, ADR-068): codes per system, so muscles, organs and landmarks can be coloured
   // and shown/hidden at once.
   const layers = useMemo(() => layersOf(manifest.data?.structures ?? []), [manifest.data]);
   const muscles = useMemo(() => new Set(layers.muscular), [layers]);
+  const organs = useMemo(() => new Set(layers.visceral), [layers]);
   const landmarks = useMemo(() => new Set(layers.landmark), [layers]);
 
   const selectedStructure = selected ? (byCode.get(selected) ?? null) : null;
@@ -122,6 +123,7 @@ export function ExplorerPage() {
                 labelFor={labelFor}
                 ariaLabel={t('explorer.sceneLabel')}
                 muscles={muscles}
+                organs={organs}
                 landmarks={landmarks}
               />
             </Suspense>
@@ -133,7 +135,9 @@ export function ExplorerPage() {
         )}
         <div className="absolute top-3 left-3">
           <Toolbar
-            {...((layers.muscular.length > 0 || layers.landmark.length > 0) && { layers })}
+            {...((layers.muscular.length > 0 ||
+              layers.visceral.length > 0 ||
+              layers.landmark.length > 0) && { layers })}
           />
         </div>
         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end gap-4 text-xs text-text-muted">

@@ -37,6 +37,11 @@ SYSTEMS: dict[str, dict[str, Any]] = {
         "sort_order": 3,
         "names": {"uz": "Suyak belgilari", "en": "Bone landmarks", "la": "Puncta ossium"},
     },
+    # Internal organs (ADR-068).
+    "visceral": {
+        "sort_order": 4,
+        "names": {"uz": "Ichki aʼzolar", "en": "Internal organs", "la": "Splanchnologia"},
+    },
 }
 # Systems that never decide which system a model is filed under.
 MARKER_SYSTEMS = {"landmark"}
@@ -47,6 +52,7 @@ MODEL_NAMES: dict[str, dict[str, str]] = {
     "lower_limb": {"uz": "Pastki mucha suyaklari", "en": "Lower limb bones"},
     "skeleton": {"uz": "Inson skeleti (barcha suyaklar)", "en": "Human skeleton (all bones)"},
     "musculoskeletal": {"uz": "Suyaklar va mushaklar", "en": "Bones and muscles"},
+    "viscera": {"uz": "Ichki aʼzolar va skelet", "en": "Internal organs and skeleton"},
 }
 CSV_COLUMNS = {"code", "region", "group", "sort_order", "latin_name", "en_name", "uz_name_draft"}
 

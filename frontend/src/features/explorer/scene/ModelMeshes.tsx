@@ -28,6 +28,8 @@ export interface ModelMeshesProps {
   labelFor: ((code: string) => string) | null;
   /** Codes drawn in the muscle colour. */
   muscles?: ReadonlySet<string>;
+  /** Codes drawn in the organ colour (ADR-068). */
+  organs?: ReadonlySet<string>;
   /** Codes drawn as landmark markers (ADR-067). */
   landmarks?: ReadonlySet<string>;
 }
@@ -42,6 +44,7 @@ export function ModelMeshes({
   registry,
   labelFor,
   muscles = NONE,
+  organs = NONE,
   landmarks = NONE,
 }: ModelMeshesProps) {
   // Draco off: drei would fetch its decoder from a CDN. Meshopt decoder is bundled (SRS 3D-01).
@@ -131,6 +134,7 @@ export function ModelMeshes({
               xray,
               anySelected: selected !== null,
               isMuscle: muscles.has(code),
+              isOrgan: organs.has(code),
               isLandmark: landmarks.has(code),
             })
           ];

@@ -33,7 +33,15 @@ async def list_structures(
     system: Annotated[str | None, Query(max_length=50)] = None,
     region: Annotated[
         Literal[
-            "upper_limb", "lower_limb", "skull", "vertebral_column", "thorax", "trunk", "head_neck"
+            "upper_limb",
+            "lower_limb",
+            "skull",
+            "vertebral_column",
+            "thorax",
+            "trunk",
+            "head_neck",
+            "abdomen",
+            "pelvis",
         ]
         | None,
         Query(),

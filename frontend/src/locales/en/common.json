@@ -73,7 +73,9 @@
       "vertebral_column": "Vertebral column",
       "thorax": "Thorax",
       "trunk": "Trunk",
-      "head_neck": "Head and neck"
+      "head_neck": "Head and neck",
+      "abdomen": "Abdomen",
+      "pelvis": "Pelvis"
     },
     "groups": {
       "shoulder_girdle": "Shoulder girdle",
@@ -119,7 +121,13 @@
       "thorax_abdomen_muscles": "Muscles of the thorax and abdomen",
       "upper_limb_landmarks": "Upper limb landmarks",
       "lower_limb_landmarks": "Lower limb landmarks",
-      "axial_landmarks": "Skull and spine landmarks"
+      "axial_landmarks": "Skull and spine landmarks",
+      "thoracic_organs": "Thoracic organs",
+      "digestive_organs": "Digestive organs",
+      "urinary_organs": "Urinary organs",
+      "endocrine_organs": "Endocrine glands",
+      "genital_organs": "Genital organs",
+      "head_neck_organs": "Organs of the head and neck"
     },
     "loginRequired": "This model is available to signed-in users only.",
     "bookmark": "Bookmark",
@@ -134,6 +142,7 @@
       "title": "Layers",
       "skeletal": "Bones",
       "muscular": "Muscles",
+      "visceral": "Organs",
       "landmark": "Landmarks"
     }
   },

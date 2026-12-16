@@ -40,6 +40,7 @@ export function FindIn3D({ modelCode, value, onPick, highlightCode }: Props) {
   );
   const layers = useMemo(() => layersOf(manifest.data?.structures ?? []), [manifest.data]);
   const muscles = useMemo(() => new Set(layers.muscular), [layers]);
+  const organs = useMemo(() => new Set(layers.visceral), [layers]);
   const landmarks = useMemo(() => new Set(layers.landmark), [layers]);
   const byCode = useMemo(
     () => new Map((manifest.data?.structures ?? []).map((s) => [s.code, s.id])),
@@ -85,6 +86,7 @@ export function FindIn3D({ modelCode, value, onPick, highlightCode }: Props) {
             labelFor={null}
             ariaLabel={t('quiz.sceneLabel')}
             muscles={muscles}
+            organs={organs}
             landmarks={landmarks}
           />
         </Suspense>

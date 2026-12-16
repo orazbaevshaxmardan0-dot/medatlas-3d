@@ -16,6 +16,7 @@ export interface ExplorerSceneProps {
   labelFor: ((code: string) => string) | null;
   ariaLabel: string;
   muscles?: ReadonlySet<string>;
+  organs?: ReadonlySet<string>;
   landmarks?: ReadonlySet<string>;
 }
 
@@ -54,6 +55,7 @@ export default function ExplorerScene({
   labelFor,
   ariaLabel,
   muscles,
+  organs,
   landmarks,
 }: ExplorerSceneProps) {
   // Mutable registry shared with children; a lazy useState keeps one instance per mount.
@@ -90,6 +92,7 @@ export default function ExplorerScene({
             registry={registry}
             labelFor={labelFor}
             {...(muscles && { muscles })}
+            {...(organs && { organs })}
             {...(landmarks && { landmarks })}
           />
           <FocusController registry={registry} />

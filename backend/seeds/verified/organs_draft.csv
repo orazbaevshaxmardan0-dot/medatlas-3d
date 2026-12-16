@@ -1,0 +1,26 @@
+code,region,group,sort_order,latin_name,en_name,uz_name_draft,bilateral,fma_id,review_status,system
+organ.heart,thorax,thoracic_organs,701,Cor,Heart,Yurak,false,,draft,visceral
+organ.trachea,thorax,thoracic_organs,702,Trachea,Trachea,Traxeya,false,,draft,visceral
+organ.main_bronchus,thorax,thoracic_organs,703,Bronchus principalis,Main bronchus,Bosh bronx,true,,draft,visceral
+organ.esophagus,thorax,thoracic_organs,704,Oesophagus,Esophagus,Qizilo'ngach,false,,draft,visceral
+organ.thymus,thorax,thoracic_organs,705,Thymus,Thymus,Ayrisimon bez,false,,draft,visceral
+organ.stomach,abdomen,digestive_organs,711,Gaster,Stomach,Me'da,false,,draft,visceral
+organ.liver,abdomen,digestive_organs,712,Hepar,Liver,Jigar,false,,draft,visceral
+organ.gallbladder,abdomen,digestive_organs,713,Vesica biliaris,Gallbladder,O't pufagi,false,,draft,visceral
+organ.pancreas,abdomen,digestive_organs,714,Pancreas,Pancreas,Me'da osti bezi,false,,draft,visceral
+organ.spleen,abdomen,digestive_organs,715,Splen,Spleen,Taloq,false,,draft,visceral
+organ.duodenum,abdomen,digestive_organs,716,Duodenum,Duodenum,O'n ikki barmoqli ichak,false,,draft,visceral
+organ.jejunum,abdomen,digestive_organs,717,Jejunum,Jejunum,Och ichak,false,,draft,visceral
+organ.ileum,abdomen,digestive_organs,718,Ileum,Ileum,Yonbosh ichak,false,,draft,visceral
+organ.appendix,abdomen,digestive_organs,719,Appendix vermiformis,Appendix,Chuvalchangsimon o'simta,false,,draft,visceral
+organ.ascending_colon,abdomen,digestive_organs,720,Colon ascendens,Ascending colon,Ko'tariluvchi chambar ichak,false,,draft,visceral
+organ.transverse_colon,abdomen,digestive_organs,721,Colon transversum,Transverse colon,Ko'ndalang chambar ichak,false,,draft,visceral
+organ.descending_colon,abdomen,digestive_organs,722,Colon descendens,Descending colon,Tushuvchi chambar ichak,false,,draft,visceral
+organ.rectum,pelvis,digestive_organs,723,Rectum,Rectum,To'g'ri ichak,false,,draft,visceral
+organ.kidney,abdomen,urinary_organs,731,Ren,Kidney,Buyrak,true,,draft,visceral
+organ.adrenal_gland,abdomen,endocrine_organs,732,Glandula suprarenalis,Adrenal gland,Buyrak usti bezi,true,,draft,visceral
+organ.ureter,abdomen,urinary_organs,733,Ureter,Ureter,Siydik yo'li,true,,draft,visceral
+organ.urinary_bladder,pelvis,urinary_organs,734,Vesica urinaria,Urinary bladder,Siydik pufagi,false,,draft,visceral
+organ.prostate,pelvis,genital_organs,741,Prostata,Prostate,Prostata bezi,false,,draft,visceral
+organ.testis,pelvis,genital_organs,742,Testis,Testis,Moyak,true,,draft,visceral
+organ.tongue,head_neck,head_neck_organs,751,Lingua,Tongue,Til,false,,draft,visceral

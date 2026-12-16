@@ -279,7 +279,7 @@ paths:
           schema: { type: string, example: skeletal }
         - name: region
           in: query
-          schema: { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax, trunk, head_neck] }
+          schema: { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax, trunk, head_neck, abdomen, pelvis] }
         - name: model
           in: query
           description: Only structures mapped in this model
@@ -1653,7 +1653,7 @@ components:
         is_demo: { type: boolean }
         # Extensions added in Phase 6 (ADR-028); optional for clients
         region:
-          { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax, trunk, head_neck], example: upper_limb }
+          { type: string, enum: [upper_limb, lower_limb, skull, vertebral_column, thorax, trunk, head_neck, abdomen, pelvis], example: upper_limb }
         sort_order: { type: integer }
         system:
           type: string

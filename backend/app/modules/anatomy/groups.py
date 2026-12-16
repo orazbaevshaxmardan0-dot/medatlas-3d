@@ -84,6 +84,12 @@ GROUP_NAMES: dict[str, dict[str, str]] = {
     "upper_limb_landmarks": {"uz": "Yuqori mucha suyak belgilari", "en": "Upper limb landmarks"},
     "lower_limb_landmarks": {"uz": "Pastki mucha suyak belgilari", "en": "Lower limb landmarks"},
     "axial_landmarks": {"uz": "Bosh va umurtqa belgilari", "en": "Skull and spine landmarks"},
+    "thoracic_organs": {"uz": "Koʻkrak qafasi aʼzolari", "en": "Thoracic organs"},
+    "digestive_organs": {"uz": "Hazm aʼzolari", "en": "Digestive organs"},
+    "urinary_organs": {"uz": "Siydik ayirish aʼzolari", "en": "Urinary organs"},
+    "endocrine_organs": {"uz": "Ichki sekretsiya bezlari", "en": "Endocrine glands"},
+    "genital_organs": {"uz": "Jinsiy aʼzolar", "en": "Genital organs"},
+    "head_neck_organs": {"uz": "Bosh va boʻyin aʼzolari", "en": "Organs of the head and neck"},
 }
 REGION_NAMES: dict[str, dict[str, str]] = {
     "upper_limb": {"uz": "Yuqori mucha", "en": "Upper limb"},
@@ -93,6 +99,8 @@ REGION_NAMES: dict[str, dict[str, str]] = {
     "thorax": {"uz": "Koʻkrak qafasi", "en": "Thorax"},
     "trunk": {"uz": "Tana", "en": "Trunk"},
     "head_neck": {"uz": "Bosh va boʻyin", "en": "Head and neck"},
+    "abdomen": {"uz": "Qorin boʻshligʻi", "en": "Abdomen"},
+    "pelvis": {"uz": "Chanoq boʻshligʻi", "en": "Pelvis"},
 }
 
 

@@ -109,9 +109,12 @@ export function sidesOf(row) {
  * Unpaired rows use the plain name. A PARTS name without a side word (e.g. "external intercostal
  * muscle", which BodyParts3D files under one name for both sides) is shared by both sides.
  */
-export function conceptsFor(row, side) {
-  if (side === 'm') return PARTS[row.code] ?? [row.en_name.toLowerCase()];
-  const right = PARTS[row.code] ?? [`right ${row.en_name.toLowerCase()}`];
+export function conceptsFor(row, side, table = PARTS) {
+  const own = table[row.code];
+  // An entry may name each side's concepts itself ({ l: [...], r: [...] }) when they differ.
+  if (own && !Array.isArray(own)) return own[side] ?? [];
+  if (side === 'm') return own ?? [row.en_name.toLowerCase()];
+  const right = table[row.code] ?? [`right ${row.en_name.toLowerCase()}`];
   return right.map((n) => n.replace(/\bright\b/, SIDE_WORD[side]));
 }
 
@@ -121,14 +124,14 @@ const SIDED = /\b(right|left)\b/;
  * Files per mesh (code + side) from the concept names. `sideOf(file)` returns 'l' | 'r' from
  * geometry; a file is put on the side its geometry says, so a misnamed concept cannot swap it.
  */
-export function buildMapping(seed, parts, sideOf) {
+export function buildMapping(seed, parts, sideOf, table = PARTS) {
   const rows = [];
   const problems = [];
   for (const s of seed) {
     const sides = sidesOf(s);
     const byside = { l: new Map(), r: new Map(), m: new Map() };
     for (const side of sides) {
-      for (const concept of conceptsFor(s, side)) {
+      for (const concept of conceptsFor(s, side, table)) {
         const entry = parts.get(concept);
         if (!entry) {
           problems.push(`${s.code} (${side}): concept "${concept}" not found`);
