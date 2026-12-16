@@ -127,7 +127,13 @@
       "urinary_organs": "Siydik ayirish aʼzolari",
       "endocrine_organs": "Ichki sekretsiya bezlari",
       "genital_organs": "Jinsiy aʼzolar",
-      "head_neck_organs": "Bosh va boʻyin aʼzolari"
+      "head_neck_organs": "Bosh va boʻyin aʼzolari",
+      "thoracic_vessels": "Koʻkrak qafasi tomirlari",
+      "head_neck_vessels": "Bosh va boʻyin tomirlari",
+      "upper_limb_vessels": "Yuqori mucha tomirlari",
+      "abdominal_vessels": "Qorin boʻshligʻi tomirlari",
+      "pelvic_vessels": "Chanoq tomirlari",
+      "lower_limb_vessels": "Pastki mucha tomirlari"
     },
     "loginRequired": "Bu model faqat roʻyxatdan oʻtgan foydalanuvchilar uchun.",
     "bookmark": "Saqlash",
@@ -143,6 +149,7 @@
       "skeletal": "Suyaklar",
       "muscular": "Mushaklar",
       "visceral": "Aʼzolar",
+      "vascular": "Tomirlar",
       "landmark": "Belgilar"
     }
   },

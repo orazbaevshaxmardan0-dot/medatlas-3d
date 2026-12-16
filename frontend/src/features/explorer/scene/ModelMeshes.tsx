@@ -8,6 +8,7 @@ import { isVisible, useExplorerStore } from '../store';
 import type { MeshEntry } from '../types';
 import { createMaterials, disposeMaterials, materialFor } from './materials';
 import { meshKeyOf } from './meshKey';
+import { vesselKind } from '../layers';
 
 /** Pointer travel (px) above which a click is treated as an orbit drag, not a pick. */
 const CLICK_TOLERANCE_PX = 4;
@@ -30,6 +31,8 @@ export interface ModelMeshesProps {
   muscles?: ReadonlySet<string>;
   /** Codes drawn in the organ colour (ADR-068). */
   organs?: ReadonlySet<string>;
+  /** Blood vessels (ADR-069), coloured by kind. */
+  vessels?: ReadonlySet<string>;
   /** Codes drawn as landmark markers (ADR-067). */
   landmarks?: ReadonlySet<string>;
 }
@@ -45,6 +48,7 @@ export function ModelMeshes({
   labelFor,
   muscles = NONE,
   organs = NONE,
+  vessels = NONE,
   landmarks = NONE,
 }: ModelMeshesProps) {
   // Draco off: drei would fetch its decoder from a CDN. Meshopt decoder is bundled (SRS 3D-01).
@@ -135,6 +139,7 @@ export function ModelMeshes({
               anySelected: selected !== null,
               isMuscle: muscles.has(code),
               isOrgan: organs.has(code),
+              vessel: vessels.has(code) ? vesselKind(code) : undefined,
               isLandmark: landmarks.has(code),
             })
           ];

@@ -23,6 +23,7 @@ DEFAULT_CSV = [
     SEEDS / "muscles_draft.csv",
     SEEDS / "landmarks_draft.csv",
     SEEDS / "organs_draft.csv",
+    SEEDS / "vessels_draft.csv",
 ]
 DEFAULT_MODELS = REPO / "frontend" / "public" / "models"
 

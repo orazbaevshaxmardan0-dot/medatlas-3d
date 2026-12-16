@@ -181,6 +181,18 @@ QUIZZES: list[dict[str, Any]] = [
         "filter": {"system": "visceral"},
     },
     {
+        "code": "vessels",
+        "titles": {"uz": "Qon tomirlar", "en": "Blood vessels"},
+        "descriptions": {
+            "uz": "Aorta, kovak venalar, mucha tomirlari: modelda toping.",
+            "en": "Aorta, venae cavae, limb vessels: find them on the model.",
+        },
+        "model_code": VISCERA_MODEL,
+        "question_count": 10,
+        "time_limit_sec": 600,
+        "filter": {"system": "vascular"},
+    },
+    {
         "code": "mixed",
         "titles": {"uz": "Aralash test", "en": "Mixed quiz"},
         "descriptions": {"uz": "Barcha mavzulardan.", "en": "All topics."},

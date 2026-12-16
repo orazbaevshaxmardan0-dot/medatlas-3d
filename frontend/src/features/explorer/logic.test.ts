@@ -12,7 +12,7 @@ import {
   sceneUrls,
   toManifest,
 } from './manifest';
-import { layersOf } from './layers';
+import { layersOf, vesselKind } from './layers';
 import { meshKeysForCode, reconcileMeshes } from './mapping';
 import { structureName } from './names';
 import { materialFor } from './scene/materials';
@@ -257,12 +257,14 @@ describe('landmarks (ADR-067)', () => {
         s('bone.femur'),
         s('muscle.soleus', 'muscular'),
         s('organ.liver', 'visceral'),
+        s('vein.femoral', 'vascular'),
         s('landmark.olecranon', 'landmark'),
       ]),
     ).toEqual({
       skeletal: ['bone.femur'],
       muscular: ['muscle.soleus'],
       visceral: ['organ.liver'],
+      vascular: ['vein.femoral'],
       landmark: ['landmark.olecranon'],
     });
   });
@@ -295,5 +297,17 @@ describe('organs (ADR-068)', () => {
     expect(materialFor({ ...base, isHovered: true })).toBe('organHovered');
     expect(materialFor({ ...base, xray: true })).toBe('xray');
     expect(materialFor({ ...base, xray: true, anySelected: true })).toBe('ghost');
+  });
+});
+
+describe('blood vessels (ADR-069)', () => {
+  it('arteries are red and veins blue, chosen by code', () => {
+    expect(vesselKind('artery.femoral')).toBe('artery');
+    expect(vesselKind('vein.femoral')).toBe('vein');
+    const base = { isSelected: false, isHovered: false, xray: false, anySelected: false };
+    expect(materialFor({ ...base, vessel: 'artery' })).toBe('artery');
+    expect(materialFor({ ...base, vessel: 'vein', isSelected: true })).toBe('veinSelected');
+    expect(materialFor({ ...base, vessel: 'vein', isHovered: true })).toBe('veinHovered');
+    expect(materialFor({ ...base, vessel: 'artery', xray: true })).toBe('xray');
   });
 });

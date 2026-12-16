@@ -16,6 +16,7 @@ SEEDS = [
     ROOT / "backend" / "seeds" / "verified" / "muscles_draft.csv",
     ROOT / "backend" / "seeds" / "verified" / "landmarks_draft.csv",
     ROOT / "backend" / "seeds" / "verified" / "organs_draft.csv",
+    ROOT / "backend" / "seeds" / "verified" / "vessels_draft.csv",
 ]
 OUT = Path(__file__).resolve().parent / "anatomy_names_review.csv"
 

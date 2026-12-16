@@ -103,7 +103,17 @@ node scripts/make-bp3d-organ-mapping.mjs --element-parts source/bodyparts3d/down
 node scripts/obj-to-glb.mjs --mapping mappings/bodyparts3d_skeleton.csv --mapping mappings/bodyparts3d_organs.csv --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --extra-source source/extra --model viscera --version 1 --scale 0.001 --z-up --lod0-max-triangles 12000 --seed ../backend/seeds/verified/limb_bones_draft.csv --seed ../backend/seeds/verified/organs_draft.csv --attribution "<skelet bilan bir xil>"
 ```
 
-Natija: 232 mesh, LOD0 ≈ 4,4 MB. BodyParts3D 4.0 da o'pka to'qimasi, yaxlit miya, sigmasimon va ko'r ichak, qalqonsimon bez yo'q.
+BodyParts3D 4.0 da o'pka to'qimasi, yaxlit miya, sigmasimon va ko'r ichak, qalqonsimon bez yo'q.
+
+### Qon tomirlar (ADR-069)
+
+Tomirlar seed'i `backend/seeds/verified/vessels_draft.csv` (52 ta) xuddi shu modelga qo'shiladi (`viscera` v2):
+
+```powershell
+node scripts/make-bp3d-vessel-mapping.mjs --element-parts source/bodyparts3d/download/isa_element_parts.txt --source source/bodyparts3d/extracted/isa_BP3D_4.0_obj_99 --out mappings/bodyparts3d_vessels.csv
+```
+
+Model buyrug'iga `--mapping mappings/bodyparts3d_vessels.csv --seed ../backend/seeds/verified/vessels_draft.csv` qo'shing va `--version 2` bering. Natija: 319 mesh, LOD0 ≈ 6,8 MB.
 
 ## Tekshirish
 

@@ -127,7 +127,13 @@
       "urinary_organs": "Urinary organs",
       "endocrine_organs": "Endocrine glands",
       "genital_organs": "Genital organs",
-      "head_neck_organs": "Organs of the head and neck"
+      "head_neck_organs": "Organs of the head and neck",
+      "thoracic_vessels": "Thoracic vessels",
+      "head_neck_vessels": "Vessels of the head and neck",
+      "upper_limb_vessels": "Vessels of the upper limb",
+      "abdominal_vessels": "Abdominal vessels",
+      "pelvic_vessels": "Pelvic vessels",
+      "lower_limb_vessels": "Vessels of the lower limb"
     },
     "loginRequired": "This model is available to signed-in users only.",
     "bookmark": "Bookmark",
@@ -143,6 +149,7 @@
       "skeletal": "Bones",
       "muscular": "Muscles",
       "visceral": "Organs",
+      "vascular": "Vessels",
       "landmark": "Landmarks"
     }
   },

@@ -66,6 +66,7 @@ export function ExplorerPage() {
   const layers = useMemo(() => layersOf(manifest.data?.structures ?? []), [manifest.data]);
   const muscles = useMemo(() => new Set(layers.muscular), [layers]);
   const organs = useMemo(() => new Set(layers.visceral), [layers]);
+  const vessels = useMemo(() => new Set(layers.vascular), [layers]);
   const landmarks = useMemo(() => new Set(layers.landmark), [layers]);
 
   const selectedStructure = selected ? (byCode.get(selected) ?? null) : null;
@@ -124,6 +125,7 @@ export function ExplorerPage() {
                 ariaLabel={t('explorer.sceneLabel')}
                 muscles={muscles}
                 organs={organs}
+                vessels={vessels}
                 landmarks={landmarks}
               />
             </Suspense>
@@ -137,6 +139,7 @@ export function ExplorerPage() {
           <Toolbar
             {...((layers.muscular.length > 0 ||
               layers.visceral.length > 0 ||
+              layers.vascular.length > 0 ||
               layers.landmark.length > 0) && { layers })}
           />
         </div>

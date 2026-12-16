@@ -7,6 +7,8 @@ import { MeshStandardMaterial } from 'three';
 const BONE = '#e9e1d3';
 const MUSCLE = '#b8584f';
 const ORGAN = '#c98b8f';
+const ARTERY = '#d33a3a';
+const VEIN = '#3f6fc4';
 const LANDMARK = '#f5c542';
 
 export interface MaterialSet {
@@ -22,6 +24,12 @@ export interface MaterialSet {
   organ: MeshStandardMaterial;
   organHovered: MeshStandardMaterial;
   organSelected: MeshStandardMaterial;
+  artery: MeshStandardMaterial;
+  arteryHovered: MeshStandardMaterial;
+  arterySelected: MeshStandardMaterial;
+  vein: MeshStandardMaterial;
+  veinHovered: MeshStandardMaterial;
+  veinSelected: MeshStandardMaterial;
   landmark: MeshStandardMaterial;
   landmarkHovered: MeshStandardMaterial;
   landmarkSelected: MeshStandardMaterial;
@@ -43,6 +51,8 @@ export function materialFor(state: {
   isMuscle?: boolean;
   /** Internal organs (ADR-068): their own colour, like muscles. */
   isOrgan?: boolean;
+  /** Blood vessels (ADR-069): arteries red, veins blue. */
+  vessel?: 'artery' | 'vein' | undefined;
   /** Landmark markers (ADR-067) stay solid in X-ray so they show through the bone. */
   isLandmark?: boolean;
 }): MaterialKey {
@@ -50,11 +60,31 @@ export function materialFor(state: {
     if (state.isSelected) return 'landmarkSelected';
     return state.isHovered ? 'landmarkHovered' : 'landmark';
   }
-  const tissue = state.isMuscle === true ? 'muscle' : state.isOrgan === true ? 'organ' : null;
+  const tissue =
+    state.vessel ?? (state.isMuscle === true ? 'muscle' : state.isOrgan === true ? 'organ' : null);
   if (state.isSelected) return tissue ? `${tissue}Selected` : 'selected';
   if (state.isHovered) return tissue ? `${tissue}Hovered` : 'hovered';
   if (state.xray) return state.anySelected ? 'ghost' : 'xray';
   return tissue ?? 'base';
+}
+
+/** Base, hovered and selected materials for one tissue colour. */
+function tissueMaterials<K extends string>(key: K, color: string) {
+  return {
+    [key]: new MeshStandardMaterial({ color, roughness: 0.45, metalness: 0 }),
+    [`${key}Hovered`]: new MeshStandardMaterial({
+      color,
+      roughness: 0.45,
+      emissive: '#38bdf8',
+      emissiveIntensity: 0.35,
+    }),
+    [`${key}Selected`]: new MeshStandardMaterial({
+      color,
+      roughness: 0.4,
+      emissive: '#2dd4bf',
+      emissiveIntensity: 0.45,
+    }),
+  } as Record<K | `${K}Hovered` | `${K}Selected`, MeshStandardMaterial>;
 }
 
 export function createMaterials(): MaterialSet {
@@ -113,6 +143,8 @@ export function createMaterials(): MaterialSet {
       emissive: '#2dd4bf',
       emissiveIntensity: 0.45,
     }),
+    ...tissueMaterials('artery', ARTERY),
+    ...tissueMaterials('vein', VEIN),
     landmark: new MeshStandardMaterial({
       color: LANDMARK,
       roughness: 0.4,

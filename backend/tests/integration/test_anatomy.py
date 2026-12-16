@@ -42,6 +42,7 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
         ("muscular", "Muscular system", True),
         ("landmark", "Bone landmarks", True),
         ("visceral", "Internal organs", True),
+        ("vascular", "Blood vessels", True),
     ]
     q = "/api/v1/structures?system=skeletal&region="
     upper = (await client.get(f"{q}upper_limb")).json()
@@ -69,6 +70,11 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
         for region in ("thorax", "abdomen", "pelvis", "head_neck")
     }
     assert by_region == {"thorax": 5, "abdomen": 15, "pelvis": 4, "head_neck": 1}
+    # Blood vessels (ADR-069, draft names): 52, arteries and veins by code prefix.
+    vessels = (await client.get("/api/v1/structures?system=vascular")).json()
+    assert len(vessels) == 52
+    assert sum(v["code"].startswith("artery.") for v in vessels) == 30
+    assert all(v["code"].startswith(("artery.", "vein.")) for v in vessels)
     liver = next(o for o in organs if o["code"] == "organ.liver")
     assert liver["names"]["latin"] == "Hepar" and liver["group"] == "digestive_organs"
     # The skeleton model is local only (ADR-027): CI has no BodyParts3D files.
@@ -83,7 +89,7 @@ async def test_systems_and_structures(client: AsyncClient) -> None:
     assert deltoid["names"]["latin"] == "Musculus deltoideus"
     assert deltoid["group"] == "shoulder_muscles" and deltoid["review_status"] == "draft"
     whole = (await client.get("/api/v1/structures?region=upper_limb")).json()
-    assert len(whole) == 32 + 48 + 9  # bones, muscles, landmarks (ADR-067)
+    assert len(whole) == 32 + 48 + 9 + 10  # bones, muscles, landmarks, vessels
     # Axial skeleton (draft names): 15 skull bones, 25 vertebrae + sacrum, sternum (3) + 12 ribs.
     axial = {
         region: (await client.get(f"/api/v1/structures?system=skeletal&region={region}")).json()
@@ -252,7 +258,7 @@ async def test_seed_rejects_unknown_codes(db_settings: Settings, tmp_path: objec
         await s.rollback()
         count = len((await s.scalars(select(AnatomyStructure))).all())
     await engine.dispose()
-    assert count == 119 + 137 + 24 + 25
+    assert count == 119 + 137 + 24 + 25 + 52
 
     bad_csv = root / "bad.csv"
     bad_csv.write_text("code,region\nbone.x,upper_limb\n", encoding="utf-8")

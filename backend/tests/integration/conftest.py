@@ -36,6 +36,7 @@ SEED_CSV = [
     BACKEND / "seeds" / "verified" / "muscles_draft.csv",
     BACKEND / "seeds" / "verified" / "landmarks_draft.csv",
     BACKEND / "seeds" / "verified" / "organs_draft.csv",
+    BACKEND / "seeds" / "verified" / "vessels_draft.csv",
 ]
 DEMO_MODELS = REPO / "frontend" / "public" / "models"
 ORIGIN = "http://localhost:5173"

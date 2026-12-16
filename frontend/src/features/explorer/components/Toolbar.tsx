@@ -49,7 +49,7 @@ export function Toolbar({ layers }: ToolbarProps) {
       </button>
       {layers && (
         <div role="group" aria-label={t('explorer.layers.title')} className="flex gap-2">
-          {(['skeletal', 'muscular', 'visceral', 'landmark'] as const).map((system) => {
+          {(['skeletal', 'muscular', 'visceral', 'vascular', 'landmark'] as const).map((system) => {
             const codes = layers[system];
             if (codes.length === 0) return null;
             // A layer is "on" while any of its structures is shown.

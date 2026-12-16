@@ -37,3 +37,18 @@ test('a per-side entry is used as it is (main bronchi are named differently)', (
     'B1,FMA1,organ.main_bronchus,r,organ.main_bronchus.r',
   ]);
 });
+
+test('vessels: the brachial veins are one concept for both sides, split by geometry', async () => {
+  const { VESSEL_PARTS } = await import('../scripts/make-bp3d-vessel-mapping.mjs');
+  const r = row('vein.brachial', 'Brachial veins', 'true');
+  assert.deepEqual(conceptsFor(r, 'l', VESSEL_PARTS), ['brachial vein']);
+  const parts = new Map([['brachial vein', { fma: 'FMA9', files: ['V1', 'V2'] }]]);
+  const sides = { V1: 'r', V2: 'l' };
+  const { rows, problems } = buildMapping([r], parts, (f) => sides[f], VESSEL_PARTS);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(rows, ['V2,FMA9,vein.brachial,l,vein.brachial.l', 'V1,FMA9,vein.brachial,r,vein.brachial.r']);
+  // Paired vessels default to "right/left <name>".
+  assert.deepEqual(conceptsFor(row('artery.femoral', 'Femoral artery', 'true'), 'r', VESSEL_PARTS), [
+    'right femoral artery',
+  ]);
+});

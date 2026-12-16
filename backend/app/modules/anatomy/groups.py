@@ -90,6 +90,12 @@ GROUP_NAMES: dict[str, dict[str, str]] = {
     "endocrine_organs": {"uz": "Ichki sekretsiya bezlari", "en": "Endocrine glands"},
     "genital_organs": {"uz": "Jinsiy aʼzolar", "en": "Genital organs"},
     "head_neck_organs": {"uz": "Bosh va boʻyin aʼzolari", "en": "Organs of the head and neck"},
+    "thoracic_vessels": {"uz": "Koʻkrak qafasi tomirlari", "en": "Thoracic vessels"},
+    "head_neck_vessels": {"uz": "Bosh va boʻyin tomirlari", "en": "Vessels of the head and neck"},
+    "upper_limb_vessels": {"uz": "Yuqori mucha tomirlari", "en": "Vessels of the upper limb"},
+    "abdominal_vessels": {"uz": "Qorin boʻshligʻi tomirlari", "en": "Abdominal vessels"},
+    "pelvic_vessels": {"uz": "Chanoq tomirlari", "en": "Pelvic vessels"},
+    "lower_limb_vessels": {"uz": "Pastki mucha tomirlari", "en": "Vessels of the lower limb"},
 }
 REGION_NAMES: dict[str, dict[str, str]] = {
     "upper_limb": {"uz": "Yuqori mucha", "en": "Upper limb"},

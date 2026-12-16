@@ -1,0 +1,53 @@
+code,region,group,sort_order,latin_name,en_name,uz_name_draft,bilateral,fma_id,review_status,system
+artery.ascending_aorta,thorax,thoracic_vessels,801,Aorta ascendens,Ascending aorta,Ko'tariluvchi aorta,false,,draft,vascular
+artery.aortic_arch,thorax,thoracic_vessels,802,Arcus aortae,Aortic arch,Aorta ravog'i,false,,draft,vascular
+artery.thoracic_aorta,thorax,thoracic_vessels,803,Pars thoracica aortae,Thoracic aorta,Aortaning ko'krak qismi,false,,draft,vascular
+artery.pulmonary_trunk,thorax,thoracic_vessels,804,Truncus pulmonalis,Pulmonary trunk,O'pka ustuni,false,,draft,vascular
+artery.pulmonary,thorax,thoracic_vessels,805,Arteria pulmonalis,Pulmonary artery,O'pka arteriyasi,true,,draft,vascular
+artery.brachiocephalic_trunk,thorax,thoracic_vessels,806,Truncus brachiocephalicus,Brachiocephalic trunk,Yelka-bosh ustuni,false,,draft,vascular
+artery.internal_thoracic,thorax,thoracic_vessels,807,Arteria thoracica interna,Internal thoracic artery,Ichki ko'krak arteriyasi,true,,draft,vascular
+vein.superior_vena_cava,thorax,thoracic_vessels,808,Vena cava superior,Superior vena cava,Yuqori kovak vena,false,,draft,vascular
+vein.brachiocephalic,thorax,thoracic_vessels,809,Vena brachiocephalica,Brachiocephalic vein,Yelka-bosh venasi,true,,draft,vascular
+vein.azygos,thorax,thoracic_vessels,810,Vena azygos,Azygos vein,Toq vena,false,,draft,vascular
+artery.common_carotid,head_neck,head_neck_vessels,811,Arteria carotis communis,Common carotid artery,Umumiy uyqu arteriyasi,true,,draft,vascular
+artery.internal_carotid,head_neck,head_neck_vessels,812,Arteria carotis interna,Internal carotid artery,Ichki uyqu arteriyasi,true,,draft,vascular
+artery.vertebral,head_neck,head_neck_vessels,813,Arteria vertebralis,Vertebral artery,Umurtqa arteriyasi,true,,draft,vascular
+artery.basilar,head_neck,head_neck_vessels,814,Arteria basilaris,Basilar artery,Asosiy arteriya,false,,draft,vascular
+vein.internal_jugular,head_neck,head_neck_vessels,815,Vena jugularis interna,Internal jugular vein,Ichki bo'yinturuq vena,true,,draft,vascular
+artery.subclavian,upper_limb,upper_limb_vessels,821,Arteria subclavia,Subclavian artery,O'mrov osti arteriyasi,true,,draft,vascular
+artery.axillary,upper_limb,upper_limb_vessels,822,Arteria axillaris,Axillary artery,Qo'ltiq osti arteriyasi,true,,draft,vascular
+artery.brachial,upper_limb,upper_limb_vessels,823,Arteria brachialis,Brachial artery,Yelka arteriyasi,true,,draft,vascular
+artery.radial,upper_limb,upper_limb_vessels,824,Arteria radialis,Radial artery,Bilak arteriyasi,true,,draft,vascular
+artery.ulnar,upper_limb,upper_limb_vessels,825,Arteria ulnaris,Ulnar artery,Tirsak arteriyasi,true,,draft,vascular
+vein.subclavian,upper_limb,upper_limb_vessels,826,Vena subclavia,Subclavian vein,O'mrov osti venasi,true,,draft,vascular
+vein.axillary,upper_limb,upper_limb_vessels,827,Vena axillaris,Axillary vein,Qo'ltiq osti venasi,true,,draft,vascular
+vein.brachial,upper_limb,upper_limb_vessels,828,Venae brachiales,Brachial veins,Yelka venalari,true,,draft,vascular
+vein.cephalic,upper_limb,upper_limb_vessels,829,Vena cephalica,Cephalic vein,Qo'lning lateral teri osti venasi,true,,draft,vascular
+vein.basilic,upper_limb,upper_limb_vessels,830,Vena basilica,Basilic vein,Qo'lning medial teri osti venasi,true,,draft,vascular
+artery.abdominal_aorta,abdomen,abdominal_vessels,831,Pars abdominalis aortae,Abdominal aorta,Aortaning qorin qismi,false,,draft,vascular
+artery.celiac_trunk,abdomen,abdominal_vessels,832,Truncus coeliacus,Celiac trunk,Qorin ustuni,false,,draft,vascular
+artery.splenic,abdomen,abdominal_vessels,833,Arteria splenica,Splenic artery,Taloq arteriyasi,false,,draft,vascular
+artery.superior_mesenteric,abdomen,abdominal_vessels,834,Arteria mesenterica superior,Superior mesenteric artery,Yuqori tutqich arteriyasi,false,,draft,vascular
+artery.inferior_mesenteric,abdomen,abdominal_vessels,835,Arteria mesenterica inferior,Inferior mesenteric artery,Pastki tutqich arteriyasi,false,,draft,vascular
+artery.renal,abdomen,abdominal_vessels,836,Arteria renalis,Renal artery,Buyrak arteriyasi,true,,draft,vascular
+vein.inferior_vena_cava,abdomen,abdominal_vessels,837,Vena cava inferior,Inferior vena cava,Pastki kovak vena,false,,draft,vascular
+vein.hepatic_portal,abdomen,abdominal_vessels,838,Vena portae hepatis,Hepatic portal vein,Jigar darvoza venasi,false,,draft,vascular
+vein.superior_mesenteric,abdomen,abdominal_vessels,839,Vena mesenterica superior,Superior mesenteric vein,Yuqori tutqich venasi,false,,draft,vascular
+vein.splenic,abdomen,abdominal_vessels,840,Vena splenica,Splenic vein,Taloq venasi,false,,draft,vascular
+vein.renal,abdomen,abdominal_vessels,841,Vena renalis,Renal vein,Buyrak venasi,true,,draft,vascular
+vein.testicular,abdomen,abdominal_vessels,842,Vena testicularis,Testicular vein,Moyak venasi,true,,draft,vascular
+artery.common_iliac,pelvis,pelvic_vessels,851,Arteria iliaca communis,Common iliac artery,Umumiy yonbosh arteriyasi,true,,draft,vascular
+artery.external_iliac,pelvis,pelvic_vessels,852,Arteria iliaca externa,External iliac artery,Tashqi yonbosh arteriyasi,true,,draft,vascular
+artery.internal_iliac,pelvis,pelvic_vessels,853,Arteria iliaca interna,Internal iliac artery,Ichki yonbosh arteriyasi,true,,draft,vascular
+vein.common_iliac,pelvis,pelvic_vessels,854,Vena iliaca communis,Common iliac vein,Umumiy yonbosh venasi,true,,draft,vascular
+vein.external_iliac,pelvis,pelvic_vessels,855,Vena iliaca externa,External iliac vein,Tashqi yonbosh venasi,true,,draft,vascular
+vein.internal_iliac,pelvis,pelvic_vessels,856,Vena iliaca interna,Internal iliac vein,Ichki yonbosh venasi,true,,draft,vascular
+artery.femoral,lower_limb,lower_limb_vessels,861,Arteria femoralis,Femoral artery,Son arteriyasi,true,,draft,vascular
+artery.popliteal,lower_limb,lower_limb_vessels,862,Arteria poplitea,Popliteal artery,Taqim arteriyasi,true,,draft,vascular
+artery.anterior_tibial,lower_limb,lower_limb_vessels,863,Arteria tibialis anterior,Anterior tibial artery,Oldingi katta boldir arteriyasi,true,,draft,vascular
+artery.posterior_tibial,lower_limb,lower_limb_vessels,864,Arteria tibialis posterior,Posterior tibial artery,Orqa katta boldir arteriyasi,true,,draft,vascular
+artery.dorsalis_pedis,lower_limb,lower_limb_vessels,865,Arteria dorsalis pedis,Dorsalis pedis artery,Oyoq panjasi orqa arteriyasi,true,,draft,vascular
+vein.femoral,lower_limb,lower_limb_vessels,866,Vena femoralis,Femoral vein,Son venasi,true,,draft,vascular
+vein.popliteal,lower_limb,lower_limb_vessels,867,Vena poplitea,Popliteal vein,Taqim venasi,true,,draft,vascular
+vein.great_saphenous,lower_limb,lower_limb_vessels,868,Vena saphena magna,Great saphenous vein,Katta teri osti venasi,true,,draft,vascular
+vein.small_saphenous,lower_limb,lower_limb_vessels,869,Vena saphena parva,Small saphenous vein,Kichik teri osti venasi,true,,draft,vascular

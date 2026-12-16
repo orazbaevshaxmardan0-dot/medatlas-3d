@@ -42,13 +42,17 @@ export const ORGAN_PARTS = {
   'organ.ileum': [...parts3('ileum'), 'ileocecal junction'],
 };
 
-async function main() {
+/**
+ * Shared CLI for seed-driven mappings (organs, vessels): reads the seed, checks each file's side
+ * from its OBJ centroid, writes the CSV. Exits 1 on any problem other than a side mismatch.
+ */
+export async function runMapping(table, defaultSeed, noun) {
   const { values } = parseArgs({
     options: {
       'element-parts': { type: 'string' },
       source: { type: 'string' },
       out: { type: 'string' },
-      seed: { type: 'string', default: path.join(ROOT, 'backend/seeds/verified/organs_draft.csv') },
+      seed: { type: 'string', default: defaultSeed },
     },
   });
   for (const k of ['element-parts', 'source', 'out']) if (!values[k]) throw new Error(`--${k} is required`);
@@ -56,8 +60,8 @@ async function main() {
   const seed = parseCsv(await readFile(values.seed, 'utf8'));
   const cache = new Map();
   for (const s of seed) {
-    for (const side of ['l', 'r']) {
-      for (const c of conceptsFor(s, side, ORGAN_PARTS)) {
+    for (const side of ['l', 'r', 'm']) {
+      for (const c of conceptsFor(s, side, table)) {
         for (const f of parts.get(c)?.files ?? []) {
           if (cache.has(f)) continue;
           const { positions } = parseObj(await readFile(path.join(values.source, `${f}.obj`), 'utf8'));
@@ -68,15 +72,15 @@ async function main() {
       }
     }
   }
-  const { rows, problems } = buildMapping(seed, parts, (f) => cache.get(f), ORGAN_PARTS);
+  const { rows, problems } = buildMapping(seed, parts, (f) => cache.get(f), table);
   await writeFile(values.out, ['element_file_id,fma_id,structure_code,side,mesh_key', ...rows, ''].join('\n'));
-  console.log(`wrote ${rows.length} files for ${seed.length} organs → ${values.out}`);
+  console.log(`wrote ${rows.length} files for ${seed.length} ${noun} → ${values.out}`);
   for (const p of problems) console.error(`PROBLEM ${p}`);
   if (problems.some((p) => !p.includes(' but lies on '))) process.exit(1);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((err) => {
+  runMapping(ORGAN_PARTS, path.join(ROOT, 'backend/seeds/verified/organs_draft.csv'), 'organs').catch((err) => {
     console.error(`ERROR ${err.message}`);
     process.exit(1);
   });
