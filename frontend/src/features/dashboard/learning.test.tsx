@@ -89,6 +89,22 @@ describe('dashboard', () => {
     expect(await screen.findByText('Yelka suyagi')).toBeInTheDocument();
     expect(screen.getByRole('table')).toHaveTextContent('2026-12-12');
   });
+
+  it('shows questions due for review and starts a review from the dashboard', async () => {
+    const calls = routeApi(testUser(), (key) => {
+      if (key === 'GET /progress/summary') return json(summary);
+      if (key === 'GET /bookmarks') return json([]);
+      if (key === 'GET /quiz/review')
+        return json({ due: 4, total: 4, boxes: [4, 0, 0, 0, 0], next_due_at: null });
+      if (key === 'POST /quiz/review') return json({ status: 409, code: 'REVIEW_EMPTY' }, 409);
+      return undefined;
+    });
+    renderRoute('/app');
+    expect(await screen.findByText('Takrorlash vaqti kelgan savollar: 4 ta.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Takrorlashni boshlash' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(calls.some((c) => c.method === 'POST' && c.path === '/quiz/review')).toBe(true);
+  });
 });
 
 describe('view tracking', () => {

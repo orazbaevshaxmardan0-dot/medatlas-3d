@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router';
 
 import { useAuthStore } from '@/features/auth/store';
 import { startAttempt } from '@/features/quiz/api';
+import { ReviewPanel } from '@/features/quiz/ReviewPanel';
 import { cn } from '@/lib/utils';
 
 import { getBookmarks, getSummary, type ProgressSummary } from './api';
@@ -105,6 +106,8 @@ export function DashboardPage() {
           </div>
         ))}
       </dl>
+
+      <ReviewPanel />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <section className="rounded-lg border border-border bg-surface p-5">
