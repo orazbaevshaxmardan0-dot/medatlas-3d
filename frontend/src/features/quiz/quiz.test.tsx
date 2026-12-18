@@ -148,6 +148,42 @@ describe('quiz pages', () => {
     expect(calls.find((c) => c.path === '/quiz/attempts')?.body).toEqual({ quiz_id: 'quiz1' });
   });
 
+  it('shows due review questions and starts a review attempt', async () => {
+    const review = attempt({
+      quiz: { ...attempt().quiz, code: 'review', title: 'Takrorlash', time_limit_sec: null },
+      deadline_at: null,
+    });
+    const calls = routeApi(testUser(), (key) => {
+      if (key === 'GET /quizzes') return json([attempt().quiz]);
+      if (key === 'GET /quiz/review')
+        return json({ due: 3, total: 5, boxes: [3, 2, 0, 0, 0], next_due_at: null });
+      if (key === 'POST /quiz/review') return json(review, 201);
+      if (key === 'GET /quiz/attempts/att1') return json(review);
+      return undefined;
+    });
+    renderRoute('/app/quiz');
+    expect(await screen.findByText('Takrorlash vaqti kelgan savollar: 3 ta.')).toBeInTheDocument();
+    const stages = screen.getByRole('list', { name: 'Bosqichlar boʻyicha savollar' });
+    expect(stages).toHaveTextContent('1-bosqich3');
+    expect(stages).toHaveTextContent('2-bosqich2');
+    await userEvent.click(screen.getByRole('button', { name: 'Takrorlashni boshlash' }));
+    expect(await screen.findByText(single.prompt)).toBeInTheDocument();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+    expect(calls.some((c) => c.method === 'POST' && c.path === '/quiz/review')).toBe(true);
+  });
+
+  it('explains review when nothing is due', async () => {
+    routeApi(testUser(), (key) => {
+      if (key === 'GET /quizzes') return json([]);
+      if (key === 'GET /quiz/review')
+        return json({ due: 0, total: 0, boxes: [0, 0, 0, 0, 0], next_due_at: null });
+      return undefined;
+    });
+    renderRoute('/app/quiz');
+    expect(await screen.findByText(/1, 3, 7, 14 kundan keyin/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Takrorlashni boshlash' })).not.toBeInTheDocument();
+  });
+
   it('saves answers, shows the timer and submits', async () => {
     const calls = routeApi(testUser(), (key) => {
       if (key === 'GET /quiz/attempts/att1') return json(attempt());

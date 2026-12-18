@@ -18,7 +18,7 @@ from app.modules.anatomy.models import AnatomyStructure, AnatomyTranslation, Con
 from app.modules.audit.service import record
 from app.modules.feedback.models import ContentFeedback, ProductFeedback
 from app.modules.progress.models import StudentProgress, StudyTimeDaily
-from app.modules.quiz.models import Question, Quiz, QuizAttempt
+from app.modules.quiz.models import Question, Quiz, QuizAttempt, ReviewCard
 from app.modules.users.models import EmailToken, RefreshToken, User
 
 RETENTION = timedelta(days=30)
@@ -37,7 +37,14 @@ async def delete_account(
         # 403, not 401: the session is valid, only the re-entered password is wrong (a 401
         # would make the client refresh its token and retry).
         raise AppError(403, "INVALID_PASSWORD", "Password is incorrect.")
-    for model in (AiConversation, QuizAttempt, StudentProgress, StudyTimeDaily, EmailToken):
+    for model in (
+        AiConversation,
+        QuizAttempt,
+        ReviewCard,
+        StudentProgress,
+        StudyTimeDaily,
+        EmailToken,
+    ):
         await session.execute(delete(model).where(model.user_id == user.id))
     await session.execute(delete(AiMessageFeedback).where(AiMessageFeedback.user_id == user.id))
     await session.execute(
@@ -108,6 +115,9 @@ async def export_data(session: AsyncSession, user: User) -> dict[str, Any]:
     product = await session.scalars(
         select(ProductFeedback).where(ProductFeedback.user_id == user.id)
     )
+    cards = await session.scalars(
+        select(ReviewCard).where(ReviewCard.user_id == user.id).order_by(ReviewCard.due_at)
+    )
     return {
         "exported_at": datetime.now(UTC).isoformat(),
         "profile": {
@@ -143,6 +153,15 @@ async def export_data(session: AsyncSession, user: User) -> dict[str, Any]:
                 "max_score": float(a.max_score) if a.max_score is not None else None,
             }
             for a, code in attempts.all()
+        ],
+        "review_cards": [
+            {
+                "question_id": str(c.question_id),
+                "box": c.box,
+                "due_at": _iso(c.due_at),
+                "lapses": c.lapses,
+            }
+            for c in cards
         ],
         "ai_conversations": [
             {

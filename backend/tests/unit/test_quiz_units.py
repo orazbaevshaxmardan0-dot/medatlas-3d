@@ -138,3 +138,29 @@ def test_recommendations() -> None:
     assert later[0].title == "Carpus: 45% — start a review quiz"
     assert later[0].target == str(quiz.id)
     assert Decimal("0.700") == Decimal(str(round(0.7 * 1.0, 3)))
+
+
+def test_leitner_steps() -> None:
+    from datetime import UTC, datetime, timedelta
+
+    from app.modules.quiz.review import MAX_BOX, next_step
+
+    now = datetime(2026, 12, 18, tzinfo=UTC)
+    # a miss creates or resets a card in box 1, due at once, and counts a lapse
+    for box in (None, 1, 3, MAX_BOX):
+        step = next_step(box, False, now)
+        assert step is not None
+        assert (step.box, step.due_at, step.lapsed) == (1, now, True)
+    # a right answer with no card changes nothing
+    assert next_step(None, True, now) is None
+    # each right answer moves one box up, further away
+    waits = []
+    for box in range(1, MAX_BOX):
+        step = next_step(box, True, now)
+        assert step is not None and step.box == box + 1 and not step.lapsed
+        assert step.due_at is not None
+        waits.append(step.due_at - now)
+    assert waits == [timedelta(days=d) for d in (1, 3, 7, 14)]
+    # right in the last box: retired
+    last = next_step(MAX_BOX, True, now)
+    assert last is not None and last.box is None and last.due_at is None

@@ -25,7 +25,7 @@ from app.modules.anatomy.models import AnatomyStructure, AnatomySystem
 from app.modules.anatomy.service import visible_statuses
 from app.modules.models3d.models import Model3D, ModelMeshMapping
 from app.modules.progress.models import StudentProgress
-from app.modules.quiz import scoring
+from app.modules.quiz import review, scoring
 from app.modules.quiz.models import (
     AttemptQuestion,
     AttemptStatus,
@@ -34,6 +34,7 @@ from app.modules.quiz.models import (
     Quiz,
     QuizAttempt,
     QuizQuestion,
+    ReviewCard,
 )
 from app.modules.quiz.schemas import (
     AttemptInProgress,
@@ -47,11 +48,14 @@ from app.modules.quiz.schemas import (
     PublicQuestion,
     QuizOut,
     ResultItem,
+    ReviewStatus,
 )
 from app.modules.users.models import User
 
 GRACE = timedelta(seconds=5)  # QZ-04: answers accepted until deadline + 5 s
 MASTERY_WINDOW = 5  # PRD E7: last 5 answers per structure
+REVIEW_CODE = "review"  # hidden quiz that owns review attempts (ADR-070)
+REVIEW_SIZE = 20
 
 QUIZ_NOT_FOUND = AppError(404, "QUIZ_NOT_FOUND", "Quiz not found.")
 ATTEMPT_NOT_FOUND = AppError(404, "ATTEMPT_NOT_FOUND", "Attempt not found.")
@@ -247,7 +251,7 @@ def public_question(
             for p in right
         ]
     else:
-        out.model_code = quiz.model_code
+        out.model_code = aq.model_code or quiz.model_code
     return out
 
 
@@ -320,12 +324,19 @@ async def submit(
 async def _finalize(session: AsyncSession, attempt: QuizAttempt, *, expired: bool) -> None:
     """Score every question and update student_progress in the caller's transaction (QZ-06)."""
     items = await _items(session, attempt)
+    quiz = await session.get(Quiz, attempt.quiz_id)
+    assert quiz is not None
     total = Decimal(0)
+    answered: list[review.Answered] = []
     for aq, question in items:
         points = scoring.score(question, aq.given, attempt.id)
         aq.points = Decimal(str(round(points, 2)))
         aq.is_correct = points >= 1.0
         total += aq.points
+        if aq.given:
+            answered.append(
+                review.Answered(question.id, aq.is_correct, aq.model_code or quiz.model_code)
+            )
     now = _now()
     end = min(now, attempt.deadline_at) if expired and attempt.deadline_at else now
     attempt.status = AttemptStatus.expired if expired else AttemptStatus.submitted
@@ -336,6 +347,7 @@ async def _finalize(session: AsyncSession, attempt: QuizAttempt, *, expired: boo
     await session.flush()
     structures = {q.structure_id for _, q in items if q.structure_id is not None}
     await update_mastery(session, attempt.user_id, structures)
+    await review.record(session, attempt.user_id, answered, now)
 
 
 async def update_mastery(
@@ -460,3 +472,118 @@ async def result(
         duration_sec=attempt.duration_sec or 0,
         items=out,
     )
+
+
+def _due_cards(user: User, statuses: Sequence[ContentStatus], now: datetime) -> Any:
+    return (
+        select(ReviewCard)
+        .join(Question, Question.id == ReviewCard.question_id)
+        .where(
+            ReviewCard.user_id == user.id,
+            ReviewCard.due_at <= now,
+            Question.status.in_(statuses),
+        )
+    )
+
+
+async def review_status(session: AsyncSession, settings: Settings, user: User) -> ReviewStatus:
+    """How many missed questions wait for review now, and how the rest are spread (ADR-070)."""
+    statuses = visible_statuses(settings, user)
+    now = _now()
+    due = await session.scalar(
+        select(func.count()).select_from(_due_cards(user, statuses, now).subquery())
+    )
+    rows = await session.execute(
+        select(ReviewCard.box, func.count())
+        .join(Question, Question.id == ReviewCard.question_id)
+        .where(ReviewCard.user_id == user.id, Question.status.in_(statuses))
+        .group_by(ReviewCard.box)
+    )
+    boxes = [0] * review.MAX_BOX
+    for box, count in rows.all():
+        boxes[box - 1] = count
+    next_due = await session.scalar(
+        select(func.min(ReviewCard.due_at))
+        .join(Question, Question.id == ReviewCard.question_id)
+        .where(
+            ReviewCard.user_id == user.id,
+            ReviewCard.due_at > now,
+            Question.status.in_(statuses),
+        )
+    )
+    return ReviewStatus(due=due or 0, total=sum(boxes), boxes=boxes, next_due_at=next_due)
+
+
+async def _review_quiz(session: AsyncSession) -> Quiz:
+    """The hidden quiz row review attempts belong to; created on first use."""
+    await session.execute(
+        insert(Quiz)
+        .values(
+            id=uuid.uuid4(),
+            code=REVIEW_CODE,
+            titles={"uz": "Takrorlash", "en": "Review"},
+            descriptions={
+                "uz": "Xato javob bergan savollaringiz, vaqti kelganda qayta.",
+                "en": "Questions you missed, brought back when they are due.",
+            },
+            question_count=REVIEW_SIZE,
+            randomize=False,
+            is_published=False,
+        )
+        .on_conflict_do_nothing(index_elements=["code"])
+    )
+    quiz = await session.scalar(select(Quiz).where(Quiz.code == REVIEW_CODE))
+    assert quiz is not None
+    return quiz
+
+
+async def start_review(
+    session: AsyncSession, settings: Settings, user: User, locale: str
+) -> AttemptInProgress:
+    """A review attempt with the questions that are due, oldest first (ADR-070)."""
+    quiz = await _review_quiz(session)
+    open_attempt = await session.scalar(
+        select(QuizAttempt)
+        .where(
+            QuizAttempt.user_id == user.id,
+            QuizAttempt.quiz_id == quiz.id,
+            QuizAttempt.status == AttemptStatus.in_progress,
+        )
+        .order_by(QuizAttempt.started_at.desc())
+        .limit(1)
+    )
+    if open_attempt is not None:
+        return await attempt_view(session, open_attempt, locale)  # resume; no time limit
+    cards = list(
+        await session.scalars(
+            _due_cards(user, visible_statuses(settings, user), _now())
+            .order_by(ReviewCard.due_at, ReviewCard.box, ReviewCard.question_id)
+            .limit(REVIEW_SIZE)
+        )
+    )
+    if not cards:
+        await session.commit()
+        raise AppError(409, "REVIEW_EMPTY", "Nothing is due for review.")
+    attempt = QuizAttempt(user_id=user.id, quiz_id=quiz.id, started_at=_now())
+    session.add(attempt)
+    await session.flush()
+    questions = {
+        q.id: q
+        for q in await session.scalars(
+            select(Question).where(Question.id.in_([c.question_id for c in cards]))
+        )
+    }
+    for position, card in enumerate(cards, start=1):
+        order = [a.id for a in questions[card.question_id].answers]
+        _attempt_rng(attempt.id, card.question_id).shuffle(order)
+        session.add(
+            AttemptQuestion(
+                attempt_id=attempt.id,
+                question_id=card.question_id,
+                position=position,
+                option_order=order or None,
+                model_code=card.model_code,
+            )
+        )
+    await session.commit()
+    return await attempt_view(session, attempt, locale)

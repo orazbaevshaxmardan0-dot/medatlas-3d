@@ -103,3 +103,16 @@ export const submitAttempt = (id: string, locale: string) =>
 
 export const getResult = (id: string, locale: string) =>
   apiFetch<AttemptResult>(`/quiz/attempts/${id}/result?${loc(locale)}`);
+
+/** Spaced repetition summary (ADR-070). */
+export interface ReviewStatus {
+  due: number;
+  total: number;
+  boxes: number[];
+  next_due_at: string | null;
+}
+
+export const getReviewStatus = () => apiFetch<ReviewStatus>('/quiz/review');
+
+export const startReview = (locale: string) =>
+  apiFetch<Attempt>(`/quiz/review?${loc(locale)}`, { method: 'POST' });

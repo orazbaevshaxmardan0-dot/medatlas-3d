@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ApiError } from '@/lib/api';
 
 import { listQuizzes, startAttempt } from './api';
+import { ReviewPanel } from './ReviewPanel';
 
 /** /app/quiz — choose a topic (PRD US-601). */
 export function QuizListPage() {
@@ -26,6 +27,7 @@ export function QuizListPage() {
         <h1 className="font-display text-3xl font-extrabold">{t('quiz.title')}</h1>
         <p className="mt-2 text-text-muted">{t('quiz.subtitle')}</p>
       </header>
+      <ReviewPanel />
       {quizzes.isPending && <p className="text-text-muted">{t('common.loading')}</p>}
       {quizzes.isError && (
         <p role="alert" className="text-danger">

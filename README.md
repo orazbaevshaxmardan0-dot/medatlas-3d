@@ -174,7 +174,7 @@ npm install
 npm run dev
 ```
 
-http://localhost:5173 ochiladi. `/explorer` — 3D Atlas (hozircha **sxematik demo model**), `/status` — backend holati. Kirgandan keyin: `/app` — kabinet, `/app/quiz` — testlar, `/app/settings` — maʼlumotlarni eksport qilish va hisobni o'chirish, `/admin` — kontent tekshiruvi (`content_reviewer` yoki `admin` roli).
+http://localhost:5173 ochiladi. `/explorer` — 3D Atlas (hozircha **sxematik demo model**), `/status` — backend holati. Kirgandan keyin: `/app` — kabinet, `/app/quiz` — testlar va xato javoblarni takrorlash, `/app/settings` — maʼlumotlarni eksport qilish va hisobni o'chirish, `/admin` — kontent tekshiruvi (`content_reviewer` yoki `admin` roli).
 
 Tekshiruvlar:
 

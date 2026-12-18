@@ -16,6 +16,7 @@ from app.modules.quiz.schemas import (
     AttemptResult,
     GivenAnswer,
     QuizOut,
+    ReviewStatus,
     StartAttempt,
 )
 
@@ -36,6 +37,20 @@ async def list_attempts(
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> AttemptPage:
     return await service.list_attempts(session, user, locale, page, page_size)
+
+
+@router.get("/quiz/review", response_model=ReviewStatus)
+async def review_status(
+    user: CurrentUser, session: SessionDep, settings: SettingsDep
+) -> ReviewStatus:
+    return await service.review_status(session, settings, user)
+
+
+@router.post("/quiz/review", response_model=AttemptInProgress, status_code=201)
+async def start_review(
+    user: CurrentUser, session: SessionDep, settings: SettingsDep, locale: LocaleDep
+) -> AttemptInProgress:
+    return await service.start_review(session, settings, user, locale)
 
 
 @router.post("/quiz/attempts", response_model=AttemptInProgress, status_code=201)

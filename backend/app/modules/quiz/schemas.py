@@ -105,3 +105,12 @@ class AttemptResult(BaseModel):
     percent: float
     duration_sec: int
     items: list[ResultItem]
+
+
+class ReviewStatus(BaseModel):
+    """Spaced repetition summary for the student (ADR-070)."""
+
+    due: int  # questions waiting for review now
+    total: int  # all cards, due or not
+    boxes: list[int]  # cards per Leitner box 1..5
+    next_due_at: datetime | None  # when the next card that is not yet due becomes due

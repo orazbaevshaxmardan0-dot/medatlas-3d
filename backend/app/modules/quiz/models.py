@@ -189,3 +189,27 @@ class AttemptQuestion(Base):
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     points: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
     is_correct: Mapped[bool | None] = mapped_column(Boolean)
+    # 3D model of a find_in_3d question in a review attempt, whose quiz has none (ADR-070).
+    model_code: Mapped[str | None] = mapped_column(String(50))
+
+
+class ReviewCard(Base):
+    """Spaced repetition: a question the student got wrong, kept in a Leitner box (ADR-070)."""
+
+    __tablename__ = "review_cards"
+    __table_args__ = (
+        CheckConstraint("box BETWEEN 1 AND 5", name="ck_review_box"),
+        Index("ix_review_cards_due", "user_id", "due_at"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    question_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("questions.id", ondelete="CASCADE"), primary_key=True
+    )
+    box: Mapped[int] = mapped_column(SmallInteger, nullable=False, server_default="1")
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    model_code: Mapped[str | None] = mapped_column(String(50))
+    lapses: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    updated_at: Mapped[datetime] = updated_at()

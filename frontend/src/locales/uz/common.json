@@ -241,6 +241,15 @@
     "meta": "{{count}} ta savol · {{minutes}} daqiqa",
     "start": "Boshlash",
     "empty": "Bu testda hozircha savollar yoʻq.",
+    "review": {
+      "title": "Takrorlash",
+      "intro": "Testda xato javob bergan savollaringiz shu yerga tushadi va 1, 3, 7, 14 kundan keyin qayta soʻraladi.",
+      "due": "Takrorlash vaqti kelgan savollar: {{count}} ta.",
+      "nothingDue": "Hozircha takrorlash kerak emas. Keyingi savol: {{when}}.",
+      "boxes": "Bosqichlar boʻyicha savollar",
+      "box": "{{n}}-bosqich",
+      "start": "Takrorlashni boshlash"
+    },
     "draftNote": "Savollar seed maʼlumotlaridan avtomatik tuzilgan va ekspert tekshiruvidan oʻtmagan (qoralama).",
     "types": {
       "single": "Bitta javob",

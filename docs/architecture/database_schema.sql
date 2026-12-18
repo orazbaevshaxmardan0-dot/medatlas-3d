@@ -317,10 +317,24 @@ CREATE TABLE attempt_questions (
     answered_at    timestamptz,
     points         numeric(5,2),
     is_correct     boolean,
+    model_code     varchar(50),                          -- review attempts: 3D model per question (0006)
     PRIMARY KEY (attempt_id, question_id),
     CONSTRAINT ux_attempt_position UNIQUE (attempt_id, position)
 );
 CREATE INDEX ix_attempt_questions_question ON attempt_questions (question_id);
+
+-- Spaced repetition (ADR-070, migration 0006): missed questions in Leitner boxes 1..5.
+CREATE TABLE review_cards (
+    user_id     uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    question_id uuid NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    box         smallint NOT NULL DEFAULT 1 CONSTRAINT ck_review_box CHECK (box BETWEEN 1 AND 5),
+    due_at      timestamptz NOT NULL,
+    model_code  varchar(50),                              -- 3D model for find_in_3d questions
+    lapses      integer NOT NULL DEFAULT 0,               -- times answered wrong
+    updated_at  timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, question_id)
+);
+CREATE INDEX ix_review_cards_due ON review_cards (user_id, due_at);
 
 -- =====================================================================
 -- Progress
